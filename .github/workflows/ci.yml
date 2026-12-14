@@ -21,7 +21,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      # actions/checkout does not support SHA-256 repositories yet; fetch by hand.
+      - name: Checkout (SHA-256 repository)
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init --quiet --object-format=sha256 .
+          git config --local http.https://github.com/.extraheader \
+            "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')"
+          git remote add origin "https://github.com/${{ github.repository }}"
+          git fetch --quiet --no-tags --depth=1 origin "${{ github.ref }}"
+          git checkout --quiet --detach FETCH_HEAD
+          git log -1 --format='checked out %H'
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
@@ -58,7 +70,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      # actions/checkout does not support SHA-256 repositories yet; fetch by hand.
+      - name: Checkout (SHA-256 repository)
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init --quiet --object-format=sha256 .
+          git config --local http.https://github.com/.extraheader \
+            "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')"
+          git remote add origin "https://github.com/${{ github.repository }}"
+          git fetch --quiet --no-tags --depth=1 origin "${{ github.ref }}"
+          git checkout --quiet --detach FETCH_HEAD
+          git log -1 --format='checked out %H'
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
@@ -102,7 +126,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      # actions/checkout does not support SHA-256 repositories yet; fetch by hand.
+      - name: Checkout (SHA-256 repository)
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init --quiet --object-format=sha256 .
+          git config --local http.https://github.com/.extraheader \
+            "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')"
+          git remote add origin "https://github.com/${{ github.repository }}"
+          git fetch --quiet --no-tags --depth=1 origin "${{ github.ref }}"
+          git checkout --quiet --detach FETCH_HEAD
+          git log -1 --format='checked out %H'
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -141,7 +177,19 @@ jobs:
     runs-on: macos-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      # actions/checkout does not support SHA-256 repositories yet; fetch by hand.
+      - name: Checkout (SHA-256 repository)
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init --quiet --object-format=sha256 .
+          git config --local http.https://github.com/.extraheader \
+            "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')"
+          git remote add origin "https://github.com/${{ github.repository }}"
+          git fetch --quiet --no-tags --depth=1 origin "${{ github.ref }}"
+          git checkout --quiet --detach FETCH_HEAD
+          git log -1 --format='checked out %H'
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: wasm32-wasip2, aarch64-apple-ios-sim
