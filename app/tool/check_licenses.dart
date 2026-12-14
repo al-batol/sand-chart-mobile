@@ -46,8 +46,9 @@ void main() {
     final dir = Directory.fromUri(root);
     // Flutter SDK packages and our own are BSD-3 / MIT OR Apache-2.0.
     if (dir.path.contains('/flutter/packages/') ||
-        dir.path.contains('/flutter/bin/cache/'))
+        dir.path.contains('/flutter/bin/cache/')) {
       continue;
+    }
     if (name == 'sandchart_mobile' || name.startsWith('sandchart_')) continue;
     if (_reviewed.containsKey(name)) continue;
     final licence = ['LICENSE', 'LICENSE.md', 'LICENSE.txt', 'COPYING']
