@@ -1,0 +1,14 @@
+Sandchart mobile
+Copyright (c) 2026 The Sandchart mobile contributors
+Licensed under either of MIT (LICENSE-MIT) or Apache-2.0 (LICENSE-APACHE), at your option.
+
+This repository includes in third_party/sandchart a copy of the Sandchart core
+crates by the Sandchart contributors (https://github.com/kennnyz/sandchart),
+licensed under MIT OR Apache-2.0, at the commit named in
+third_party/sandchart/VENDORED.md. Its licence files are kept unchanged in
+third_party/sandchart/LICENSE-MIT and third_party/sandchart/LICENSE-APACHE.
+
+app/packages/sandchart_bridge/cargokit is Cargokit (https://github.com/irondash/cargokit),
+licensed under MIT OR Apache-2.0; see its LICENSE file.
+
+wasmtime, used by the Sandchart core, is licensed under Apache-2.0 WITH LLVM-exception.
