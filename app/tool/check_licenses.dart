@@ -16,13 +16,16 @@ const _reviewed = <String, String>{
 
 String? classify(String text) {
   final t = text.toLowerCase();
-  if (t.contains('apache license') && t.contains('version 2.0'))
+  if (t.contains('apache license') && t.contains('version 2.0')) {
     return 'Apache-2.0';
+  }
   if (t.contains('permission is hereby granted, free of charge')) return 'MIT';
-  if (t.contains('redistribution and use in source and binary forms'))
+  if (t.contains('redistribution and use in source and binary forms')) {
     return 'BSD';
-  if (t.contains('permission to use, copy, modify, and/or distribute'))
+  }
+  if (t.contains('permission to use, copy, modify, and/or distribute')) {
     return 'ISC';
+  }
   if (t.contains("this software is provided 'as-is'")) return 'Zlib';
   if (t.contains('unicode') && t.contains('license')) return 'Unicode';
   return null;
