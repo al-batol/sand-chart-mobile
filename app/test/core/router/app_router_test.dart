@@ -1,0 +1,66 @@
+import 'package:bloc_test/bloc_test.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:mocktail/mocktail.dart';
+
+import 'package:sandchart_mobile/app/app.dart';
+import 'package:sandchart_mobile/core/router/app_router.dart';
+import 'package:sandchart_mobile/core/router/routes.dart';
+import 'package:sandchart_mobile/features/connection/domain/entities/connection_status.dart';
+import 'package:sandchart_mobile/features/connection/presentation/cubit/connection_cubit.dart';
+
+class _MockConnectionCubit extends MockCubit<ConnectionStatus>
+    implements ConnectionCubit;
+
+void main() {
+  late _MockConnectionCubit connection;
+
+  setUp(() {
+    connection = _MockConnectionCubit();
+    when(() => connection.state).thenReturn(ConnectionStatus.live);
+  });
+
+  Future<void> pumpApp(
+    WidgetTester tester, {
+    String? at,
+    Size size = const Size(390, 844),
+  }) async {
+    tester.view
+      ..physicalSize = size
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      SandchartApp(
+        connectionCubit: connection,
+        router: createRouter(initialLocation: at),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('/ opens the default chart', (tester) async {
+    await pumpApp(tester);
+    expect(find.text('BTCUSDT · 1h'), findsOneWidget);
+    expect(find.text('Live'), findsOneWidget);
+  });
+
+  testWidgets('chart path parameters reach the page', (tester) async {
+    await pumpApp(tester, at: AppRoutes.chart('ETHUSDT', '4h'));
+    expect(find.text('ETHUSDT · 4h'), findsOneWidget);
+  });
+
+  testWidgets('tabs switch branches', (tester) async {
+    await pumpApp(tester);
+    await tester.tap(find.text('Settings'));
+    await tester.pumpAndSettle();
+    expect(find.text('Modules and hosts'), findsOneWidget);
+    await tester.tap(find.text('Watchlist').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Arrives in M3'), findsOneWidget);
+  });
+
+  testWidgets('tablet landscape shows the rail', (tester) async {
+    await pumpApp(tester, size: const Size(1366, 1024));
+    expect(find.byType(NavigationRail), findsOneWidget);
+  });
+}
