@@ -1,0 +1,17 @@
+name: sandchart_chart
+description: Pure Dart/Flutter chart engine for Sandchart mobile (painters, gestures, drawings, scales). No app, BLoC or bridge imports.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  very_good_analysis: ^11.1.0
