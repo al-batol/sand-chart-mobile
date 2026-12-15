@@ -132,7 +132,9 @@ impl From<EngineError> for BridgeError {
             | EngineError::UnknownInstrument(_)
             | EngineError::Decimal(_)
             | EngineError::Setting(_)
-            | EngineError::Module(_) => BridgeErrorKind::InvalidInput,
+            | EngineError::Module(_)
+            // A refused module file, an unknown indicator id or a bad parameter.
+            | EngineError::Indicator(_) => BridgeErrorKind::InvalidInput,
             EngineError::ModuleOff { .. } => BridgeErrorKind::ModuleOff,
             _ => BridgeErrorKind::Other,
         };
@@ -168,5 +170,12 @@ mod tests {
         let e = BridgeError::from(EngineError::UnknownSource("nope".into()));
         assert_eq!(e.kind, BridgeErrorKind::InvalidInput);
         assert!(e.message.contains("nope"));
+    }
+
+    #[test]
+    fn refused_indicator_is_invalid_input() {
+        let e = BridgeError::from(EngineError::Indicator("not a component".into()));
+        assert_eq!(e.kind, BridgeErrorKind::InvalidInput);
+        assert!(e.message.contains("not a component"));
     }
 }
