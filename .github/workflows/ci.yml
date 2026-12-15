@@ -249,9 +249,11 @@ jobs:
       - name: Run integration tests on an emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          # API 30 networks over the emulated ethernet; on 34 the emulator's netsim Wi-Fi
+          # dropped on the runner and the guest had no network at all.
+          api-level: 30
           arch: x86_64
-          target: google_apis
+          target: default
           disable-animations: true
           cores: 2
           ram-size: 3072M
@@ -260,7 +262,7 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -dns-server 8.8.8.8,1.1.1.1
           working-directory: app
           script: |
-            adb shell ping -c 1 data-api.binance.vision || true
+            for i in $(seq 1 30); do adb shell ping -c 1 -W 2 data-api.binance.vision && break; sleep 2; done
             flutter test integration_test --timeout 15m
 
   ios:
