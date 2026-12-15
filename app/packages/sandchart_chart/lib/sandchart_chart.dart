@@ -10,6 +10,10 @@ export 'src/candle_data.dart';
 export 'src/chart_controller.dart'
     show ChartController, ChartCrosshair, ChartFrame, ChartType;
 export 'src/chart_style.dart';
+export 'src/drawings/coords.dart';
+export 'src/drawings/geometry.dart';
+export 'src/drawings/model.dart';
+export 'src/drawings/tool_def.dart';
 export 'src/engine/price_scale.dart' show PriceScale, PriceScaleMode, autoscale;
 export 'src/engine/time_axis.dart' show formatCrosshairTime, formatTimeLabel;
 export 'src/engine/viewport.dart';
