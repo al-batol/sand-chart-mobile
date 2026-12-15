@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:sandchart_mobile/core/router/app_router.dart';
 import 'package:sandchart_mobile/core/theme/app_theme.dart';
 import 'package:sandchart_mobile/features/connection/presentation/cubit/connection_cubit.dart';
+import 'package:sandchart_mobile/l10n/l10n.dart';
 
 /// Text scaling is respected but clamped, so very large accessibility sizes
 /// do not break dense chart chrome. Screens must still lay out at 2.0.
@@ -34,7 +35,9 @@ class _SandchartAppState extends State<SandchartApp> {
   Widget build(BuildContext context) => MultiBlocProvider(
     providers: [BlocProvider.value(value: widget.connectionCubit)],
     child: MaterialApp.router(
-      title: 'Sandchart',
+      onGenerateTitle: (context) => context.l10n.appTitle,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),

@@ -9,33 +9,38 @@ import 'package:sandchart_mobile/features/market/presentation/pages/watchlist_pa
 import 'package:sandchart_mobile/features/settings/presentation/pages/about_page.dart';
 import 'package:sandchart_mobile/features/settings/presentation/pages/modules_page.dart';
 import 'package:sandchart_mobile/features/settings/presentation/pages/settings_page.dart';
+import 'package:sandchart_mobile/l10n/l10n.dart';
 
 final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>(
   debugLabel: 'root',
 );
 
-const _destinations = [
-  AdaptiveDestination(
-    icon: Icons.candlestick_chart_outlined,
-    selectedIcon: Icons.candlestick_chart,
-    label: 'Chart',
-  ),
-  AdaptiveDestination(
-    icon: Icons.list_alt_outlined,
-    selectedIcon: Icons.list_alt,
-    label: 'Watchlist',
-  ),
-  AdaptiveDestination(
-    icon: Icons.notifications_none,
-    selectedIcon: Icons.notifications,
-    label: 'Alerts',
-  ),
-  AdaptiveDestination(
-    icon: Icons.settings_outlined,
-    selectedIcon: Icons.settings,
-    label: 'Settings',
-  ),
-];
+/// Built per frame so the labels follow the app's language.
+List<AdaptiveDestination> _destinations(BuildContext context) {
+  final l10n = context.l10n;
+  return [
+    AdaptiveDestination(
+      icon: Icons.candlestick_chart_outlined,
+      selectedIcon: Icons.candlestick_chart,
+      label: l10n.navChart,
+    ),
+    AdaptiveDestination(
+      icon: Icons.list_alt_outlined,
+      selectedIcon: Icons.list_alt,
+      label: l10n.navWatchlist,
+    ),
+    AdaptiveDestination(
+      icon: Icons.notifications_none,
+      selectedIcon: Icons.notifications,
+      label: l10n.navAlerts,
+    ),
+    AdaptiveDestination(
+      icon: Icons.settings_outlined,
+      selectedIcon: Icons.settings,
+      label: l10n.navSettings,
+    ),
+  ];
+}
 
 /// The one router. Four tabs in a [StatefulShellRoute.indexedStack] so each
 /// tab keeps its state; full-screen pages (search, later replay) sit on the
@@ -52,7 +57,7 @@ GoRouter createRouter({String? initialLocation}) => GoRouter(
     ),
     StatefulShellRoute.indexedStack(
       builder: (context, state, shell) => AdaptiveScaffold(
-        destinations: _destinations,
+        destinations: _destinations(context),
         selectedIndex: shell.currentIndex,
         onDestinationSelected: (i) =>
             shell.goBranch(i, initialLocation: i == shell.currentIndex),

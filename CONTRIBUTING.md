@@ -95,8 +95,12 @@ The binding rules are in [docs/architecture.md](docs/architecture.md). In short:
   light and dark, at text scale 2.0.
 - Exact money: prices and volumes stay `int` ticks + scale; format with
   `formatTicks`.
-- Strings the user sees go through localisation once it lands (WP settings-platform);
-  until then keep them in one place per feature.
+- Strings the user sees go through localisation: `context.l10n.<key>` from
+  `package:sandchart_mobile/l10n/l10n.dart`. Add the key with an `@key`
+  description to `app/lib/l10n/arb/app_en.arb` and its translation to `app_ru.arb`,
+  prefixed with your WP (`chartLoadOlder`, `alertsCreate`), run `flutter gen-l10n`
+  in `app/` and commit the generated `lib/l10n/gen/`. A test fails when a locale
+  misses a key. ARB conflicts: keep both sides' keys, then regenerate.
 - Every Dart package added must be under MIT, Apache-2.0, BSD-2/3, ISC, Zlib or
   Unicode-3.0 (`dart run tool/check_licenses.dart`). Rust crates must pass
   upstream's `cargo deny` licence list.

@@ -93,6 +93,12 @@ jobs:
         run: |
           flutter pub get
           (cd packages/sandchart_chart && flutter pub get)
+      - name: Localisations are up to date (gen-l10n)
+        working-directory: app
+        run: |
+          flutter gen-l10n
+          git diff --exit-code -- lib/l10n || {
+            echo "::error::Generated localisations are stale. Run flutter gen-l10n in app/ and commit."; exit 1; }
       - name: Generated code is up to date (freezed, injectable)
         working-directory: app
         run: |
