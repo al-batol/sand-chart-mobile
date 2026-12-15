@@ -490,4 +490,176 @@ class AppLocalizationsEn extends AppLocalizations {
   String replayResultsLine(int count, int winRate, String totalR, String pnl) {
     return '$count trades · $winRate% won · $totalR · $pnl';
   }
+
+  @override
+  String get replayOrderTicket => 'Order ticket';
+
+  @override
+  String replayTicketTitle(String name) {
+    return 'New order · $name';
+  }
+
+  @override
+  String get replayMarket => 'Market';
+
+  @override
+  String get replayLimit => 'Limit';
+
+  @override
+  String replayTicketPrice(String quote) {
+    return 'Price, $quote';
+  }
+
+  @override
+  String replayTicketQty(String base) {
+    return 'Quantity, $base';
+  }
+
+  @override
+  String replayTicketMarketAt(String price) {
+    return 'Fills at the close of the bar on screen: $price';
+  }
+
+  @override
+  String get replayStop => 'Stop loss';
+
+  @override
+  String get replayTake => 'Take profit';
+
+  @override
+  String get replayTicketBadPrice => 'Enter a price above 0';
+
+  @override
+  String get replayTicketBadQty => 'Enter a quantity above 0';
+
+  @override
+  String get replayTicketBadStop =>
+      'The stop must be on the losing side of the entry';
+
+  @override
+  String get replayTicketBadTake =>
+      'The take must be on the winning side of the entry';
+
+  @override
+  String replayTicketNoFunds(String free) {
+    return 'Not enough funds: $free free';
+  }
+
+  @override
+  String replayTicketAbovePosition(String qty) {
+    return 'Above the position of $qty';
+  }
+
+  @override
+  String replayTicketCost(String cost, String free) {
+    return 'Cost with fee: $cost of $free free';
+  }
+
+  @override
+  String replayTicketRisk(String risk, String percent) {
+    return 'Risk to the stop: $risk ($percent% of the balance)';
+  }
+
+  @override
+  String get replayTicketPlaceBuy => 'Place buy order';
+
+  @override
+  String get replayTicketPlaceSell => 'Place sell order';
+
+  @override
+  String get replayPosition => 'Position';
+
+  @override
+  String get replayPendingOrders => 'Pending orders';
+
+  @override
+  String get replayAccount => 'Account';
+
+  @override
+  String get replayResults => 'Results';
+
+  @override
+  String get replayTrades => 'Trades';
+
+  @override
+  String get replayNoTrades => 'No trades yet';
+
+  @override
+  String get replayUnrealized => 'Unrealized';
+
+  @override
+  String get replayTakeEmptyHint => 'Empty removes the take';
+
+  @override
+  String get replayUpdateLevels => 'Save';
+
+  @override
+  String replayModifyOrder(int id) {
+    return 'Change order #$id';
+  }
+
+  @override
+  String get replayCancelOrder => 'Cancel order';
+
+  @override
+  String replayBalance(String quote) {
+    return 'Starting balance, $quote';
+  }
+
+  @override
+  String get replayFeePercent => 'Fee per fill, %';
+
+  @override
+  String get replayAccountHint => 'Fixed once the first order is placed.';
+
+  @override
+  String get replayStatTrades => 'Trades (won/lost)';
+
+  @override
+  String get replayStatWinRate => 'Win rate';
+
+  @override
+  String get replayStatTotalR => 'Total R';
+
+  @override
+  String get replayStatAverageR => 'Average R';
+
+  @override
+  String get replayStatProfitFactor => 'Profit factor';
+
+  @override
+  String get replayStatMaxDrawdownR => 'Max drawdown, R';
+
+  @override
+  String get replayStatLosingStreak => 'Longest losing streak';
+
+  @override
+  String get replayStatNetPnl => 'Net P&L';
+
+  @override
+  String get replayStatFees => 'Fees';
+
+  @override
+  String get replayStatReturn => 'Return';
+
+  @override
+  String get replayStatBalance => 'Balance';
+
+  @override
+  String get replayStatMaxDrawdown => 'Max drawdown';
+
+  @override
+  String get replayExitTake => 'take';
+
+  @override
+  String get replayExitStop => 'stop';
+
+  @override
+  String get replayExitManual => 'closed';
+
+  @override
+  String get replayExitOpen => 'open';
+
+  @override
+  String get replayExitUnfinished => 'unfinished';
 }

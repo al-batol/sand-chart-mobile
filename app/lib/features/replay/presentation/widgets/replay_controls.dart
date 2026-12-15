@@ -158,6 +158,15 @@ class ReplayControls extends StatelessWidget {
                 children: [
                   side(OrderSide.buy),
                   side(OrderSide.sell),
+                  if (onTicket != null)
+                    IconButton(
+                      key: const ValueKey('replay-ticket'),
+                      tooltip: l10n.replayOrderTicket,
+                      icon: const Icon(Icons.tune),
+                      onPressed: trading
+                          ? () => onTicket!(context, OrderSide.buy)
+                          : null,
+                    ),
                   if (state.session?.position != null) ...[
                     OutlinedButton(
                       key: const ValueKey('replay-close'),
