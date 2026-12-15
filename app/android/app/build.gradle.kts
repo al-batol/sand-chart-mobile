@@ -33,6 +33,14 @@ android {
         versionName = flutter.versionName
     }
 
+    lint {
+        // Release builds run "lint vital" over every plugin too, and lint
+        // crashes inside file_selector_android ("Unexpected failure during lint
+        // analysis") against compileSdk 37. Lint still runs on demand
+        // (./gradlew lint); it just no longer blocks assembleRelease.
+        checkReleaseBuilds = false
+    }
+
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.
