@@ -1,3 +1,4 @@
+pub mod chart;
 pub mod dto;
 pub mod engine;
 pub mod market;

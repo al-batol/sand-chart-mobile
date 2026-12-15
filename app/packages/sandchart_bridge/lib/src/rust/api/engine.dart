@@ -4,6 +4,7 @@
 // ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import
 
 import '../frb_generated.dart';
+import 'chart.dart';
 import 'dto.dart';
 import 'market.dart';
 
@@ -21,6 +22,9 @@ abstract class SandchartEngine implements RustOpaqueInterface {
 
   /// Deletes the cached candles of module `id`, which must be off; returns how many went.
   Future<BigInt> clearModuleData({required String id});
+
+  /// The last opened chart and whether to restore it.
+  Future<LastChartDto> lastChart();
 
   /// One page of candles: the newest when `before` is `None`, otherwise the page that
   /// ends just before `before` (ms). `timeframe` is a code such as `1m`, `1h` or `1d`.
@@ -50,6 +54,12 @@ abstract class SandchartEngine implements RustOpaqueInterface {
     required int limit,
   });
 
+  /// Remembers the open chart: `instrument` as `source/symbol`, `timeframe` as a code.
+  Future<void> setLastChart({
+    required String instrument,
+    required String timeframe,
+  });
+
   /// Turns module `id` on or off at once. A module with a fixed switch is refused.
   Future<void> setModuleEnabled({required String id, required bool enabled});
 
@@ -70,6 +80,17 @@ abstract class SandchartEngine implements RustOpaqueInterface {
 
   /// Connection state of the live data feeds: the current state first, then every change.
   Stream<ConnectionDto> watchConnection();
+
+  /// Live candles of one pair and timeframe, until Dart cancels the stream.
+  ///
+  /// Errors that stop the subscription before it starts (unknown pair, module off,
+  /// too many streams) are returned; later trouble arrives as `Disconnected` and the
+  /// engine recovers by itself.
+  Stream<LiveEventDto> watchLive({
+    required String source,
+    required String symbol,
+    required String timeframe,
+  });
 
   /// The settings that change, as they are written (by this app or another reader of
   /// the database). When the reader falls behind it gets every setting again.
