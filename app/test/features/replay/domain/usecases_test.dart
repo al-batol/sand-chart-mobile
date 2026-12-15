@@ -4,6 +4,7 @@ import 'package:mocktail/mocktail.dart';
 
 import 'package:sandchart_mobile/core/error/failures.dart';
 import 'package:sandchart_mobile/core/usecase/usecase.dart';
+import 'package:sandchart_mobile/features/chart/domain/entities/candle_page.dart';
 import 'package:sandchart_mobile/features/chart/domain/entities/timeframe.dart';
 import 'package:sandchart_mobile/features/replay/domain/entities/replay_command.dart';
 import 'package:sandchart_mobile/features/replay/domain/entities/replay_snapshot.dart';
@@ -27,6 +28,20 @@ void main() {
     registerFallbackValue(Timeframe.h1);
   });
   setUp(() => repo = _MockRepository());
+
+  test('LoadStartCandles asks for the page before a time', () async {
+    final page = CandlePage(
+      instrument: btcInstrument,
+      candles: [bar(0)],
+      atHistoryStart: true,
+    );
+    when(() => repo.loadStartCandles(btc, Timeframe.h1, before: 9))
+        .thenAnswer((_) async => Right(page));
+    final r = await LoadStartCandles(repo)(
+      const StartCandlesParams(btc, Timeframe.h1, before: 9),
+    );
+    expect(r, Right<Failure, CandlePage>(page));
+  });
 
   group('StartReplay', () {
     test('at a bar starts exactly there', () async {

@@ -1,6 +1,7 @@
 import 'package:fpdart/fpdart.dart';
 
 import 'package:sandchart_mobile/core/error/failures.dart';
+import 'package:sandchart_mobile/features/chart/domain/entities/candle_page.dart';
 import 'package:sandchart_mobile/features/chart/domain/entities/instrument.dart';
 import 'package:sandchart_mobile/features/chart/domain/entities/timeframe.dart';
 import 'package:sandchart_mobile/features/replay/domain/entities/replay_command.dart';
@@ -10,6 +11,14 @@ import 'package:sandchart_mobile/features/replay/domain/entities/replay_snapshot
 /// refusal (wrong cut, not enough funds, a damaged file) is an
 /// `InvalidInputFailure` carrying the engine's message.
 abstract interface class ReplayRepository {
+  /// A page of [timeframe] bars to pick a start from: the newest when
+  /// [before] is `null`, else the page ending before it.
+  Future<Either<Failure, CandlePage>> loadStartCandles(
+    InstrumentId id,
+    Timeframe timeframe, {
+    int? before,
+  });
+
   /// Starts at the cached bar of [base] that opens at [startTime].
   Future<Either<Failure, ReplaySnapshot>> start(
     InstrumentId id,

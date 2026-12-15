@@ -3,6 +3,7 @@ import 'package:injectable/injectable.dart';
 
 import 'package:sandchart_mobile/core/engine/bridge_failure.dart';
 import 'package:sandchart_mobile/core/error/failures.dart';
+import 'package:sandchart_mobile/features/chart/domain/entities/candle_page.dart';
 import 'package:sandchart_mobile/features/chart/domain/entities/instrument.dart';
 import 'package:sandchart_mobile/features/chart/domain/entities/timeframe.dart';
 import 'package:sandchart_mobile/features/replay/data/datasources/replay_engine_data_source.dart';
@@ -27,6 +28,22 @@ class ReplayRepositoryImpl implements ReplayRepository {
       return Left(failureFromError(e));
     }
   }
+
+  @override
+  Future<Either<Failure, CandlePage>> loadStartCandles(
+    InstrumentId id,
+    Timeframe timeframe, {
+    int? before,
+  }) => _guard(
+    () async => ReplayMappers.page(
+      await _source.loadChart(
+        source: id.source,
+        symbol: id.symbol,
+        timeframe: timeframe.code,
+        before: before,
+      ),
+    ),
+  );
 
   @override
   Future<Either<Failure, ReplaySnapshot>> start(

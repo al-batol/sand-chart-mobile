@@ -6,6 +6,15 @@ import 'package:sandchart_mobile/core/engine/engine_handle.dart';
 /// The replay feature's calls into the engine. Throws `BridgeError`; the
 /// repository maps it to a `Failure`.
 abstract interface class ReplayDataSource {
+  /// A page of chart bars to pick a start from; the engine caches them, so
+  /// a bar shown here can start a replay.
+  Future<ChartPageDto> loadChart({
+    required String source,
+    required String symbol,
+    required String timeframe,
+    int? before,
+  });
+
   Future<ReplayStateDto> start({
     required String source,
     required String symbol,
@@ -76,6 +85,19 @@ class ReplayEngineDataSource implements ReplayDataSource {
   final EngineHandle _handle;
 
   SandchartEngine get _engine => _handle.engine;
+
+  @override
+  Future<ChartPageDto> loadChart({
+    required String source,
+    required String symbol,
+    required String timeframe,
+    int? before,
+  }) => _engine.loadChart(
+    source: source,
+    symbol: symbol,
+    timeframe: timeframe,
+    before: before,
+  );
 
   @override
   Future<ReplayStateDto> start({

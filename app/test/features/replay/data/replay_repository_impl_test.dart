@@ -186,6 +186,31 @@ void main() {
   });
 
   group('repository', () {
+    test('start candles are a chart page', () async {
+      when(
+        () => source.loadChart(
+          source: 'binance',
+          symbol: 'BTCUSDT',
+          timeframe: '1h',
+          before: 5,
+        ),
+      ).thenAnswer(
+        (_) async => bridge.ChartPageDto(
+          instrument: _dto().instrument,
+          candles: _dto().bars,
+          atHistoryStart: true,
+        ),
+      );
+      final page = (await repo.loadStartCandles(
+        btc,
+        Timeframe.h1,
+        before: 5,
+      )).getRight().toNullable()!;
+      expect(page.instrument, btcInstrument);
+      expect(page.candles.single.high, 9223372036854775807);
+      expect(page.atHistoryStart, isTrue);
+    });
+
     test('start sends the pair and base code', () async {
       when(
         () => source.start(

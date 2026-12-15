@@ -197,6 +197,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i725.OpenReplayFile>(
       () => _i725.OpenReplayFile(gh<_i351.ReplayRepository>()),
     );
+    gh.factory<_i840.LoadStartCandles>(
+      () => _i840.LoadStartCandles(gh<_i351.ReplayRepository>()),
+    );
     gh.factory<_i840.StartReplay>(
       () => _i840.StartReplay(gh<_i351.ReplayRepository>()),
     );

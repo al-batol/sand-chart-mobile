@@ -1,6 +1,7 @@
 import 'package:sandchart_bridge/sandchart_bridge.dart' as bridge;
 
 import 'package:sandchart_mobile/features/chart/domain/entities/candle.dart';
+import 'package:sandchart_mobile/features/chart/domain/entities/candle_page.dart';
 import 'package:sandchart_mobile/features/chart/domain/entities/instrument.dart';
 import 'package:sandchart_mobile/features/chart/domain/entities/timeframe.dart';
 import 'package:sandchart_mobile/features/replay/domain/entities/replay_snapshot.dart';
@@ -23,6 +24,14 @@ abstract final class ReplayMappers {
     quote: d.quote,
     priceScale: d.priceScale,
     qtyScale: d.qtyScale,
+  );
+
+  static CandlePage page(bridge.ChartPageDto d) => CandlePage(
+    instrument: instrument(d.instrument),
+    candles: d.candles.map(candle).toList(growable: false),
+    atHistoryStart: d.atHistoryStart,
+    warning: d.warning,
+    moduleOff: d.moduleOff,
   );
 
   static TradeSide side(bridge.TradeSide s) => switch (s) {

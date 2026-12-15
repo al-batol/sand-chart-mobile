@@ -57,3 +57,15 @@ final class ReplayAccountParams extends Equatable {
   @override
   List<Object?> get props => [balance, feePpm];
 }
+
+/// A page of bars to pick a start from, ending before [before] when set.
+final class StartCandlesParams extends Equatable {
+  const StartCandlesParams(this.id, this.timeframe, {this.before});
+
+  final InstrumentId id;
+  final Timeframe timeframe;
+  final int? before;
+
+  @override
+  List<Object?> get props => [id, timeframe, before];
+}
