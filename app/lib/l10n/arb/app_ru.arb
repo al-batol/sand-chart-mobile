@@ -1,22 +1,30 @@
 {
   "@@locale": "ru",
   "appTitle": "Sandchart",
-
   "navChart": "График",
   "navWatchlist": "Избранное",
   "navAlerts": "Алерты",
   "navSettings": "Настройки",
-
   "commonErrorTitle": "Что-то пошло не так",
   "commonRetry": "Повторить",
   "commonComingSoon": "Появится в {milestone}",
-
   "settingsTitle": "Настройки",
   "settingsModules": "Модули и хосты",
   "settingsAbout": "О приложении",
-
   "aboutAppName": "Sandchart mobile",
   "aboutBridge": "Мост",
   "aboutCore": "Ядро Sandchart",
-  "aboutLicence": "Лицензия"
+  "aboutLicence": "Лицензия",
+  "settingsAppearance": "Оформление",
+  "settingsTheme": "Тема",
+  "settingsThemeDark": "Тёмная",
+  "settingsThemeLight": "Светлая",
+  "settingsCandles": "Цвета свечей",
+  "settingsCandlesMono": "Монохром",
+  "settingsCandlesClassic": "Классика",
+  "settingsCandlesSafe": "Для дальтоников",
+  "settingsLanguage": "Язык",
+  "settingsLanguageAuto": "Как на устройстве",
+  "settingsModulesHint": "Источники данных и хосты, к которым они обращаются",
+  "settingsSaveFailed": "Не удалось сохранить настройку"
 }

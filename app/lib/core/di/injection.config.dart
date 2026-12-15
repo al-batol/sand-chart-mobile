@@ -50,6 +50,8 @@ import 'package:sandchart_mobile/features/settings/domain/usecases/settings_usec
     as _i732;
 import 'package:sandchart_mobile/features/settings/presentation/cubit/about_cubit.dart'
     as _i74;
+import 'package:sandchart_mobile/features/settings/presentation/cubit/settings_cubit.dart'
+    as _i77;
 
 extension GetItInjectableX on _i174.GetIt {
   // initializes the registration of main-scope dependencies inside of GetIt
@@ -111,6 +113,12 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i84.ClearModuleData>(
       () => _i84.ClearModuleData(gh<_i714.ModulesRepository>()),
+    );
+    gh.lazySingleton<_i77.SettingsCubit>(
+      () => _i77.SettingsCubit(
+        gh<_i732.WatchSettings>(),
+        gh<_i732.UpdateSetting>(),
+      ),
     );
     gh.factory<_i550.ConnectionCubit>(
       () => _i550.ConnectionCubit(gh<_i422.WatchConnectionStatus>()),

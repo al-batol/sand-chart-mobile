@@ -8,16 +8,23 @@ import 'package:sandchart_mobile/core/router/app_router.dart';
 import 'package:sandchart_mobile/core/router/routes.dart';
 import 'package:sandchart_mobile/features/connection/domain/entities/connection_status.dart';
 import 'package:sandchart_mobile/features/connection/presentation/cubit/connection_cubit.dart';
+import 'package:sandchart_mobile/features/settings/presentation/cubit/settings_cubit.dart';
 
 class _MockConnectionCubit extends MockCubit<ConnectionStatus>
     implements ConnectionCubit;
 
+class _MockSettingsCubit extends MockCubit<SettingsState>
+    implements SettingsCubit;
+
 void main() {
   late _MockConnectionCubit connection;
+  late _MockSettingsCubit settings;
 
   setUp(() {
     connection = _MockConnectionCubit();
     when(() => connection.state).thenReturn(ConnectionStatus.live);
+    settings = _MockSettingsCubit();
+    when(() => settings.state).thenReturn(const SettingsState());
   });
 
   Future<void> pumpApp(
@@ -32,6 +39,7 @@ void main() {
     await tester.pumpWidget(
       SandchartApp(
         connectionCubit: connection,
+        settingsCubit: settings,
         router: createRouter(initialLocation: at),
       ),
     );

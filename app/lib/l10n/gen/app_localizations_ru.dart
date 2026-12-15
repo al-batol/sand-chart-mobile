@@ -55,4 +55,41 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get aboutLicence => 'Лицензия';
+
+  @override
+  String get settingsAppearance => 'Оформление';
+
+  @override
+  String get settingsTheme => 'Тема';
+
+  @override
+  String get settingsThemeDark => 'Тёмная';
+
+  @override
+  String get settingsThemeLight => 'Светлая';
+
+  @override
+  String get settingsCandles => 'Цвета свечей';
+
+  @override
+  String get settingsCandlesMono => 'Монохром';
+
+  @override
+  String get settingsCandlesClassic => 'Классика';
+
+  @override
+  String get settingsCandlesSafe => 'Для дальтоников';
+
+  @override
+  String get settingsLanguage => 'Язык';
+
+  @override
+  String get settingsLanguageAuto => 'Как на устройстве';
+
+  @override
+  String get settingsModulesHint =>
+      'Источники данных и хосты, к которым они обращаются';
+
+  @override
+  String get settingsSaveFailed => 'Не удалось сохранить настройку';
 }
