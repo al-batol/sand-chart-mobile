@@ -6,6 +6,7 @@ library;
 
 export 'src/rust/api/alerts.dart';
 export 'src/rust/api/chart.dart';
+export 'src/rust/api/drawings.dart';
 export 'src/rust/api/dto.dart';
 export 'src/rust/api/engine.dart';
 export 'src/rust/api/market.dart';
