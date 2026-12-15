@@ -12,6 +12,7 @@ import 'market.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
+import 'replay.dart';
 import 'settings.dart';
 
 // These functions are ignored because they are not marked as `pub`: `core`
@@ -79,6 +80,96 @@ abstract class SandchartEngine implements RustOpaqueInterface {
 
   /// Arms a fired alert again; it fires on the next crossing from now on.
   Future<AlertDto> rearmAlert({required String id});
+
+  /// Cancels pending order `id`.
+  Future<void> replayCancel({required PlatformInt64 cut, required int id});
+
+  /// Closes the whole position at the close of the cut's bar.
+  Future<void> replayClose({required PlatformInt64 cut});
+
+  /// Closes the session; the pair's live updates flow again.
+  Future<void> replayExit();
+
+  /// The session as a `.replay` file (JSON, as desktop Sandchart writes it): no candle
+  /// after the cut.
+  Future<Uint8List> replayExport();
+
+  /// The default name of the session's file, `<symbol>-<base>.replay`.
+  Future<String> replayFileName();
+
+  /// A new price and/or quantity for pending limit `id`.
+  Future<void> replayModify({
+    required PlatformInt64 cut,
+    required int id,
+    PlatformInt64? price,
+    PlatformInt64? qty,
+  });
+
+  /// Opens a `.replay` file (from desktop or this app) as the session, at its cut, with
+  /// its trades. A file the engine refuses leaves the open session as it was.
+  Future<ReplayStateDto> replayOpen({required List<int> bytes});
+
+  /// A new order at the cut `cut`. A market order fills at the close of the cut's bar; a
+  /// limit at `price` from the next bar. `stop` (required while flat) and `take` become the
+  /// position's when the order opens it. The engine numbers it and checks the funds.
+  Future<void> replayOrder({
+    required PlatformInt64 cut,
+    required ReplayOrderSide side,
+    required ReplayOrderType orderType,
+    required PlatformInt64 qty,
+    PlatformInt64? price,
+    PlatformInt64? stop,
+    PlatformInt64? take,
+  });
+
+  /// A new stop and/or take for the position; `no_take` removes the take.
+  Future<void> replayProtect({
+    required PlatformInt64 cut,
+    PlatformInt64? stop,
+    PlatformInt64? take,
+    required bool noTake,
+  });
+
+  /// The session's balance (quote price ticks) and fee (ppm); refused after the first order.
+  Future<void> replaySetAccount({
+    required PlatformInt64 balance,
+    required int feePpm,
+  });
+
+  /// Starts a replay of `source/symbol` stepping `base`, at the cached bar that opens at
+  /// `start_time` (one the chart showed), with up to 500 bars of context before it.
+  /// Replaces any open replay.
+  Future<ReplayStateDto> replayStart({
+    required String source,
+    required String symbol,
+    required String base,
+    required PlatformInt64 startTime,
+  });
+
+  /// Starts a replay at the first bar that opens at or after `time` (ms), loading older
+  /// pages of `base` until they reach it (at most 50 pages); a time before the pair's
+  /// history starts at its first bar. For a start picked by date or at random.
+  Future<ReplayStateDto> replayStartNear({
+    required String source,
+    required String symbol,
+    required String base,
+    required PlatformInt64 time,
+  });
+
+  /// The session as a chart of `timeframe` (the base or one built from it) shows it: bars
+  /// from index `cursor` on, trades from index `trades_from` on, and everything else whole.
+  Future<ReplayStateDto> replayState({
+    required String timeframe,
+    required int cursor,
+    required int tradesFrom,
+  });
+
+  /// Reveals up to `n` more base bars; returns the cut. Refused once caught up.
+  Future<PlatformInt64> replayStep({required int n});
+
+  /// Reveals bars until the open trade exits (or, flat, until an order fills and that
+  /// trade exits), at most `max_bars` (1 to 5,000), or until no bar is left.
+  Future<ReplayStepDto> replayStepUntilExit({required int maxBars});
 
   /// Validates and stores drawings (new ones or replacements by id) in one write: all
   /// or none. Returns them as saved, rescaled to the pair's tick size and with

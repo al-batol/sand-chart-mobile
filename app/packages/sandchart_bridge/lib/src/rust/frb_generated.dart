@@ -10,6 +10,7 @@ import 'api/dto.dart';
 import 'api/engine.dart';
 import 'api/market.dart';
 import 'api/meta.dart';
+import 'api/replay.dart';
 import 'api/settings.dart';
 
 import 'dart:async';
@@ -76,7 +77,7 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
   String get codegenVersion => '2.13.0';
 
   @override
-  int get rustContentHash => -1686044044;
+  int get rustContentHash => 1186168960;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -150,6 +151,100 @@ abstract class RustLibApi extends BaseApi {
   Future<AlertDto> crateApiEngineSandchartEngineRearmAlert({
     required SandchartEngine that,
     required String id,
+  });
+
+  Future<void> crateApiEngineSandchartEngineReplayCancel({
+    required SandchartEngine that,
+    required PlatformInt64 cut,
+    required int id,
+  });
+
+  Future<void> crateApiEngineSandchartEngineReplayClose({
+    required SandchartEngine that,
+    required PlatformInt64 cut,
+  });
+
+  Future<void> crateApiEngineSandchartEngineReplayExit({
+    required SandchartEngine that,
+  });
+
+  Future<Uint8List> crateApiEngineSandchartEngineReplayExport({
+    required SandchartEngine that,
+  });
+
+  Future<String> crateApiEngineSandchartEngineReplayFileName({
+    required SandchartEngine that,
+  });
+
+  Future<void> crateApiEngineSandchartEngineReplayModify({
+    required SandchartEngine that,
+    required PlatformInt64 cut,
+    required int id,
+    PlatformInt64? price,
+    PlatformInt64? qty,
+  });
+
+  Future<ReplayStateDto> crateApiEngineSandchartEngineReplayOpen({
+    required SandchartEngine that,
+    required List<int> bytes,
+  });
+
+  Future<void> crateApiEngineSandchartEngineReplayOrder({
+    required SandchartEngine that,
+    required PlatformInt64 cut,
+    required ReplayOrderSide side,
+    required ReplayOrderType orderType,
+    required PlatformInt64 qty,
+    PlatformInt64? price,
+    PlatformInt64? stop,
+    PlatformInt64? take,
+  });
+
+  Future<void> crateApiEngineSandchartEngineReplayProtect({
+    required SandchartEngine that,
+    required PlatformInt64 cut,
+    PlatformInt64? stop,
+    PlatformInt64? take,
+    required bool noTake,
+  });
+
+  Future<void> crateApiEngineSandchartEngineReplaySetAccount({
+    required SandchartEngine that,
+    required PlatformInt64 balance,
+    required int feePpm,
+  });
+
+  Future<ReplayStateDto> crateApiEngineSandchartEngineReplayStart({
+    required SandchartEngine that,
+    required String source,
+    required String symbol,
+    required String base,
+    required PlatformInt64 startTime,
+  });
+
+  Future<ReplayStateDto> crateApiEngineSandchartEngineReplayStartNear({
+    required SandchartEngine that,
+    required String source,
+    required String symbol,
+    required String base,
+    required PlatformInt64 time,
+  });
+
+  Future<ReplayStateDto> crateApiEngineSandchartEngineReplayState({
+    required SandchartEngine that,
+    required String timeframe,
+    required int cursor,
+    required int tradesFrom,
+  });
+
+  Future<PlatformInt64> crateApiEngineSandchartEngineReplayStep({
+    required SandchartEngine that,
+    required int n,
+  });
+
+  Future<ReplayStepDto> crateApiEngineSandchartEngineReplayStepUntilExit({
+    required SandchartEngine that,
+    required int maxBars,
   });
 
   Future<List<DrawingDto>> crateApiEngineSandchartEngineSaveDrawings({
@@ -713,6 +808,624 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
+  Future<void> crateApiEngineSandchartEngineReplayCancel({
+    required SandchartEngine that,
+    required PlatformInt64 cut,
+    required int id,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSandchartEngine(
+            that,
+            serializer,
+          );
+          sse_encode_i_64(cut, serializer);
+          sse_encode_u_32(id, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 13,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_bridge_error,
+        ),
+        constMeta: kCrateApiEngineSandchartEngineReplayCancelConstMeta,
+        argValues: [that, cut, id],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiEngineSandchartEngineReplayCancelConstMeta =>
+      const TaskConstMeta(
+        debugName: "SandchartEngine_replay_cancel",
+        argNames: ["that", "cut", "id"],
+      );
+
+  @override
+  Future<void> crateApiEngineSandchartEngineReplayClose({
+    required SandchartEngine that,
+    required PlatformInt64 cut,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSandchartEngine(
+            that,
+            serializer,
+          );
+          sse_encode_i_64(cut, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 14,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_bridge_error,
+        ),
+        constMeta: kCrateApiEngineSandchartEngineReplayCloseConstMeta,
+        argValues: [that, cut],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiEngineSandchartEngineReplayCloseConstMeta =>
+      const TaskConstMeta(
+        debugName: "SandchartEngine_replay_close",
+        argNames: ["that", "cut"],
+      );
+
+  @override
+  Future<void> crateApiEngineSandchartEngineReplayExit({
+    required SandchartEngine that,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSandchartEngine(
+            that,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 15,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiEngineSandchartEngineReplayExitConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiEngineSandchartEngineReplayExitConstMeta =>
+      const TaskConstMeta(
+        debugName: "SandchartEngine_replay_exit",
+        argNames: ["that"],
+      );
+
+  @override
+  Future<Uint8List> crateApiEngineSandchartEngineReplayExport({
+    required SandchartEngine that,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSandchartEngine(
+            that,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 16,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_u_8_strict,
+          decodeErrorData: sse_decode_bridge_error,
+        ),
+        constMeta: kCrateApiEngineSandchartEngineReplayExportConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiEngineSandchartEngineReplayExportConstMeta =>
+      const TaskConstMeta(
+        debugName: "SandchartEngine_replay_export",
+        argNames: ["that"],
+      );
+
+  @override
+  Future<String> crateApiEngineSandchartEngineReplayFileName({
+    required SandchartEngine that,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSandchartEngine(
+            that,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 17,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_String,
+          decodeErrorData: sse_decode_bridge_error,
+        ),
+        constMeta: kCrateApiEngineSandchartEngineReplayFileNameConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiEngineSandchartEngineReplayFileNameConstMeta =>
+      const TaskConstMeta(
+        debugName: "SandchartEngine_replay_file_name",
+        argNames: ["that"],
+      );
+
+  @override
+  Future<void> crateApiEngineSandchartEngineReplayModify({
+    required SandchartEngine that,
+    required PlatformInt64 cut,
+    required int id,
+    PlatformInt64? price,
+    PlatformInt64? qty,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSandchartEngine(
+            that,
+            serializer,
+          );
+          sse_encode_i_64(cut, serializer);
+          sse_encode_u_32(id, serializer);
+          sse_encode_opt_box_autoadd_i_64(price, serializer);
+          sse_encode_opt_box_autoadd_i_64(qty, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 18,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_bridge_error,
+        ),
+        constMeta: kCrateApiEngineSandchartEngineReplayModifyConstMeta,
+        argValues: [that, cut, id, price, qty],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiEngineSandchartEngineReplayModifyConstMeta =>
+      const TaskConstMeta(
+        debugName: "SandchartEngine_replay_modify",
+        argNames: ["that", "cut", "id", "price", "qty"],
+      );
+
+  @override
+  Future<ReplayStateDto> crateApiEngineSandchartEngineReplayOpen({
+    required SandchartEngine that,
+    required List<int> bytes,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSandchartEngine(
+            that,
+            serializer,
+          );
+          sse_encode_list_prim_u_8_loose(bytes, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 19,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_replay_state_dto,
+          decodeErrorData: sse_decode_bridge_error,
+        ),
+        constMeta: kCrateApiEngineSandchartEngineReplayOpenConstMeta,
+        argValues: [that, bytes],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiEngineSandchartEngineReplayOpenConstMeta =>
+      const TaskConstMeta(
+        debugName: "SandchartEngine_replay_open",
+        argNames: ["that", "bytes"],
+      );
+
+  @override
+  Future<void> crateApiEngineSandchartEngineReplayOrder({
+    required SandchartEngine that,
+    required PlatformInt64 cut,
+    required ReplayOrderSide side,
+    required ReplayOrderType orderType,
+    required PlatformInt64 qty,
+    PlatformInt64? price,
+    PlatformInt64? stop,
+    PlatformInt64? take,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSandchartEngine(
+            that,
+            serializer,
+          );
+          sse_encode_i_64(cut, serializer);
+          sse_encode_replay_order_side(side, serializer);
+          sse_encode_replay_order_type(orderType, serializer);
+          sse_encode_i_64(qty, serializer);
+          sse_encode_opt_box_autoadd_i_64(price, serializer);
+          sse_encode_opt_box_autoadd_i_64(stop, serializer);
+          sse_encode_opt_box_autoadd_i_64(take, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 20,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_bridge_error,
+        ),
+        constMeta: kCrateApiEngineSandchartEngineReplayOrderConstMeta,
+        argValues: [that, cut, side, orderType, qty, price, stop, take],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiEngineSandchartEngineReplayOrderConstMeta =>
+      const TaskConstMeta(
+        debugName: "SandchartEngine_replay_order",
+        argNames: [
+          "that",
+          "cut",
+          "side",
+          "orderType",
+          "qty",
+          "price",
+          "stop",
+          "take",
+        ],
+      );
+
+  @override
+  Future<void> crateApiEngineSandchartEngineReplayProtect({
+    required SandchartEngine that,
+    required PlatformInt64 cut,
+    PlatformInt64? stop,
+    PlatformInt64? take,
+    required bool noTake,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSandchartEngine(
+            that,
+            serializer,
+          );
+          sse_encode_i_64(cut, serializer);
+          sse_encode_opt_box_autoadd_i_64(stop, serializer);
+          sse_encode_opt_box_autoadd_i_64(take, serializer);
+          sse_encode_bool(noTake, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 21,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_bridge_error,
+        ),
+        constMeta: kCrateApiEngineSandchartEngineReplayProtectConstMeta,
+        argValues: [that, cut, stop, take, noTake],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiEngineSandchartEngineReplayProtectConstMeta =>
+      const TaskConstMeta(
+        debugName: "SandchartEngine_replay_protect",
+        argNames: ["that", "cut", "stop", "take", "noTake"],
+      );
+
+  @override
+  Future<void> crateApiEngineSandchartEngineReplaySetAccount({
+    required SandchartEngine that,
+    required PlatformInt64 balance,
+    required int feePpm,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSandchartEngine(
+            that,
+            serializer,
+          );
+          sse_encode_i_64(balance, serializer);
+          sse_encode_u_32(feePpm, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 22,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_bridge_error,
+        ),
+        constMeta: kCrateApiEngineSandchartEngineReplaySetAccountConstMeta,
+        argValues: [that, balance, feePpm],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiEngineSandchartEngineReplaySetAccountConstMeta =>
+      const TaskConstMeta(
+        debugName: "SandchartEngine_replay_set_account",
+        argNames: ["that", "balance", "feePpm"],
+      );
+
+  @override
+  Future<ReplayStateDto> crateApiEngineSandchartEngineReplayStart({
+    required SandchartEngine that,
+    required String source,
+    required String symbol,
+    required String base,
+    required PlatformInt64 startTime,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSandchartEngine(
+            that,
+            serializer,
+          );
+          sse_encode_String(source, serializer);
+          sse_encode_String(symbol, serializer);
+          sse_encode_String(base, serializer);
+          sse_encode_i_64(startTime, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 23,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_replay_state_dto,
+          decodeErrorData: sse_decode_bridge_error,
+        ),
+        constMeta: kCrateApiEngineSandchartEngineReplayStartConstMeta,
+        argValues: [that, source, symbol, base, startTime],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiEngineSandchartEngineReplayStartConstMeta =>
+      const TaskConstMeta(
+        debugName: "SandchartEngine_replay_start",
+        argNames: ["that", "source", "symbol", "base", "startTime"],
+      );
+
+  @override
+  Future<ReplayStateDto> crateApiEngineSandchartEngineReplayStartNear({
+    required SandchartEngine that,
+    required String source,
+    required String symbol,
+    required String base,
+    required PlatformInt64 time,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSandchartEngine(
+            that,
+            serializer,
+          );
+          sse_encode_String(source, serializer);
+          sse_encode_String(symbol, serializer);
+          sse_encode_String(base, serializer);
+          sse_encode_i_64(time, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 24,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_replay_state_dto,
+          decodeErrorData: sse_decode_bridge_error,
+        ),
+        constMeta: kCrateApiEngineSandchartEngineReplayStartNearConstMeta,
+        argValues: [that, source, symbol, base, time],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiEngineSandchartEngineReplayStartNearConstMeta =>
+      const TaskConstMeta(
+        debugName: "SandchartEngine_replay_start_near",
+        argNames: ["that", "source", "symbol", "base", "time"],
+      );
+
+  @override
+  Future<ReplayStateDto> crateApiEngineSandchartEngineReplayState({
+    required SandchartEngine that,
+    required String timeframe,
+    required int cursor,
+    required int tradesFrom,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSandchartEngine(
+            that,
+            serializer,
+          );
+          sse_encode_String(timeframe, serializer);
+          sse_encode_u_32(cursor, serializer);
+          sse_encode_u_32(tradesFrom, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 25,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_replay_state_dto,
+          decodeErrorData: sse_decode_bridge_error,
+        ),
+        constMeta: kCrateApiEngineSandchartEngineReplayStateConstMeta,
+        argValues: [that, timeframe, cursor, tradesFrom],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiEngineSandchartEngineReplayStateConstMeta =>
+      const TaskConstMeta(
+        debugName: "SandchartEngine_replay_state",
+        argNames: ["that", "timeframe", "cursor", "tradesFrom"],
+      );
+
+  @override
+  Future<PlatformInt64> crateApiEngineSandchartEngineReplayStep({
+    required SandchartEngine that,
+    required int n,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSandchartEngine(
+            that,
+            serializer,
+          );
+          sse_encode_u_32(n, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 26,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_i_64,
+          decodeErrorData: sse_decode_bridge_error,
+        ),
+        constMeta: kCrateApiEngineSandchartEngineReplayStepConstMeta,
+        argValues: [that, n],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiEngineSandchartEngineReplayStepConstMeta =>
+      const TaskConstMeta(
+        debugName: "SandchartEngine_replay_step",
+        argNames: ["that", "n"],
+      );
+
+  @override
+  Future<ReplayStepDto> crateApiEngineSandchartEngineReplayStepUntilExit({
+    required SandchartEngine that,
+    required int maxBars,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSandchartEngine(
+            that,
+            serializer,
+          );
+          sse_encode_u_32(maxBars, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 27,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_replay_step_dto,
+          decodeErrorData: sse_decode_bridge_error,
+        ),
+        constMeta: kCrateApiEngineSandchartEngineReplayStepUntilExitConstMeta,
+        argValues: [that, maxBars],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta
+  get kCrateApiEngineSandchartEngineReplayStepUntilExitConstMeta =>
+      const TaskConstMeta(
+        debugName: "SandchartEngine_replay_step_until_exit",
+        argNames: ["that", "maxBars"],
+      );
+
+  @override
   Future<List<DrawingDto>> crateApiEngineSandchartEngineSaveDrawings({
     required SandchartEngine that,
     required List<DrawingDto> drawings,
@@ -729,7 +1442,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 13,
+            funcId: 28,
             port: port_,
           );
         },
@@ -769,7 +1482,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 14,
+            funcId: 29,
             port: port_,
           );
         },
@@ -807,7 +1520,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 15,
+            funcId: 30,
             port: port_,
           );
         },
@@ -847,7 +1560,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 16,
+            funcId: 31,
             port: port_,
           );
         },
@@ -887,7 +1600,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 17,
+            funcId: 32,
             port: port_,
           );
         },
@@ -927,7 +1640,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 18,
+            funcId: 33,
             port: port_,
           );
         },
@@ -965,7 +1678,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 19,
+            funcId: 34,
             port: port_,
           );
         },
@@ -1001,7 +1714,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 20,
+            funcId: 35,
             port: port_,
           );
         },
@@ -1039,7 +1752,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 21,
+            funcId: 36,
             port: port_,
           );
         },
@@ -1078,7 +1791,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
             pdeCallFfi(
               generalizedFrbRustBinding,
               serializer,
-              funcId: 22,
+              funcId: 37,
               port: port_,
             );
           },
@@ -1119,7 +1832,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
             pdeCallFfi(
               generalizedFrbRustBinding,
               serializer,
-              funcId: 23,
+              funcId: 38,
               port: port_,
             );
           },
@@ -1166,7 +1879,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
             pdeCallFfi(
               generalizedFrbRustBinding,
               serializer,
-              funcId: 24,
+              funcId: 39,
               port: port_,
             );
           },
@@ -1207,7 +1920,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
             pdeCallFfi(
               generalizedFrbRustBinding,
               serializer,
-              funcId: 25,
+              funcId: 40,
               port: port_,
             );
           },
@@ -1245,7 +1958,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 26,
+            funcId: 41,
             port: port_,
           );
         },
@@ -1281,7 +1994,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 27,
+            funcId: 42,
             port: port_,
           );
         },
@@ -1308,7 +2021,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 28)!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 43)!;
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_String,
@@ -1330,7 +2043,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 29)!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 44)!;
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_String,
@@ -1355,7 +2068,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 30,
+            funcId: 45,
             port: port_,
           );
         },
@@ -1512,6 +2225,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  double dco_decode_box_autoadd_f_64(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw as double;
+  }
+
+  @protected
   PlatformInt64 dco_decode_box_autoadd_i_64(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return dco_decode_i_64(raw);
@@ -1527,6 +2246,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   NewAlertDto dco_decode_box_autoadd_new_alert_dto(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return dco_decode_new_alert_dto(raw);
+  }
+
+  @protected
+  ReplayPositionDto dco_decode_box_autoadd_replay_position_dto(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_replay_position_dto(raw);
   }
 
   @protected
@@ -1747,6 +2472,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<int> dco_decode_list_prim_u_8_loose(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw as List<int>;
+  }
+
+  @protected
   Uint8List dco_decode_list_prim_u_8_strict(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw as Uint8List;
@@ -1759,9 +2490,27 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<ReplayCancelledDto> dco_decode_list_replay_cancelled_dto(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_replay_cancelled_dto).toList();
+  }
+
+  @protected
+  List<ReplayOrderDto> dco_decode_list_replay_order_dto(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_replay_order_dto).toList();
+  }
+
+  @protected
   List<SettingDto> dco_decode_list_setting_dto(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>).map(dco_decode_setting_dto).toList();
+  }
+
+  @protected
+  List<TradeDto> dco_decode_list_trade_dto(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_trade_dto).toList();
   }
 
   @protected
@@ -1841,6 +2590,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  double? dco_decode_opt_box_autoadd_f_64(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_f_64(raw);
+  }
+
+  @protected
   PlatformInt64? dco_decode_opt_box_autoadd_i_64(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw == null ? null : dco_decode_box_autoadd_i_64(raw);
@@ -1850,6 +2605,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   InstrumentDto? dco_decode_opt_box_autoadd_instrument_dto(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw == null ? null : dco_decode_box_autoadd_instrument_dto(raw);
+  }
+
+  @protected
+  ReplayPositionDto? dco_decode_opt_box_autoadd_replay_position_dto(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_replay_position_dto(raw);
   }
 
   @protected
@@ -1911,6 +2674,148 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  ReplayCancelReason dco_decode_replay_cancel_reason(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return ReplayCancelReason.values[raw as int];
+  }
+
+  @protected
+  ReplayCancelledDto dco_decode_replay_cancelled_dto(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return ReplayCancelledDto(
+      id: dco_decode_u_32(arr[0]),
+      time: dco_decode_i_64(arr[1]),
+      reason: dco_decode_replay_cancel_reason(arr[2]),
+    );
+  }
+
+  @protected
+  ReplayOrderDto dco_decode_replay_order_dto(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 7)
+      throw Exception('unexpected arr length: expect 7 but see ${arr.length}');
+    return ReplayOrderDto(
+      id: dco_decode_u_32(arr[0]),
+      side: dco_decode_replay_order_side(arr[1]),
+      qty: dco_decode_i_64(arr[2]),
+      price: dco_decode_i_64(arr[3]),
+      stop: dco_decode_opt_box_autoadd_i_64(arr[4]),
+      take: dco_decode_opt_box_autoadd_i_64(arr[5]),
+      placed: dco_decode_i_64(arr[6]),
+    );
+  }
+
+  @protected
+  ReplayOrderSide dco_decode_replay_order_side(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return ReplayOrderSide.values[raw as int];
+  }
+
+  @protected
+  ReplayOrderType dco_decode_replay_order_type(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return ReplayOrderType.values[raw as int];
+  }
+
+  @protected
+  ReplayPositionDto dco_decode_replay_position_dto(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 7)
+      throw Exception('unexpected arr length: expect 7 but see ${arr.length}');
+    return ReplayPositionDto(
+      side: dco_decode_trade_side(arr[0]),
+      qty: dco_decode_i_64(arr[1]),
+      avgEntry: dco_decode_i_64(arr[2]),
+      stop: dco_decode_i_64(arr[3]),
+      take: dco_decode_opt_box_autoadd_i_64(arr[4]),
+      risk: dco_decode_i_64(arr[5]),
+      unrealized: dco_decode_i_64(arr[6]),
+    );
+  }
+
+  @protected
+  ReplayStateDto dco_decode_replay_state_dto(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 23)
+      throw Exception('unexpected arr length: expect 23 but see ${arr.length}');
+    return ReplayStateDto(
+      instrument: dco_decode_instrument_dto(arr[0]),
+      base: dco_decode_String(arr[1]),
+      timeframe: dco_decode_String(arr[2]),
+      start: dco_decode_u_32(arr[3]),
+      current: dco_decode_u_32(arr[4]),
+      cut: dco_decode_i_64(arr[5]),
+      atEnd: dco_decode_bool(arr[6]),
+      caughtUp: dco_decode_bool(arr[7]),
+      caughtUpAt: dco_decode_opt_box_autoadd_i_64(arr[8]),
+      partial: dco_decode_bool(arr[9]),
+      newerError: dco_decode_opt_String(arr[10]),
+      from: dco_decode_u_32(arr[11]),
+      bars: dco_decode_list_candle_dto(arr[12]),
+      tradesFrom: dco_decode_u_32(arr[13]),
+      trades: dco_decode_list_trade_dto(arr[14]),
+      stats: dco_decode_replay_stats_dto(arr[15]),
+      balance: dco_decode_i_64(arr[16]),
+      feePpm: dco_decode_u_32(arr[17]),
+      accountLocked: dco_decode_bool(arr[18]),
+      position: dco_decode_opt_box_autoadd_replay_position_dto(arr[19]),
+      orders: dco_decode_list_replay_order_dto(arr[20]),
+      cancelled: dco_decode_list_replay_cancelled_dto(arr[21]),
+      free: dco_decode_i_64(arr[22]),
+    );
+  }
+
+  @protected
+  ReplayStatsDto dco_decode_replay_stats_dto(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 15)
+      throw Exception('unexpected arr length: expect 15 but see ${arr.length}');
+    return ReplayStatsDto(
+      count: dco_decode_u_32(arr[0]),
+      wins: dco_decode_u_32(arr[1]),
+      losses: dco_decode_u_32(arr[2]),
+      winRate: dco_decode_f_64(arr[3]),
+      totalR: dco_decode_f_64(arr[4]),
+      averageR: dco_decode_f_64(arr[5]),
+      profitFactor: dco_decode_opt_box_autoadd_f_64(arr[6]),
+      maxDrawdownR: dco_decode_f_64(arr[7]),
+      longestLosingStreak: dco_decode_u_32(arr[8]),
+      netPnl: dco_decode_i_64(arr[9]),
+      fees: dco_decode_i_64(arr[10]),
+      returnPct: dco_decode_f_64(arr[11]),
+      balance: dco_decode_i_64(arr[12]),
+      maxDrawdown: dco_decode_i_64(arr[13]),
+      maxDrawdownPct: dco_decode_f_64(arr[14]),
+    );
+  }
+
+  @protected
+  ReplayStepDto dco_decode_replay_step_dto(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return ReplayStepDto(
+      cut: dco_decode_i_64(arr[0]),
+      bars: dco_decode_u_32(arr[1]),
+      stopped: dco_decode_replay_stopped(arr[2]),
+    );
+  }
+
+  @protected
+  ReplayStopped dco_decode_replay_stopped(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return ReplayStopped.values[raw as int];
+  }
+
+  @protected
   SettingDto dco_decode_setting_dto(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
@@ -1920,6 +2825,43 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       key: dco_decode_String(arr[0]),
       valueJson: dco_decode_String(arr[1]),
     );
+  }
+
+  @protected
+  TradeDto dco_decode_trade_dto(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 15)
+      throw Exception('unexpected arr length: expect 15 but see ${arr.length}');
+    return TradeDto(
+      side: dco_decode_trade_side(arr[0]),
+      entryTime: dco_decode_i_64(arr[1]),
+      entryPrice: dco_decode_i_64(arr[2]),
+      initialStop: dco_decode_i_64(arr[3]),
+      stop: dco_decode_i_64(arr[4]),
+      take: dco_decode_opt_box_autoadd_i_64(arr[5]),
+      exitTime: dco_decode_opt_box_autoadd_i_64(arr[6]),
+      exitPrice: dco_decode_opt_box_autoadd_i_64(arr[7]),
+      exit: dco_decode_trade_exit(arr[8]),
+      ambiguous: dco_decode_bool(arr[9]),
+      qty: dco_decode_i_64(arr[10]),
+      risk: dco_decode_i_64(arr[11]),
+      pnl: dco_decode_i_64(arr[12]),
+      fees: dco_decode_i_64(arr[13]),
+      r: dco_decode_f_64(arr[14]),
+    );
+  }
+
+  @protected
+  TradeExit dco_decode_trade_exit(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return TradeExit.values[raw as int];
+  }
+
+  @protected
+  TradeSide dco_decode_trade_side(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return TradeSide.values[raw as int];
   }
 
   @protected
@@ -2117,6 +3059,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  double sse_decode_box_autoadd_f_64(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_f_64(deserializer));
+  }
+
+  @protected
   PlatformInt64 sse_decode_box_autoadd_i_64(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return (sse_decode_i_64(deserializer));
@@ -2136,6 +3084,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return (sse_decode_new_alert_dto(deserializer));
+  }
+
+  @protected
+  ReplayPositionDto sse_decode_box_autoadd_replay_position_dto(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_replay_position_dto(deserializer));
   }
 
   @protected
@@ -2436,6 +3392,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<int> sse_decode_list_prim_u_8_loose(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var len_ = sse_decode_i_32(deserializer);
+    return deserializer.buffer.getUint8List(len_);
+  }
+
+  @protected
   Uint8List sse_decode_list_prim_u_8_strict(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var len_ = sse_decode_i_32(deserializer);
@@ -2455,6 +3418,34 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<ReplayCancelledDto> sse_decode_list_replay_cancelled_dto(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <ReplayCancelledDto>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_replay_cancelled_dto(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<ReplayOrderDto> sse_decode_list_replay_order_dto(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <ReplayOrderDto>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_replay_order_dto(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
   List<SettingDto> sse_decode_list_setting_dto(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
@@ -2462,6 +3453,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var ans_ = <SettingDto>[];
     for (var idx_ = 0; idx_ < len_; ++idx_) {
       ans_.add(sse_decode_setting_dto(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<TradeDto> sse_decode_list_trade_dto(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <TradeDto>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_trade_dto(deserializer));
     }
     return ans_;
   }
@@ -2570,6 +3573,17 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  double? sse_decode_opt_box_autoadd_f_64(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_f_64(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
   PlatformInt64? sse_decode_opt_box_autoadd_i_64(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
@@ -2588,6 +3602,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
     if (sse_decode_bool(deserializer)) {
       return (sse_decode_box_autoadd_instrument_dto(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  ReplayPositionDto? sse_decode_opt_box_autoadd_replay_position_dto(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_replay_position_dto(deserializer));
     } else {
       return null;
     }
@@ -2665,11 +3692,248 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  ReplayCancelReason sse_decode_replay_cancel_reason(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return ReplayCancelReason.values[inner];
+  }
+
+  @protected
+  ReplayCancelledDto sse_decode_replay_cancelled_dto(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_id = sse_decode_u_32(deserializer);
+    var var_time = sse_decode_i_64(deserializer);
+    var var_reason = sse_decode_replay_cancel_reason(deserializer);
+    return ReplayCancelledDto(id: var_id, time: var_time, reason: var_reason);
+  }
+
+  @protected
+  ReplayOrderDto sse_decode_replay_order_dto(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_id = sse_decode_u_32(deserializer);
+    var var_side = sse_decode_replay_order_side(deserializer);
+    var var_qty = sse_decode_i_64(deserializer);
+    var var_price = sse_decode_i_64(deserializer);
+    var var_stop = sse_decode_opt_box_autoadd_i_64(deserializer);
+    var var_take = sse_decode_opt_box_autoadd_i_64(deserializer);
+    var var_placed = sse_decode_i_64(deserializer);
+    return ReplayOrderDto(
+      id: var_id,
+      side: var_side,
+      qty: var_qty,
+      price: var_price,
+      stop: var_stop,
+      take: var_take,
+      placed: var_placed,
+    );
+  }
+
+  @protected
+  ReplayOrderSide sse_decode_replay_order_side(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return ReplayOrderSide.values[inner];
+  }
+
+  @protected
+  ReplayOrderType sse_decode_replay_order_type(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return ReplayOrderType.values[inner];
+  }
+
+  @protected
+  ReplayPositionDto sse_decode_replay_position_dto(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_side = sse_decode_trade_side(deserializer);
+    var var_qty = sse_decode_i_64(deserializer);
+    var var_avgEntry = sse_decode_i_64(deserializer);
+    var var_stop = sse_decode_i_64(deserializer);
+    var var_take = sse_decode_opt_box_autoadd_i_64(deserializer);
+    var var_risk = sse_decode_i_64(deserializer);
+    var var_unrealized = sse_decode_i_64(deserializer);
+    return ReplayPositionDto(
+      side: var_side,
+      qty: var_qty,
+      avgEntry: var_avgEntry,
+      stop: var_stop,
+      take: var_take,
+      risk: var_risk,
+      unrealized: var_unrealized,
+    );
+  }
+
+  @protected
+  ReplayStateDto sse_decode_replay_state_dto(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_instrument = sse_decode_instrument_dto(deserializer);
+    var var_base = sse_decode_String(deserializer);
+    var var_timeframe = sse_decode_String(deserializer);
+    var var_start = sse_decode_u_32(deserializer);
+    var var_current = sse_decode_u_32(deserializer);
+    var var_cut = sse_decode_i_64(deserializer);
+    var var_atEnd = sse_decode_bool(deserializer);
+    var var_caughtUp = sse_decode_bool(deserializer);
+    var var_caughtUpAt = sse_decode_opt_box_autoadd_i_64(deserializer);
+    var var_partial = sse_decode_bool(deserializer);
+    var var_newerError = sse_decode_opt_String(deserializer);
+    var var_from = sse_decode_u_32(deserializer);
+    var var_bars = sse_decode_list_candle_dto(deserializer);
+    var var_tradesFrom = sse_decode_u_32(deserializer);
+    var var_trades = sse_decode_list_trade_dto(deserializer);
+    var var_stats = sse_decode_replay_stats_dto(deserializer);
+    var var_balance = sse_decode_i_64(deserializer);
+    var var_feePpm = sse_decode_u_32(deserializer);
+    var var_accountLocked = sse_decode_bool(deserializer);
+    var var_position = sse_decode_opt_box_autoadd_replay_position_dto(
+      deserializer,
+    );
+    var var_orders = sse_decode_list_replay_order_dto(deserializer);
+    var var_cancelled = sse_decode_list_replay_cancelled_dto(deserializer);
+    var var_free = sse_decode_i_64(deserializer);
+    return ReplayStateDto(
+      instrument: var_instrument,
+      base: var_base,
+      timeframe: var_timeframe,
+      start: var_start,
+      current: var_current,
+      cut: var_cut,
+      atEnd: var_atEnd,
+      caughtUp: var_caughtUp,
+      caughtUpAt: var_caughtUpAt,
+      partial: var_partial,
+      newerError: var_newerError,
+      from: var_from,
+      bars: var_bars,
+      tradesFrom: var_tradesFrom,
+      trades: var_trades,
+      stats: var_stats,
+      balance: var_balance,
+      feePpm: var_feePpm,
+      accountLocked: var_accountLocked,
+      position: var_position,
+      orders: var_orders,
+      cancelled: var_cancelled,
+      free: var_free,
+    );
+  }
+
+  @protected
+  ReplayStatsDto sse_decode_replay_stats_dto(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_count = sse_decode_u_32(deserializer);
+    var var_wins = sse_decode_u_32(deserializer);
+    var var_losses = sse_decode_u_32(deserializer);
+    var var_winRate = sse_decode_f_64(deserializer);
+    var var_totalR = sse_decode_f_64(deserializer);
+    var var_averageR = sse_decode_f_64(deserializer);
+    var var_profitFactor = sse_decode_opt_box_autoadd_f_64(deserializer);
+    var var_maxDrawdownR = sse_decode_f_64(deserializer);
+    var var_longestLosingStreak = sse_decode_u_32(deserializer);
+    var var_netPnl = sse_decode_i_64(deserializer);
+    var var_fees = sse_decode_i_64(deserializer);
+    var var_returnPct = sse_decode_f_64(deserializer);
+    var var_balance = sse_decode_i_64(deserializer);
+    var var_maxDrawdown = sse_decode_i_64(deserializer);
+    var var_maxDrawdownPct = sse_decode_f_64(deserializer);
+    return ReplayStatsDto(
+      count: var_count,
+      wins: var_wins,
+      losses: var_losses,
+      winRate: var_winRate,
+      totalR: var_totalR,
+      averageR: var_averageR,
+      profitFactor: var_profitFactor,
+      maxDrawdownR: var_maxDrawdownR,
+      longestLosingStreak: var_longestLosingStreak,
+      netPnl: var_netPnl,
+      fees: var_fees,
+      returnPct: var_returnPct,
+      balance: var_balance,
+      maxDrawdown: var_maxDrawdown,
+      maxDrawdownPct: var_maxDrawdownPct,
+    );
+  }
+
+  @protected
+  ReplayStepDto sse_decode_replay_step_dto(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_cut = sse_decode_i_64(deserializer);
+    var var_bars = sse_decode_u_32(deserializer);
+    var var_stopped = sse_decode_replay_stopped(deserializer);
+    return ReplayStepDto(cut: var_cut, bars: var_bars, stopped: var_stopped);
+  }
+
+  @protected
+  ReplayStopped sse_decode_replay_stopped(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return ReplayStopped.values[inner];
+  }
+
+  @protected
   SettingDto sse_decode_setting_dto(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var var_key = sse_decode_String(deserializer);
     var var_valueJson = sse_decode_String(deserializer);
     return SettingDto(key: var_key, valueJson: var_valueJson);
+  }
+
+  @protected
+  TradeDto sse_decode_trade_dto(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_side = sse_decode_trade_side(deserializer);
+    var var_entryTime = sse_decode_i_64(deserializer);
+    var var_entryPrice = sse_decode_i_64(deserializer);
+    var var_initialStop = sse_decode_i_64(deserializer);
+    var var_stop = sse_decode_i_64(deserializer);
+    var var_take = sse_decode_opt_box_autoadd_i_64(deserializer);
+    var var_exitTime = sse_decode_opt_box_autoadd_i_64(deserializer);
+    var var_exitPrice = sse_decode_opt_box_autoadd_i_64(deserializer);
+    var var_exit = sse_decode_trade_exit(deserializer);
+    var var_ambiguous = sse_decode_bool(deserializer);
+    var var_qty = sse_decode_i_64(deserializer);
+    var var_risk = sse_decode_i_64(deserializer);
+    var var_pnl = sse_decode_i_64(deserializer);
+    var var_fees = sse_decode_i_64(deserializer);
+    var var_r = sse_decode_f_64(deserializer);
+    return TradeDto(
+      side: var_side,
+      entryTime: var_entryTime,
+      entryPrice: var_entryPrice,
+      initialStop: var_initialStop,
+      stop: var_stop,
+      take: var_take,
+      exitTime: var_exitTime,
+      exitPrice: var_exitPrice,
+      exit: var_exit,
+      ambiguous: var_ambiguous,
+      qty: var_qty,
+      risk: var_risk,
+      pnl: var_pnl,
+      fees: var_fees,
+      r: var_r,
+    );
+  }
+
+  @protected
+  TradeExit sse_decode_trade_exit(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return TradeExit.values[inner];
+  }
+
+  @protected
+  TradeSide sse_decode_trade_side(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return TradeSide.values[inner];
   }
 
   @protected
@@ -2900,6 +4164,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_box_autoadd_f_64(double self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_f_64(self, serializer);
+  }
+
+  @protected
   void sse_encode_box_autoadd_i_64(
     PlatformInt64 self,
     SseSerializer serializer,
@@ -2924,6 +4194,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_new_alert_dto(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_replay_position_dto(
+    ReplayPositionDto self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_replay_position_dto(self, serializer);
   }
 
   @protected
@@ -3164,6 +4443,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_list_prim_u_8_loose(
+    List<int> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    serializer.buffer.putUint8List(
+      self is Uint8List ? self : Uint8List.fromList(self),
+    );
+  }
+
+  @protected
   void sse_encode_list_prim_u_8_strict(
     Uint8List self,
     SseSerializer serializer,
@@ -3186,6 +4477,30 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_list_replay_cancelled_dto(
+    List<ReplayCancelledDto> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_replay_cancelled_dto(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_replay_order_dto(
+    List<ReplayOrderDto> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_replay_order_dto(item, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_list_setting_dto(
     List<SettingDto> self,
     SseSerializer serializer,
@@ -3194,6 +4509,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
       sse_encode_setting_dto(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_trade_dto(
+    List<TradeDto> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_trade_dto(item, serializer);
     }
   }
 
@@ -3282,6 +4609,16 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_opt_box_autoadd_f_64(double? self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_f_64(self, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_opt_box_autoadd_i_64(
     PlatformInt64? self,
     SseSerializer serializer,
@@ -3304,6 +4641,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_bool(self != null, serializer);
     if (self != null) {
       sse_encode_box_autoadd_instrument_dto(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_replay_position_dto(
+    ReplayPositionDto? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_replay_position_dto(self, serializer);
     }
   }
 
@@ -3360,10 +4710,181 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_replay_cancel_reason(
+    ReplayCancelReason self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_replay_cancelled_dto(
+    ReplayCancelledDto self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_u_32(self.id, serializer);
+    sse_encode_i_64(self.time, serializer);
+    sse_encode_replay_cancel_reason(self.reason, serializer);
+  }
+
+  @protected
+  void sse_encode_replay_order_dto(
+    ReplayOrderDto self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_u_32(self.id, serializer);
+    sse_encode_replay_order_side(self.side, serializer);
+    sse_encode_i_64(self.qty, serializer);
+    sse_encode_i_64(self.price, serializer);
+    sse_encode_opt_box_autoadd_i_64(self.stop, serializer);
+    sse_encode_opt_box_autoadd_i_64(self.take, serializer);
+    sse_encode_i_64(self.placed, serializer);
+  }
+
+  @protected
+  void sse_encode_replay_order_side(
+    ReplayOrderSide self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_replay_order_type(
+    ReplayOrderType self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_replay_position_dto(
+    ReplayPositionDto self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_trade_side(self.side, serializer);
+    sse_encode_i_64(self.qty, serializer);
+    sse_encode_i_64(self.avgEntry, serializer);
+    sse_encode_i_64(self.stop, serializer);
+    sse_encode_opt_box_autoadd_i_64(self.take, serializer);
+    sse_encode_i_64(self.risk, serializer);
+    sse_encode_i_64(self.unrealized, serializer);
+  }
+
+  @protected
+  void sse_encode_replay_state_dto(
+    ReplayStateDto self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_instrument_dto(self.instrument, serializer);
+    sse_encode_String(self.base, serializer);
+    sse_encode_String(self.timeframe, serializer);
+    sse_encode_u_32(self.start, serializer);
+    sse_encode_u_32(self.current, serializer);
+    sse_encode_i_64(self.cut, serializer);
+    sse_encode_bool(self.atEnd, serializer);
+    sse_encode_bool(self.caughtUp, serializer);
+    sse_encode_opt_box_autoadd_i_64(self.caughtUpAt, serializer);
+    sse_encode_bool(self.partial, serializer);
+    sse_encode_opt_String(self.newerError, serializer);
+    sse_encode_u_32(self.from, serializer);
+    sse_encode_list_candle_dto(self.bars, serializer);
+    sse_encode_u_32(self.tradesFrom, serializer);
+    sse_encode_list_trade_dto(self.trades, serializer);
+    sse_encode_replay_stats_dto(self.stats, serializer);
+    sse_encode_i_64(self.balance, serializer);
+    sse_encode_u_32(self.feePpm, serializer);
+    sse_encode_bool(self.accountLocked, serializer);
+    sse_encode_opt_box_autoadd_replay_position_dto(self.position, serializer);
+    sse_encode_list_replay_order_dto(self.orders, serializer);
+    sse_encode_list_replay_cancelled_dto(self.cancelled, serializer);
+    sse_encode_i_64(self.free, serializer);
+  }
+
+  @protected
+  void sse_encode_replay_stats_dto(
+    ReplayStatsDto self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_u_32(self.count, serializer);
+    sse_encode_u_32(self.wins, serializer);
+    sse_encode_u_32(self.losses, serializer);
+    sse_encode_f_64(self.winRate, serializer);
+    sse_encode_f_64(self.totalR, serializer);
+    sse_encode_f_64(self.averageR, serializer);
+    sse_encode_opt_box_autoadd_f_64(self.profitFactor, serializer);
+    sse_encode_f_64(self.maxDrawdownR, serializer);
+    sse_encode_u_32(self.longestLosingStreak, serializer);
+    sse_encode_i_64(self.netPnl, serializer);
+    sse_encode_i_64(self.fees, serializer);
+    sse_encode_f_64(self.returnPct, serializer);
+    sse_encode_i_64(self.balance, serializer);
+    sse_encode_i_64(self.maxDrawdown, serializer);
+    sse_encode_f_64(self.maxDrawdownPct, serializer);
+  }
+
+  @protected
+  void sse_encode_replay_step_dto(
+    ReplayStepDto self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_64(self.cut, serializer);
+    sse_encode_u_32(self.bars, serializer);
+    sse_encode_replay_stopped(self.stopped, serializer);
+  }
+
+  @protected
+  void sse_encode_replay_stopped(ReplayStopped self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
   void sse_encode_setting_dto(SettingDto self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_String(self.key, serializer);
     sse_encode_String(self.valueJson, serializer);
+  }
+
+  @protected
+  void sse_encode_trade_dto(TradeDto self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_trade_side(self.side, serializer);
+    sse_encode_i_64(self.entryTime, serializer);
+    sse_encode_i_64(self.entryPrice, serializer);
+    sse_encode_i_64(self.initialStop, serializer);
+    sse_encode_i_64(self.stop, serializer);
+    sse_encode_opt_box_autoadd_i_64(self.take, serializer);
+    sse_encode_opt_box_autoadd_i_64(self.exitTime, serializer);
+    sse_encode_opt_box_autoadd_i_64(self.exitPrice, serializer);
+    sse_encode_trade_exit(self.exit, serializer);
+    sse_encode_bool(self.ambiguous, serializer);
+    sse_encode_i_64(self.qty, serializer);
+    sse_encode_i_64(self.risk, serializer);
+    sse_encode_i_64(self.pnl, serializer);
+    sse_encode_i_64(self.fees, serializer);
+    sse_encode_f_64(self.r, serializer);
+  }
+
+  @protected
+  void sse_encode_trade_exit(TradeExit self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_trade_side(TradeSide self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
   }
 
   @protected
@@ -3509,6 +5030,155 @@ class SandchartEngineImpl extends RustOpaque implements SandchartEngine {
   /// Arms a fired alert again; it fires on the next crossing from now on.
   Future<AlertDto> rearmAlert({required String id}) => RustLib.instance.api
       .crateApiEngineSandchartEngineRearmAlert(that: this, id: id);
+
+  /// Cancels pending order `id`.
+  Future<void> replayCancel({required PlatformInt64 cut, required int id}) =>
+      RustLib.instance.api.crateApiEngineSandchartEngineReplayCancel(
+        that: this,
+        cut: cut,
+        id: id,
+      );
+
+  /// Closes the whole position at the close of the cut's bar.
+  Future<void> replayClose({required PlatformInt64 cut}) => RustLib.instance.api
+      .crateApiEngineSandchartEngineReplayClose(that: this, cut: cut);
+
+  /// Closes the session; the pair's live updates flow again.
+  Future<void> replayExit() =>
+      RustLib.instance.api.crateApiEngineSandchartEngineReplayExit(that: this);
+
+  /// The session as a `.replay` file (JSON, as desktop Sandchart writes it): no candle
+  /// after the cut.
+  Future<Uint8List> replayExport() => RustLib.instance.api
+      .crateApiEngineSandchartEngineReplayExport(that: this);
+
+  /// The default name of the session's file, `<symbol>-<base>.replay`.
+  Future<String> replayFileName() => RustLib.instance.api
+      .crateApiEngineSandchartEngineReplayFileName(that: this);
+
+  /// A new price and/or quantity for pending limit `id`.
+  Future<void> replayModify({
+    required PlatformInt64 cut,
+    required int id,
+    PlatformInt64? price,
+    PlatformInt64? qty,
+  }) => RustLib.instance.api.crateApiEngineSandchartEngineReplayModify(
+    that: this,
+    cut: cut,
+    id: id,
+    price: price,
+    qty: qty,
+  );
+
+  /// Opens a `.replay` file (from desktop or this app) as the session, at its cut, with
+  /// its trades. A file the engine refuses leaves the open session as it was.
+  Future<ReplayStateDto> replayOpen({required List<int> bytes}) => RustLib
+      .instance
+      .api
+      .crateApiEngineSandchartEngineReplayOpen(that: this, bytes: bytes);
+
+  /// A new order at the cut `cut`. A market order fills at the close of the cut's bar; a
+  /// limit at `price` from the next bar. `stop` (required while flat) and `take` become the
+  /// position's when the order opens it. The engine numbers it and checks the funds.
+  Future<void> replayOrder({
+    required PlatformInt64 cut,
+    required ReplayOrderSide side,
+    required ReplayOrderType orderType,
+    required PlatformInt64 qty,
+    PlatformInt64? price,
+    PlatformInt64? stop,
+    PlatformInt64? take,
+  }) => RustLib.instance.api.crateApiEngineSandchartEngineReplayOrder(
+    that: this,
+    cut: cut,
+    side: side,
+    orderType: orderType,
+    qty: qty,
+    price: price,
+    stop: stop,
+    take: take,
+  );
+
+  /// A new stop and/or take for the position; `no_take` removes the take.
+  Future<void> replayProtect({
+    required PlatformInt64 cut,
+    PlatformInt64? stop,
+    PlatformInt64? take,
+    required bool noTake,
+  }) => RustLib.instance.api.crateApiEngineSandchartEngineReplayProtect(
+    that: this,
+    cut: cut,
+    stop: stop,
+    take: take,
+    noTake: noTake,
+  );
+
+  /// The session's balance (quote price ticks) and fee (ppm); refused after the first order.
+  Future<void> replaySetAccount({
+    required PlatformInt64 balance,
+    required int feePpm,
+  }) => RustLib.instance.api.crateApiEngineSandchartEngineReplaySetAccount(
+    that: this,
+    balance: balance,
+    feePpm: feePpm,
+  );
+
+  /// Starts a replay of `source/symbol` stepping `base`, at the cached bar that opens at
+  /// `start_time` (one the chart showed), with up to 500 bars of context before it.
+  /// Replaces any open replay.
+  Future<ReplayStateDto> replayStart({
+    required String source,
+    required String symbol,
+    required String base,
+    required PlatformInt64 startTime,
+  }) => RustLib.instance.api.crateApiEngineSandchartEngineReplayStart(
+    that: this,
+    source: source,
+    symbol: symbol,
+    base: base,
+    startTime: startTime,
+  );
+
+  /// Starts a replay at the first bar that opens at or after `time` (ms), loading older
+  /// pages of `base` until they reach it (at most 50 pages); a time before the pair's
+  /// history starts at its first bar. For a start picked by date or at random.
+  Future<ReplayStateDto> replayStartNear({
+    required String source,
+    required String symbol,
+    required String base,
+    required PlatformInt64 time,
+  }) => RustLib.instance.api.crateApiEngineSandchartEngineReplayStartNear(
+    that: this,
+    source: source,
+    symbol: symbol,
+    base: base,
+    time: time,
+  );
+
+  /// The session as a chart of `timeframe` (the base or one built from it) shows it: bars
+  /// from index `cursor` on, trades from index `trades_from` on, and everything else whole.
+  Future<ReplayStateDto> replayState({
+    required String timeframe,
+    required int cursor,
+    required int tradesFrom,
+  }) => RustLib.instance.api.crateApiEngineSandchartEngineReplayState(
+    that: this,
+    timeframe: timeframe,
+    cursor: cursor,
+    tradesFrom: tradesFrom,
+  );
+
+  /// Reveals up to `n` more base bars; returns the cut. Refused once caught up.
+  Future<PlatformInt64> replayStep({required int n}) => RustLib.instance.api
+      .crateApiEngineSandchartEngineReplayStep(that: this, n: n);
+
+  /// Reveals bars until the open trade exits (or, flat, until an order fills and that
+  /// trade exits), at most `max_bars` (1 to 5,000), or until no bar is left.
+  Future<ReplayStepDto> replayStepUntilExit({required int maxBars}) =>
+      RustLib.instance.api.crateApiEngineSandchartEngineReplayStepUntilExit(
+        that: this,
+        maxBars: maxBars,
+      );
 
   /// Validates and stores drawings (new ones or replacements by id) in one write: all
   /// or none. Returns them as saved, rescaled to the pair's tick size and with
