@@ -16,6 +16,30 @@ import 'package:injectable/injectable.dart' as _i526;
 import 'package:sandchart_mobile/core/di/injection.dart' as _i67;
 import 'package:sandchart_mobile/core/engine/engine_handle.dart' as _i527;
 import 'package:sandchart_mobile/core/network/host_policy.dart' as _i317;
+import 'package:sandchart_mobile/features/alerts/data/datasources/alerts_engine_data_source.dart'
+    as _i421;
+import 'package:sandchart_mobile/features/alerts/data/notifications/local_alert_notifier.dart'
+    as _i492;
+import 'package:sandchart_mobile/features/alerts/data/repositories/alerts_repository_impl.dart'
+    as _i811;
+import 'package:sandchart_mobile/features/alerts/domain/repositories/alert_notifier.dart'
+    as _i68;
+import 'package:sandchart_mobile/features/alerts/domain/repositories/alerts_repository.dart'
+    as _i94;
+import 'package:sandchart_mobile/features/alerts/domain/usecases/create_alert.dart'
+    as _i925;
+import 'package:sandchart_mobile/features/alerts/domain/usecases/delete_alert.dart'
+    as _i241;
+import 'package:sandchart_mobile/features/alerts/domain/usecases/notify_fired_alert.dart'
+    as _i24;
+import 'package:sandchart_mobile/features/alerts/domain/usecases/rearm_alert.dart'
+    as _i633;
+import 'package:sandchart_mobile/features/alerts/domain/usecases/watch_alert_taps.dart'
+    as _i166;
+import 'package:sandchart_mobile/features/alerts/domain/usecases/watch_alerts.dart'
+    as _i575;
+import 'package:sandchart_mobile/features/alerts/domain/usecases/watch_fired_alerts.dart'
+    as _i407;
 import 'package:sandchart_mobile/features/chart/data/datasources/chart_engine_data_source.dart'
     as _i776;
 import 'package:sandchart_mobile/features/chart/data/repositories/chart_repository_impl.dart'
@@ -104,6 +128,13 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i1024.AppInfoDataSource>(
       () => _i1024.AppInfoEngineDataSource(),
     );
+    gh.lazySingleton<_i68.AlertNotifier>(() => _i492.LocalAlertNotifier());
+    gh.factory<_i24.NotifyFiredAlert>(
+      () => _i24.NotifyFiredAlert(gh<_i68.AlertNotifier>()),
+    );
+    gh.factory<_i166.WatchAlertTaps>(
+      () => _i166.WatchAlertTaps(gh<_i68.AlertNotifier>()),
+    );
     gh.lazySingleton<_i317.HostPolicy>(
       () => coreModule.hostPolicy(gh<_i527.EngineHandle>()),
     );
@@ -120,6 +151,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i807.ConnectionDataSource>(
       () => _i807.ConnectionEngineDataSource(gh<_i527.EngineHandle>()),
     );
+    gh.lazySingleton<_i421.AlertsDataSource>(
+      () => _i421.AlertsEngineDataSource(gh<_i527.EngineHandle>()),
+    );
     gh.lazySingleton<_i1002.AppInfoRepository>(
       () => _i119.AppInfoRepositoryImpl(gh<_i1024.AppInfoDataSource>()),
     );
@@ -128,6 +162,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i211.ConnectionRepository>(
       () => _i72.ConnectionRepositoryImpl(gh<_i807.ConnectionDataSource>()),
+    );
+    gh.lazySingleton<_i94.AlertsRepository>(
+      () => _i811.AlertsRepositoryImpl(gh<_i421.AlertsDataSource>()),
     );
     gh.lazySingleton<_i714.ModulesRepository>(
       () => _i328.ModulesRepositoryImpl(gh<_i11.SettingsDataSource>()),
@@ -168,8 +205,26 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i621.MarketRepository>(
       () => _i974.MarketRepositoryImpl(gh<_i224.MarketDataSource>()),
     );
+    gh.factory<_i925.CreateAlert>(
+      () => _i925.CreateAlert(
+        gh<_i94.AlertsRepository>(),
+        gh<_i68.AlertNotifier>(),
+      ),
+    );
     gh.factory<_i550.ConnectionCubit>(
       () => _i550.ConnectionCubit(gh<_i422.WatchConnectionStatus>()),
+    );
+    gh.factory<_i241.DeleteAlert>(
+      () => _i241.DeleteAlert(gh<_i94.AlertsRepository>()),
+    );
+    gh.factory<_i633.RearmAlert>(
+      () => _i633.RearmAlert(gh<_i94.AlertsRepository>()),
+    );
+    gh.factory<_i575.WatchAlerts>(
+      () => _i575.WatchAlerts(gh<_i94.AlertsRepository>()),
+    );
+    gh.factory<_i407.WatchFiredAlerts>(
+      () => _i407.WatchFiredAlerts(gh<_i94.AlertsRepository>()),
     );
     gh.factory<_i74.AboutCubit>(() => _i74.AboutCubit(gh<_i341.GetAppInfo>()));
     gh.factory<_i272.AddToWatchlist>(
