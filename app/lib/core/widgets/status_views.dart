@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:sandchart_mobile/core/theme/theme_context.dart';
 import 'package:sandchart_mobile/core/theme/tokens.dart';
+import 'package:sandchart_mobile/l10n/l10n.dart';
 
 /// Shared loading / error / empty / placeholder views, so every screen shows
 /// these states the same way (plan: every state has a loading and error view).
@@ -69,11 +70,14 @@ class ErrorView extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MessageView(
     icon: Icons.error_outline,
-    title: 'Something went wrong',
+    title: context.l10n.commonErrorTitle,
     message: message,
     action: onRetry == null
         ? null
-        : OutlinedButton(onPressed: onRetry, child: const Text('Try again')),
+        : OutlinedButton(
+            onPressed: onRetry,
+            child: Text(context.l10n.commonRetry),
+          ),
   );
 }
 
@@ -92,6 +96,6 @@ class ComingSoonView extends StatelessWidget {
   Widget build(BuildContext context) => MessageView(
     icon: Icons.construction_outlined,
     title: title,
-    message: 'Arrives in $milestone',
+    message: context.l10n.commonComingSoon(milestone),
   );
 }

@@ -1,0 +1,40 @@
+{
+  "@@locale": "en",
+  "appTitle": "Sandchart",
+  "@appTitle": {"description": "App name, shown by the OS task switcher."},
+
+  "navChart": "Chart",
+  "@navChart": {"description": "Bottom bar / rail destination: the chart tab."},
+  "navWatchlist": "Watchlist",
+  "@navWatchlist": {"description": "Bottom bar / rail destination: the watchlist tab."},
+  "navAlerts": "Alerts",
+  "@navAlerts": {"description": "Bottom bar / rail destination: the alerts tab."},
+  "navSettings": "Settings",
+  "@navSettings": {"description": "Bottom bar / rail destination: the settings tab."},
+
+  "commonErrorTitle": "Something went wrong",
+  "@commonErrorTitle": {"description": "Title of the shared error view."},
+  "commonRetry": "Try again",
+  "@commonRetry": {"description": "Button that repeats a failed action."},
+  "commonComingSoon": "Arrives in {milestone}",
+  "@commonComingSoon": {
+    "description": "Placeholder for a screen a later milestone builds.",
+    "placeholders": {"milestone": {"type": "String", "example": "M8"}}
+  },
+
+  "settingsTitle": "Settings",
+  "@settingsTitle": {"description": "Settings page title."},
+  "settingsModules": "Modules and hosts",
+  "@settingsModules": {"description": "Settings entry and page title: data modules and the hosts they contact."},
+  "settingsAbout": "About",
+  "@settingsAbout": {"description": "Settings entry and page title: versions and licence."},
+
+  "aboutAppName": "Sandchart mobile",
+  "@aboutAppName": {"description": "First row of the About page."},
+  "aboutBridge": "Bridge",
+  "@aboutBridge": {"description": "About row: version of the Rust bridge."},
+  "aboutCore": "Sandchart core",
+  "@aboutCore": {"description": "About row: commit of the Sandchart core."},
+  "aboutLicence": "Licence",
+  "@aboutLicence": {"description": "About row: the licence of the app."}
+}
