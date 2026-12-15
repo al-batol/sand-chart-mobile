@@ -15,10 +15,14 @@ flutter_rust_bridge = "=2.13.0"
 sandchart-core.workspace = true
 sandchart-data.workspace = true
 sandchart-engine.workspace = true
+# Indicator metadata types (Meta, ParamKind, SeriesData) that the engine does not re-export.
+sandchart-indicators.workspace = true
 serde_json = "1"
 tokio = { version = "1", features = ["rt-multi-thread", "sync", "time"] }
 
 [dev-dependencies]
+# Seeds a database with candles before the engine opens it (indicator tests).
+sandchart-store.workspace = true
 tempfile = "3"
 
 [lints.rust]
