@@ -6,6 +6,7 @@
 import '../frb_generated.dart';
 import 'alerts.dart';
 import 'chart.dart';
+import 'drawings.dart';
 import 'dto.dart';
 import 'market.dart';
 
@@ -27,11 +28,23 @@ abstract class SandchartEngine implements RustOpaqueInterface {
 
   Future<void> deleteAlert({required String id});
 
+  /// Removes drawings, and the alerts that follow them, in one write. Unknown ids are
+  /// not an error; a malformed one is `InvalidInput`.
+  Future<void> deleteDrawings({required List<String> ids});
+
   /// The last opened chart and whether to restore it.
   Future<LastChartDto> lastChart();
 
   /// Every alert, oldest first.
   Future<List<AlertDto>> listAlerts();
+
+  /// The drawings of a pair in paint order, at the pair's current price scale. Ones
+  /// that cannot be shown (a kind from a newer version, prices that no longer fit the
+  /// tick size) are left out but stay stored.
+  Future<List<DrawingDto>> listDrawings({
+    required String source,
+    required String symbol,
+  });
 
   /// One page of candles: the newest when `before` is `None`, otherwise the page that
   /// ends just before `before` (ms). `timeframe` is a code such as `1m`, `1h` or `1d`.
@@ -54,6 +67,16 @@ abstract class SandchartEngine implements RustOpaqueInterface {
     dataDir: dataDir,
     cacheDir: cacheDir,
   );
+
+  /// The outcome of each position over the cached bars of `timeframe`, in the order
+  /// given. While a replay of the pair and timeframe is open only its revealed bars
+  /// count.
+  Future<List<PositionOutcomeDto>> positionOutcomes({
+    required String source,
+    required String symbol,
+    required String timeframe,
+    required List<PositionDto> positions,
+  });
 
   /// Arms a fired alert again; it fires on the next crossing from now on.
   Future<AlertDto> rearmAlert({required String id});
@@ -147,6 +170,12 @@ abstract class SandchartEngine implements RustOpaqueInterface {
   /// Reveals bars until the open trade exits (or, flat, until an order fills and that
   /// trade exits), at most `max_bars` (1 to 5,000), or until no bar is left.
   Future<ReplayStepDto> replayStepUntilExit({required int maxBars});
+
+  /// Validates and stores drawings (new ones or replacements by id) in one write: all
+  /// or none. Returns them as saved, rescaled to the pair's tick size and with
+  /// `updated_at` set, in the order given. Refused (`InvalidInput`) for a broken rule,
+  /// an unknown pair or more than a pair can hold.
+  Future<List<DrawingDto>> saveDrawings({required List<DrawingDto> drawings});
 
   /// Instruments whose symbol, base or quote matches `query`, best first.
   Future<List<InstrumentDto>> search({

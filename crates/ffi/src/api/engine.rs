@@ -29,6 +29,7 @@ impl SandchartEngine {
     /// Opens (or creates) the database in `data_dir`; compiled indicators are cached in
     /// `cache_dir`. Starts the module watcher and the alert service, like the desktop shell does.
     pub fn open(data_dir: String, cache_dir: Option<String>) -> Result<Self, BridgeError> {
+        crate::tls::use_system_roots();
         let data_dir = PathBuf::from(data_dir);
         std::fs::create_dir_all(&data_dir).map_err(|e| BridgeError::invalid(e.to_string()))?;
         let cache_dir = cache_dir.map(PathBuf::from);

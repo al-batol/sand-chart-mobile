@@ -35,4 +35,33 @@ abstract final class Palette {
   static const Color warning = Color(0xFFF5A524);
   static const Color error = Color(0xFFE5484D);
   static const Color success = Color(0xFF30A46C);
+
+  // Series palette: eight slots shared by indicator lines and drawings, calm,
+  // apart from each other and from the candles (upstream `indicatorPalette`).
+  static const List<Color> seriesDark = [
+    Color(0xFF6E9FD8),
+    Color(0xFFD7A85A),
+    Color(0xFF4FB0A0),
+    Color(0xFFA58BD6),
+    Color(0xFFD9829B),
+    Color(0xFF94B85E),
+    Color(0xFFE08A5C),
+    Color(0xFF8FA3B8),
+  ];
+  static const List<Color> seriesLight = [
+    Color(0xFF2F6DB5),
+    Color(0xFFB07A1E),
+    Color(0xFF1F8A7A),
+    Color(0xFF7357B8),
+    Color(0xFFB84F6E),
+    Color(0xFF5E8A2A),
+    Color(0xFFC2602E),
+    Color(0xFF5E7085),
+  ];
+
+  // Position drawing zones, both grey: profit lighter, risk darker.
+  static const Color positionProfitDark = Color(0x29D2D2D6);
+  static const Color positionRiskDark = Color(0x4D78787E);
+  static const Color positionProfitLight = Color(0x0D111111);
+  static const Color positionRiskLight = Color(0x21111111);
 }
