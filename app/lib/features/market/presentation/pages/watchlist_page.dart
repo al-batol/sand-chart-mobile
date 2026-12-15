@@ -1,3 +1,4 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -5,6 +6,7 @@ import 'package:sandchart_mobile/core/layout/responsive_builder.dart';
 import 'package:sandchart_mobile/core/router/routes.dart';
 import 'package:sandchart_mobile/features/chart/domain/entities/instrument.dart';
 import 'package:sandchart_mobile/features/connection/presentation/widgets/connection_indicator.dart';
+import 'package:sandchart_mobile/features/market/presentation/cubit/watchlist_cubit.dart';
 import 'package:sandchart_mobile/features/market/presentation/widgets/watchlist_pane.dart';
 import 'package:sandchart_mobile/l10n/l10n.dart';
 
@@ -12,13 +14,20 @@ import 'package:sandchart_mobile/l10n/l10n.dart';
 class WatchlistPage extends StatelessWidget {
   const WatchlistPage({super.key});
 
-  static void openChart(BuildContext context, InstrumentId id) => context.go(
-    AppRoutes.chart(
-      id.symbol,
-      AppRoutes.defaultTimeframe,
-      source: id.source == InstrumentId.defaultSource ? null : id.source,
-    ),
-  );
+  /// Opens the pair's chart on the timeframe of the last opened chart.
+  static Future<void> openChart(BuildContext context, InstrumentId id) async {
+    final tf = await context.read<WatchlistCubit>().chartTimeframe(
+      fallback: AppRoutes.defaultTimeframe,
+    );
+    if (!context.mounted) return;
+    context.go(
+      AppRoutes.chart(
+        id.symbol,
+        tf,
+        source: id.source == InstrumentId.defaultSource ? null : id.source,
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) => Scaffold(

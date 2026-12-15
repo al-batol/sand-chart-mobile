@@ -6,6 +6,9 @@ import 'package:mocktail/mocktail.dart';
 import 'package:sandchart_mobile/core/error/failures.dart';
 import 'package:sandchart_mobile/core/usecase/usecase.dart';
 import 'package:sandchart_mobile/features/chart/domain/entities/instrument.dart';
+import 'package:sandchart_mobile/features/chart/domain/entities/last_chart.dart';
+import 'package:sandchart_mobile/features/chart/domain/entities/timeframe.dart';
+import 'package:sandchart_mobile/features/chart/domain/usecases/last_chart_usecases.dart';
 import 'package:sandchart_mobile/features/market/domain/usecases/edit_watchlist.dart';
 import 'package:sandchart_mobile/features/market/domain/usecases/get_watchlist.dart';
 import 'package:sandchart_mobile/features/market/domain/usecases/get_watchlist_quotes.dart';
@@ -23,12 +26,15 @@ class _MockRemove extends Mock implements RemoveFromWatchlist;
 
 class _MockMove extends Mock implements MoveInWatchlist;
 
+class _MockLastChart extends Mock implements GetLastChart;
+
 void main() {
   late _MockGet get;
   late _MockQuotes quotes;
   late _MockAdd add;
   late _MockRemove remove;
   late _MockMove move;
+  late _MockLastChart lastChart;
 
   setUpAll(() {
     registerFallbackValue(const NoParams());
@@ -42,11 +48,13 @@ void main() {
     add = _MockAdd();
     remove = _MockRemove();
     move = _MockMove();
+    lastChart = _MockLastChart();
     when(() => quotes(any()))
         .thenAnswer((_) async => const Right([btcQuote, ethQuote]));
   });
 
-  WatchlistCubit build() => WatchlistCubit(get, quotes, add, remove, move);
+  WatchlistCubit build() =>
+      WatchlistCubit(get, quotes, add, remove, move, lastChart);
 
   final quoteMap = {btcId: btcQuote, ethId: ethQuote};
   const ready = WatchlistState(
@@ -175,5 +183,21 @@ void main() {
     await tester.pump(WatchlistCubit.quoteInterval * 3);
     verifyNever(() => quotes(any()));
     await cubit.close();
+  });
+
+  group('chartTimeframe', () {
+    test('uses the timeframe of the last opened chart', () async {
+      final tf = Timeframe.tryParse('4h')!;
+      when(() => lastChart(any())).thenAnswer(
+        (_) async => Right(LastChart(id: btcId, timeframe: tf, restore: true)),
+      );
+      expect(await build().chartTimeframe(fallback: '1h'), '4h');
+    });
+
+    test('falls back when it cannot be read', () async {
+      when(() => lastChart(any()))
+          .thenAnswer((_) async => const Left(StorageFailure('db')));
+      expect(await build().chartTimeframe(fallback: '1h'), '1h');
+    });
   });
 }

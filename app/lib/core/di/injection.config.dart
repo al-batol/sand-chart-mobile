@@ -159,15 +159,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i493.WatchLiveCandles>(
       () => _i493.WatchLiveCandles(gh<_i318.ChartRepository>()),
     );
-    gh.factory<_i386.WatchlistCubit>(
-      () => _i386.WatchlistCubit(
-        gh<_i299.GetWatchlist>(),
-        gh<_i237.GetWatchlistQuotes>(),
-        gh<_i272.AddToWatchlist>(),
-        gh<_i272.RemoveFromWatchlist>(),
-        gh<_i272.MoveInWatchlist>(),
-      ),
-    );
     gh.factory<_i547.SearchBloc>(
       () => _i547.SearchBloc(
         gh<_i743.SearchInstruments>(),
@@ -180,6 +171,16 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i1022.LoadOlderCandles>(),
         gh<_i493.WatchLiveCandles>(),
         gh<_i280.SaveLastChart>(),
+      ),
+    );
+    gh.factory<_i386.WatchlistCubit>(
+      () => _i386.WatchlistCubit(
+        gh<_i299.GetWatchlist>(),
+        gh<_i237.GetWatchlistQuotes>(),
+        gh<_i272.AddToWatchlist>(),
+        gh<_i272.RemoveFromWatchlist>(),
+        gh<_i272.MoveInWatchlist>(),
+        gh<_i280.GetLastChart>(),
       ),
     );
     return this;
