@@ -55,4 +55,70 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutLicence => 'Licence';
+
+  @override
+  String get marketSearchTitle => 'Search pairs';
+
+  @override
+  String get marketSearchHint => 'Symbol, for example BTCUSDT';
+
+  @override
+  String get marketSearchPrompt => 'Type a symbol to find a pair';
+
+  @override
+  String get marketSearchClear => 'Clear';
+
+  @override
+  String get marketSearchSyncing => 'Updating the pair list…';
+
+  @override
+  String get marketSearchSyncFailed =>
+      'The pair list could not be updated. Showing saved pairs.';
+
+  @override
+  String get marketWatchlistTitle => 'Watchlist';
+
+  @override
+  String get marketWatchlistEmptyTitle => 'Your watchlist is empty';
+
+  @override
+  String get marketWatchlistEmptyMessage =>
+      'Add pairs to follow their price and 24 h change.';
+
+  @override
+  String get marketAddPairs => 'Add pairs';
+
+  @override
+  String get marketAddToWatchlist => 'Add to watchlist';
+
+  @override
+  String get marketRemoveFromWatchlist => 'Remove from watchlist';
+
+  @override
+  String get marketReorder => 'Drag to reorder';
+
+  @override
+  String get marketQuotesFailed => 'Prices could not be updated';
+
+  @override
+  String get marketEditFailed => 'The watchlist could not be saved';
+
+  @override
+  String get marketNoPrice => 'No price';
+
+  @override
+  String get marketErrorProvider =>
+      'The exchange could not be reached. Check your connection.';
+
+  @override
+  String get marketErrorModuleOff =>
+      'This data source is turned off in Settings.';
+
+  @override
+  String get marketErrorStorage => 'Saved data could not be read.';
+
+  @override
+  String marketSearchNoResults(String query) {
+    return 'No pairs match \"$query\"';
+  }
 }
