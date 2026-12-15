@@ -16,6 +16,22 @@ import 'package:injectable/injectable.dart' as _i526;
 import 'package:sandchart_mobile/core/di/injection.dart' as _i67;
 import 'package:sandchart_mobile/core/engine/engine_handle.dart' as _i527;
 import 'package:sandchart_mobile/core/network/host_policy.dart' as _i317;
+import 'package:sandchart_mobile/features/chart/data/datasources/chart_engine_data_source.dart'
+    as _i776;
+import 'package:sandchart_mobile/features/chart/data/repositories/chart_repository_impl.dart'
+    as _i779;
+import 'package:sandchart_mobile/features/chart/domain/repositories/chart_repository.dart'
+    as _i318;
+import 'package:sandchart_mobile/features/chart/domain/usecases/last_chart_usecases.dart'
+    as _i280;
+import 'package:sandchart_mobile/features/chart/domain/usecases/load_candles.dart'
+    as _i1058;
+import 'package:sandchart_mobile/features/chart/domain/usecases/load_older_candles.dart'
+    as _i1022;
+import 'package:sandchart_mobile/features/chart/domain/usecases/watch_live_candles.dart'
+    as _i493;
+import 'package:sandchart_mobile/features/chart/presentation/bloc/chart_bloc.dart'
+    as _i269;
 import 'package:sandchart_mobile/features/connection/data/datasources/connection_engine_data_source.dart'
     as _i807;
 import 'package:sandchart_mobile/features/connection/data/repositories/connection_repository_impl.dart'
@@ -26,6 +42,22 @@ import 'package:sandchart_mobile/features/connection/domain/usecases/watch_conne
     as _i422;
 import 'package:sandchart_mobile/features/connection/presentation/cubit/connection_cubit.dart'
     as _i550;
+import 'package:sandchart_mobile/features/market/data/datasources/market_engine_data_source.dart'
+    as _i224;
+import 'package:sandchart_mobile/features/market/data/repositories/market_repository_impl.dart'
+    as _i974;
+import 'package:sandchart_mobile/features/market/domain/repositories/market_repository.dart'
+    as _i621;
+import 'package:sandchart_mobile/features/market/domain/usecases/edit_watchlist.dart'
+    as _i272;
+import 'package:sandchart_mobile/features/market/domain/usecases/get_watchlist.dart'
+    as _i299;
+import 'package:sandchart_mobile/features/market/domain/usecases/get_watchlist_quotes.dart'
+    as _i237;
+import 'package:sandchart_mobile/features/market/domain/usecases/search_instruments.dart'
+    as _i743;
+import 'package:sandchart_mobile/features/market/domain/usecases/sync_instruments.dart'
+    as _i903;
 import 'package:sandchart_mobile/features/settings/data/datasources/app_info_engine_data_source.dart'
     as _i1024;
 import 'package:sandchart_mobile/features/settings/data/datasources/settings_engine_data_source.dart'
@@ -72,7 +104,13 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i11.SettingsDataSource>(
       () => _i11.SettingsEngineDataSource(gh<_i527.EngineHandle>()),
     );
+    gh.lazySingleton<_i224.MarketDataSource>(
+      () => _i224.MarketEngineDataSource(gh<_i527.EngineHandle>()),
+    );
     gh.lazySingleton<_i361.Dio>(() => coreModule.dio(gh<_i317.HostPolicy>()));
+    gh.lazySingleton<_i776.ChartDataSource>(
+      () => _i776.ChartEngineDataSource(gh<_i527.EngineHandle>()),
+    );
     gh.lazySingleton<_i807.ConnectionDataSource>(
       () => _i807.ConnectionEngineDataSource(gh<_i527.EngineHandle>()),
     );
@@ -112,10 +150,60 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i84.ClearModuleData>(
       () => _i84.ClearModuleData(gh<_i714.ModulesRepository>()),
     );
+    gh.lazySingleton<_i318.ChartRepository>(
+      () => _i779.ChartRepositoryImpl(gh<_i776.ChartDataSource>()),
+    );
+    gh.lazySingleton<_i621.MarketRepository>(
+      () => _i974.MarketRepositoryImpl(gh<_i224.MarketDataSource>()),
+    );
     gh.factory<_i550.ConnectionCubit>(
       () => _i550.ConnectionCubit(gh<_i422.WatchConnectionStatus>()),
     );
     gh.factory<_i74.AboutCubit>(() => _i74.AboutCubit(gh<_i341.GetAppInfo>()));
+    gh.factory<_i272.AddToWatchlist>(
+      () => _i272.AddToWatchlist(gh<_i621.MarketRepository>()),
+    );
+    gh.factory<_i272.RemoveFromWatchlist>(
+      () => _i272.RemoveFromWatchlist(gh<_i621.MarketRepository>()),
+    );
+    gh.factory<_i272.MoveInWatchlist>(
+      () => _i272.MoveInWatchlist(gh<_i621.MarketRepository>()),
+    );
+    gh.factory<_i299.GetWatchlist>(
+      () => _i299.GetWatchlist(gh<_i621.MarketRepository>()),
+    );
+    gh.factory<_i237.GetWatchlistQuotes>(
+      () => _i237.GetWatchlistQuotes(gh<_i621.MarketRepository>()),
+    );
+    gh.factory<_i743.SearchInstruments>(
+      () => _i743.SearchInstruments(gh<_i621.MarketRepository>()),
+    );
+    gh.factory<_i903.SyncInstruments>(
+      () => _i903.SyncInstruments(gh<_i621.MarketRepository>()),
+    );
+    gh.factory<_i280.GetLastChart>(
+      () => _i280.GetLastChart(gh<_i318.ChartRepository>()),
+    );
+    gh.factory<_i280.SaveLastChart>(
+      () => _i280.SaveLastChart(gh<_i318.ChartRepository>()),
+    );
+    gh.factory<_i1058.LoadCandles>(
+      () => _i1058.LoadCandles(gh<_i318.ChartRepository>()),
+    );
+    gh.factory<_i1022.LoadOlderCandles>(
+      () => _i1022.LoadOlderCandles(gh<_i318.ChartRepository>()),
+    );
+    gh.factory<_i493.WatchLiveCandles>(
+      () => _i493.WatchLiveCandles(gh<_i318.ChartRepository>()),
+    );
+    gh.factory<_i269.ChartBloc>(
+      () => _i269.ChartBloc(
+        gh<_i1058.LoadCandles>(),
+        gh<_i1022.LoadOlderCandles>(),
+        gh<_i493.WatchLiveCandles>(),
+        gh<_i280.SaveLastChart>(),
+      ),
+    );
     return this;
   }
 }
