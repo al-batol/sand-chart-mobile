@@ -10,6 +10,7 @@ import 'package:sandchart_chart/src/engine/price_scale.dart';
 import 'package:sandchart_chart/src/engine/series.dart';
 import 'package:sandchart_chart/src/engine/viewport.dart';
 import 'package:sandchart_chart/src/engine/volume.dart';
+import 'package:sandchart_chart/src/format.dart';
 
 /// How the bars are drawn.
 enum ChartType { candles, bars, line, area, heikinAshi }
@@ -161,6 +162,9 @@ class ChartController extends ChangeNotifier {
   Size _size = Size.zero;
   double _priceAxisWidth = 64;
   double _timeAxisHeight = 24;
+  double Function(String)? _measure;
+  Object? _labelStyleKey;
+  final Map<int, double> _labelWidths = {};
 
   ChartFrame? _frame;
   ChartFrame? _lastBaseFrame;
@@ -277,6 +281,7 @@ class ChartController extends ChangeNotifier {
         b.scale.min != f.scale.min ||
         b.scale.max != f.scale.max ||
         b.volumeMax != f.volumeMax ||
+        b.priceAxis != f.priceAxis ||
         b.first != f.first ||
         b.last != f.last;
     if (rescale) {
@@ -429,10 +434,30 @@ class ChartController extends ChangeNotifier {
 
   /// Tells the controller the widget's size and axis sizes. Called by the
   /// widget during layout; does not notify (the painters repaint anyway).
-  void layout(Size size, {double? priceAxisWidth, double? timeAxisHeight}) {
+  ///
+  /// [measureLabel] gives the width of an axis label; with it the price axis
+  /// grows past [priceAxisWidth] when the prices need it. Pass a new
+  /// [labelStyleKey] whenever the label style or text scale changes.
+  void layout(
+    Size size, {
+    double? priceAxisWidth,
+    double? timeAxisHeight,
+    double Function(String label)? measureLabel,
+    Object? labelStyleKey,
+  }) {
     final paw = priceAxisWidth ?? _priceAxisWidth;
     final tah = timeAxisHeight ?? _timeAxisHeight;
-    if (size == _size && paw == _priceAxisWidth && tah == _timeAxisHeight) {
+    final measureChanged =
+        measureLabel != null && labelStyleKey != _labelStyleKey;
+    if (measureChanged) {
+      _measure = measureLabel;
+      _labelStyleKey = labelStyleKey;
+      _labelWidths.clear();
+    }
+    if (size == _size &&
+        paw == _priceAxisWidth &&
+        tah == _timeAxisHeight &&
+        !measureChanged) {
       return;
     }
     final firstLayout = _size.isEmpty;
@@ -454,7 +479,20 @@ class ChartController extends ChangeNotifier {
   // ignore: use_setters_to_change_properties, reads as an event, not a property.
   void markBasePainted(ChartFrame f) => _lastBaseFrame = f;
 
-  double get _plotWidth => math.max(0, _size.width - _priceAxisWidth);
+  /// Padding left and right of a price axis label.
+  static const double axisLabelPad = 6;
+
+  /// Price axis width: the minimum, or wide enough for the last price's
+  /// label (digits measured as `8`, plus one spare digit).
+  double get _axisWidth {
+    final m = _measure;
+    if (m == null || _candles.isEmpty) return _priceAxisWidth;
+    final len = formatTicks(_candles.last.close, _priceScale).length;
+    final w = _labelWidths.putIfAbsent(len, () => m('8' * (len + 1)));
+    return math.max(_priceAxisWidth, (w + 2 * axisLabelPad).ceilToDouble());
+  }
+
+  double get _plotWidth => math.max(0, _size.width - _axisWidth);
 
   ChartFrame _computeFrame() {
     final w = _plotWidth;
@@ -488,7 +526,7 @@ class ChartController extends ChangeNotifier {
       plot: plot,
       priceRect: priceRect,
       volumeRect: volumeRect,
-      priceAxis: Rect.fromLTWH(w, 0, _priceAxisWidth, plotH),
+      priceAxis: Rect.fromLTWH(w, 0, _axisWidth, plotH),
       timeAxis: Rect.fromLTWH(0, plotH, _size.width, _timeAxisHeight),
       scale: scale,
       first: first,

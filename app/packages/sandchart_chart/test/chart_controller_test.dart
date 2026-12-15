@@ -187,6 +187,21 @@ void main() {
     });
   });
 
+  test('price axis grows to fit long prices', () {
+    final c = ChartController()
+      ..setCandles(bars(10))
+      // 10 px per character: '10.14' is 5 long, measured as 6 digits.
+      ..layout(
+        const Size(864, 424),
+        priceAxisWidth: 64,
+        timeAxisHeight: 24,
+        measureLabel: (s) => s.length * 10.0,
+        labelStyleKey: 1,
+      );
+    expect(c.frame.priceAxis.width, 60 + 2 * ChartController.axisLabelPad);
+    expect(c.frame.plot.width, 864 - 72);
+  });
+
   test('Heikin Ashi type shows derived bars', () {
     final c = laidOut(bars(10))..chartType = ChartType.heikinAshi;
     expect(identical(c.shown, c.series), isFalse);
