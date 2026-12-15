@@ -8,6 +8,8 @@ import 'dto.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
+// These functions are ignored because they are not marked as `pub`: `core`
+
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SandchartEngine>>
 abstract class SandchartEngine implements RustOpaqueInterface {
   /// Host names the enabled modules declare. The Dart Dio client refuses any other
@@ -24,7 +26,7 @@ abstract class SandchartEngine implements RustOpaqueInterface {
   });
 
   /// Opens (or creates) the database in `data_dir`; compiled indicators are cached in
-  /// `cache_dir`. Starts the module watcher, like the desktop shell does.
+  /// `cache_dir`. Starts the module watcher and the alert service, like the desktop shell does.
   static Future<SandchartEngine> open({
     required String dataDir,
     String? cacheDir,

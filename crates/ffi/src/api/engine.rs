@@ -19,8 +19,15 @@ pub struct SandchartEngine {
 }
 
 impl SandchartEngine {
+    /// The engine itself, for the `impl SandchartEngine` blocks of each work package
+    /// (`api/market.rs`, `api/chart.rs`, ...). Not visible to Dart.
+    #[allow(dead_code)] // used by the per-package api files as they land
+    pub(crate) fn core(&self) -> &Arc<Engine> {
+        &self.inner
+    }
+
     /// Opens (or creates) the database in `data_dir`; compiled indicators are cached in
-    /// `cache_dir`. Starts the module watcher, like the desktop shell does.
+    /// `cache_dir`. Starts the module watcher and the alert service, like the desktop shell does.
     pub fn open(data_dir: String, cache_dir: Option<String>) -> Result<Self, BridgeError> {
         let data_dir = PathBuf::from(data_dir);
         std::fs::create_dir_all(&data_dir).map_err(|e| BridgeError::invalid(e.to_string()))?;
@@ -35,6 +42,9 @@ impl SandchartEngine {
         let inner = Arc::new(engine);
         let watcher = Arc::clone(&inner);
         runtime().spawn(async move { watcher.run_modules().await });
+        // The alert service watches prices and fires alerts, as in the desktop shell.
+        let alerter = Arc::clone(&inner);
+        runtime().spawn(async move { alerter.run_alerts().await });
         Ok(Self { inner })
     }
 
