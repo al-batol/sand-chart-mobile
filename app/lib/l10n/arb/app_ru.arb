@@ -18,5 +18,26 @@
   "aboutAppName": "Sandchart mobile",
   "aboutBridge": "Мост",
   "aboutCore": "Ядро Sandchart",
-  "aboutLicence": "Лицензия"
+  "aboutLicence": "Лицензия",
+
+  "marketSearchTitle": "Поиск пар",
+  "marketSearchHint": "Символ, например BTCUSDT",
+  "marketSearchPrompt": "Введите символ, чтобы найти пару",
+  "marketSearchClear": "Очистить",
+  "marketSearchSyncing": "Обновление списка пар…",
+  "marketSearchSyncFailed": "Не удалось обновить список пар. Показаны сохранённые пары.",
+  "marketWatchlistTitle": "Список наблюдения",
+  "marketWatchlistEmptyTitle": "Список наблюдения пуст",
+  "marketWatchlistEmptyMessage": "Добавьте пары, чтобы следить за ценой и изменением за 24 ч.",
+  "marketAddPairs": "Добавить пары",
+  "marketAddToWatchlist": "Добавить в список наблюдения",
+  "marketRemoveFromWatchlist": "Удалить из списка наблюдения",
+  "marketReorder": "Перетащите, чтобы изменить порядок",
+  "marketQuotesFailed": "Не удалось обновить цены",
+  "marketEditFailed": "Не удалось сохранить список наблюдения",
+  "marketNoPrice": "Нет цены",
+  "marketErrorProvider": "Биржа недоступна. Проверьте подключение.",
+  "marketErrorModuleOff": "Этот источник данных отключён в настройках.",
+  "marketErrorStorage": "Не удалось прочитать сохранённые данные.",
+  "marketSearchNoResults": "Нет пар по запросу «{query}»"
 }

@@ -58,6 +58,8 @@ import 'package:sandchart_mobile/features/market/domain/usecases/search_instrume
     as _i743;
 import 'package:sandchart_mobile/features/market/domain/usecases/sync_instruments.dart'
     as _i903;
+import 'package:sandchart_mobile/features/market/presentation/cubit/watchlist_cubit.dart'
+    as _i386;
 import 'package:sandchart_mobile/features/settings/data/datasources/app_info_engine_data_source.dart'
     as _i1024;
 import 'package:sandchart_mobile/features/settings/data/repositories/app_info_repository_impl.dart'
@@ -154,6 +156,15 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i493.WatchLiveCandles>(
       () => _i493.WatchLiveCandles(gh<_i318.ChartRepository>()),
+    );
+    gh.factory<_i386.WatchlistCubit>(
+      () => _i386.WatchlistCubit(
+        gh<_i299.GetWatchlist>(),
+        gh<_i237.GetWatchlistQuotes>(),
+        gh<_i272.AddToWatchlist>(),
+        gh<_i272.RemoveFromWatchlist>(),
+        gh<_i272.MoveInWatchlist>(),
+      ),
     );
     gh.factory<_i269.ChartBloc>(
       () => _i269.ChartBloc(
