@@ -376,6 +376,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The setting could not be saved'**
   String get settingsSaveFailed;
+
+  /// Dialog button that closes without doing anything.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get commonCancel;
+
+  /// Explanation at the top of the modules page.
+  ///
+  /// In en, this message translates to:
+  /// **'Each module is a data source. A module that is off contacts none of its hosts; its cached data stays until you clear it.'**
+  String get modulesIntro;
+
+  /// Subtitle of a module the user cannot turn off.
+  ///
+  /// In en, this message translates to:
+  /// **'Always on'**
+  String get modulesAlwaysOn;
+
+  /// Subtitle of a module: how many candles it keeps offline.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No cached candles} =1{1 cached candle} other{{count} cached candles}}'**
+  String modulesCachedCandles(int count);
+
+  /// Button that deletes a module's cached candles.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear cached data'**
+  String get modulesClearData;
+
+  /// Hint under the disabled clear button.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the module off to clear its data.'**
+  String get modulesClearNeedsOff;
+
+  /// Confirmation dialog title.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear {module} data?'**
+  String modulesClearTitle(String module);
+
+  /// Confirmation dialog body.
+  ///
+  /// In en, this message translates to:
+  /// **'Cached candles are deleted. Pairs, watchlist, drawings and alerts stay.'**
+  String get modulesClearBody;
+
+  /// Snack bar after clearing a module's data.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing to clear} =1{1 candle deleted} other{{count} candles deleted}}'**
+  String modulesCleared(int count);
+
+  /// Snack bar when switching or clearing a module failed.
+  ///
+  /// In en, this message translates to:
+  /// **'The module could not be changed'**
+  String get modulesActionFailed;
+
+  /// Name of the Binance module.
+  ///
+  /// In en, this message translates to:
+  /// **'Binance spot'**
+  String get moduleBinance;
+
+  /// Name of the update-check module.
+  ///
+  /// In en, this message translates to:
+  /// **'App updates'**
+  String get moduleUpdates;
+
+  /// What a host is contacted for.
+  ///
+  /// In en, this message translates to:
+  /// **'Market data'**
+  String get hostPurposeMarketData;
+
+  /// What a host is contacted for.
+  ///
+  /// In en, this message translates to:
+  /// **'Live candles'**
+  String get hostPurposeLiveCandles;
+
+  /// What a host is contacted for.
+  ///
+  /// In en, this message translates to:
+  /// **'Update check'**
+  String get hostPurposeUpdateCheck;
+
+  /// What a host is contacted for.
+  ///
+  /// In en, this message translates to:
+  /// **'Update download'**
+  String get hostPurposeUpdateFile;
+
+  /// When a host is contacted: whenever the module is on.
+  ///
+  /// In en, this message translates to:
+  /// **'primary'**
+  String get hostRolePrimary;
+
+  /// When a host is contacted: when the primary does not work.
+  ///
+  /// In en, this message translates to:
+  /// **'fallback'**
+  String get hostRoleFallback;
+
+  /// When a host is contacted: only when the user asks.
+  ///
+  /// In en, this message translates to:
+  /// **'on request'**
+  String get hostRoleOnDemand;
 }
 
 class _AppLocalizationsDelegate

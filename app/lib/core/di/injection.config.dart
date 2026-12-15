@@ -84,6 +84,8 @@ import 'package:sandchart_mobile/features/settings/domain/usecases/settings_usec
     as _i732;
 import 'package:sandchart_mobile/features/settings/presentation/cubit/about_cubit.dart'
     as _i74;
+import 'package:sandchart_mobile/features/settings/presentation/cubit/modules_cubit.dart'
+    as _i122;
 import 'package:sandchart_mobile/features/settings/presentation/cubit/settings_cubit.dart'
     as _i77;
 
@@ -170,6 +172,13 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i550.ConnectionCubit(gh<_i422.WatchConnectionStatus>()),
     );
     gh.factory<_i74.AboutCubit>(() => _i74.AboutCubit(gh<_i341.GetAppInfo>()));
+    gh.factory<_i122.ModulesCubit>(
+      () => _i122.ModulesCubit(
+        gh<_i84.GetModules>(),
+        gh<_i84.SetModuleEnabled>(),
+        gh<_i84.ClearModuleData>(),
+      ),
+    );
     gh.factory<_i272.AddToWatchlist>(
       () => _i272.AddToWatchlist(gh<_i621.MarketRepository>()),
     );
