@@ -1,0 +1,6 @@
+# Codegen for the Dart side of crates/ffi. Run from this folder:
+#   flutter_rust_bridge_codegen generate
+# CI regenerates and fails when the committed output differs.
+rust_input: crate::api
+rust_root: ../../../crates/ffi/
+dart_output: lib/src/rust
