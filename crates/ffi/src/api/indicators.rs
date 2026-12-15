@@ -559,7 +559,9 @@ mod tests {
                 price_scale: 2,
                 qty_scale: 0,
             };
-            store.upsert_instruments(std::slice::from_ref(&inst)).unwrap();
+            store
+                .upsert_instruments(std::slice::from_ref(&inst))
+                .unwrap();
             let candles: Vec<Candle> = closes
                 .iter()
                 .zip(0i64..)
