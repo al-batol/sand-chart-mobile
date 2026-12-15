@@ -249,4 +249,106 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get hostRoleOnDemand => 'по запросу';
+
+  @override
+  String get alertsNew => 'Новый алерт';
+
+  @override
+  String get alertsEmptyTitle => 'Алертов пока нет';
+
+  @override
+  String get alertsEmptyMessage =>
+      'Получите уведомление, когда пара достигнет цены.';
+
+  @override
+  String get alertsActive => 'Активные';
+
+  @override
+  String get alertsTriggered => 'Сработавшие';
+
+  @override
+  String get alertsDirectionAbove => 'Выше';
+
+  @override
+  String get alertsDirectionBelow => 'Ниже';
+
+  @override
+  String get alertsDirectionCross => 'В любую сторону';
+
+  @override
+  String get alertsLine => 'Алерт по линии';
+
+  @override
+  String get alertsPair => 'Пара';
+
+  @override
+  String get alertsPrice => 'Цена';
+
+  @override
+  String get alertsDirection => 'Направление';
+
+  @override
+  String get alertsCreate => 'Создать';
+
+  @override
+  String get alertsCancel => 'Отмена';
+
+  @override
+  String get alertsOpenChart => 'Открыть график';
+
+  @override
+  String get alertsRearm => 'Включить снова';
+
+  @override
+  String get alertsDelete => 'Удалить';
+
+  @override
+  String get alertsDeleted => 'Алерт удалён';
+
+  @override
+  String get alertsMenu => 'Действия с алертом';
+
+  @override
+  String get alertsInvalidPair => 'Введите пару, например BTCUSDT';
+
+  @override
+  String get alertsInvalidPrice => 'Введите цену больше нуля, например 42000.5';
+
+  @override
+  String get alertsErrorRefused => 'Алерт отклонён. Проверьте пару и цену.';
+
+  @override
+  String get alertsErrorModuleOff =>
+      'Источник данных этой пары выключен в настройках.';
+
+  @override
+  String get alertsErrorGeneric =>
+      'Не удалось обработать алерт. Попробуйте ещё раз.';
+
+  @override
+  String get alertsBackgroundNote =>
+      'Алерты проверяются, пока Sandchart работает, в том числе в фоне, пока система не закроет приложение.';
+
+  @override
+  String alertsFiredAt(String price, String time) {
+    return 'Сработал на $price · $time';
+  }
+
+  @override
+  String alertsNotifyAbove(String symbol, String price) {
+    return '$symbol вырос до $price';
+  }
+
+  @override
+  String alertsNotifyBelow(String symbol, String price) {
+    return '$symbol упал до $price';
+  }
+
+  @override
+  String alertsNotifyCross(String symbol, String price) {
+    return '$symbol пересёк $price';
+  }
+
+  @override
+  String get alertsNotifyBody => 'Нажмите, чтобы открыть график.';
 }

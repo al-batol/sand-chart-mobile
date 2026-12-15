@@ -40,6 +40,8 @@ import 'package:sandchart_mobile/features/alerts/domain/usecases/watch_alerts.da
     as _i575;
 import 'package:sandchart_mobile/features/alerts/domain/usecases/watch_fired_alerts.dart'
     as _i407;
+import 'package:sandchart_mobile/features/alerts/presentation/cubit/alerts_cubit.dart'
+    as _i882;
 import 'package:sandchart_mobile/features/chart/data/datasources/chart_engine_data_source.dart'
     as _i776;
 import 'package:sandchart_mobile/features/chart/data/repositories/chart_repository_impl.dart'
@@ -271,6 +273,17 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i493.WatchLiveCandles>(
       () => _i493.WatchLiveCandles(gh<_i318.ChartRepository>()),
+    );
+    gh.factory<_i882.AlertsCubit>(
+      () => _i882.AlertsCubit(
+        gh<_i575.WatchAlerts>(),
+        gh<_i407.WatchFiredAlerts>(),
+        gh<_i166.WatchAlertTaps>(),
+        gh<_i925.CreateAlert>(),
+        gh<_i241.DeleteAlert>(),
+        gh<_i633.RearmAlert>(),
+        gh<_i24.NotifyFiredAlert>(),
+      ),
     );
     gh.factory<_i547.SearchBloc>(
       () => _i547.SearchBloc(
