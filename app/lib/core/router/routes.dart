@@ -13,6 +13,22 @@ abstract final class AppRoutes {
   static const String defaultSymbol = 'BTCUSDT';
   static const String defaultTimeframe = '1h';
 
-  static String chart(String symbol, String timeframe) =>
-      '/chart/${Uri.encodeComponent(symbol)}/${Uri.encodeComponent(timeframe)}';
+  /// The chart of `symbol` on `timeframe` (a code such as `1h`).
+  ///
+  /// `source` is the engine module of the pair; left out it is `binance`.
+  /// `level` is a price as a decimal string (for example `42000.5`) the chart
+  /// marks, used by alert notifications.
+  static String chart(
+    String symbol,
+    String timeframe, {
+    String? source,
+    String? level,
+  }) {
+    final path =
+        '/chart/${Uri.encodeComponent(symbol)}/${Uri.encodeComponent(timeframe)}';
+    final query = {'source': ?source, 'level': ?level};
+    return query.isEmpty
+        ? path
+        : Uri(path: path, queryParameters: query).toString();
+  }
 }
