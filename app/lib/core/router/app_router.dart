@@ -9,6 +9,7 @@ import 'package:sandchart_mobile/features/alerts/presentation/widgets/create_ale
 import 'package:sandchart_mobile/features/chart/presentation/pages/chart_page.dart';
 import 'package:sandchart_mobile/features/market/presentation/pages/search_page.dart';
 import 'package:sandchart_mobile/features/market/presentation/pages/watchlist_page.dart';
+import 'package:sandchart_mobile/features/replay/presentation/pages/replay_page.dart';
 import 'package:sandchart_mobile/features/settings/presentation/pages/about_page.dart';
 import 'package:sandchart_mobile/features/settings/presentation/pages/modules_page.dart';
 import 'package:sandchart_mobile/features/settings/presentation/pages/settings_page.dart';
@@ -129,6 +130,15 @@ GoRouter createRouter({String? initialLocation}) => GoRouter(
       parentNavigatorKey: rootNavigatorKey,
       pageBuilder: (_, _) =>
           const MaterialPage(fullscreenDialog: true, child: SearchPage()),
+    ),
+    GoRoute(
+      path: AppRoutes.replayPattern,
+      parentNavigatorKey: rootNavigatorKey,
+      builder: (_, state) => ReplayPage(
+        symbol: state.pathParameters['symbol']!,
+        timeframe: state.pathParameters['tf']!,
+        source: state.uri.queryParameters['source'],
+      ),
     ),
   ],
 );

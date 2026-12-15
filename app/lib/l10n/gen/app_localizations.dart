@@ -748,6 +748,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Set alert here'**
   String get chartSetAlert;
+
+  /// Chart app bar button that opens bar-by-bar replay of the pair.
+  ///
+  /// In en, this message translates to:
+  /// **'Replay'**
+  String get replayOpenFromChart;
+
+  /// Replay screen title.
+  ///
+  /// In en, this message translates to:
+  /// **'Replay · {name} · {timeframe}'**
+  String replayTitle(String name, String timeframe);
+
+  /// Title suffix when the chart timeframe is above the step timeframe.
+  ///
+  /// In en, this message translates to:
+  /// **'steps {base}'**
+  String replayStepsOf(String base);
+
+  /// Button that ends the replay and picks a new start bar.
+  ///
+  /// In en, this message translates to:
+  /// **'New start'**
+  String get replayNewStart;
+
+  /// Dialog title before leaving a replay with trades.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the replay?'**
+  String get replayLeaveTitle;
+
+  /// Dialog text before leaving a replay with trades.
+  ///
+  /// In en, this message translates to:
+  /// **'The trades of this session will be lost.'**
+  String get replayLeaveBody;
+
+  /// Dialog button: keep replaying.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay'**
+  String get replayStay;
+
+  /// Dialog button: leave and drop the session.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get replayLeave;
+
+  /// Notice when the simulation cancelled pending orders by itself.
+  ///
+  /// In en, this message translates to:
+  /// **'Orders {ids} were cancelled by the session'**
+  String replayOrdersCancelled(String ids);
+
+  /// Banner when the replay reached the newest data.
+  ///
+  /// In en, this message translates to:
+  /// **'Caught up with real time: the backtest is finished'**
+  String get replayCaughtUp;
+
+  /// Banner when no bar is left to reveal.
+  ///
+  /// In en, this message translates to:
+  /// **'No more bars to replay'**
+  String get replayAtEnd;
+
+  /// Banner when loading newer bars failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Newer bars could not be loaded; the next step tries again'**
+  String get replayNewerFailed;
+
+  /// Hint while picking the replay start.
+  ///
+  /// In en, this message translates to:
+  /// **'Long-press a bar to choose where the replay starts'**
+  String get replayPickHint;
+
+  /// Button that starts the replay at the bar under the crosshair.
+  ///
+  /// In en, this message translates to:
+  /// **'Start here'**
+  String get replayStartHere;
+
+  /// Button that starts the replay at a random bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Random'**
+  String get replayRandomStart;
+
+  /// Button that starts the replay at a picked date.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a date'**
+  String get replayPickDate;
+
+  /// Quick market buy button; long-press opens the order ticket.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy'**
+  String get replayBuy;
+
+  /// Quick market sell button; long-press opens the order ticket.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell'**
+  String get replaySell;
+
+  /// Button that closes the whole position at the current bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get replayClosePosition;
+
+  /// Tooltip: play the replay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get replayPlay;
+
+  /// Tooltip: pause the replay.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get replayPause;
+
+  /// Tooltip: reveal one more bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Next bar'**
+  String get replayStep;
+
+  /// Play speed button text.
+  ///
+  /// In en, this message translates to:
+  /// **'{speed}×'**
+  String replaySpeed(int speed);
+
+  /// Accessibility label of the speed button.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed: {speed} bars per second'**
+  String replaySpeedLabel(int speed);
+
+  /// Tooltip: step until the open trade exits.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip to the trade\'s exit'**
+  String get replaySkipToExit;
+
+  /// A long position.
+  ///
+  /// In en, this message translates to:
+  /// **'Long'**
+  String get replayLong;
+
+  /// A short position.
+  ///
+  /// In en, this message translates to:
+  /// **'Short'**
+  String get replayShort;
+
+  /// Results summary line.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} trades · {winRate}% won · {totalR} · {pnl}'**
+  String replayResultsLine(int count, int winRate, String totalR, String pnl);
 }
 
 class _AppLocalizationsDelegate

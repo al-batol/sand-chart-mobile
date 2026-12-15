@@ -1,0 +1,303 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'package:sandchart_mobile/core/di/injection.dart';
+import 'package:sandchart_mobile/core/error/failures.dart';
+import 'package:sandchart_mobile/core/theme/theme_context.dart';
+import 'package:sandchart_mobile/core/theme/tokens.dart';
+import 'package:sandchart_mobile/core/widgets/status_views.dart';
+import 'package:sandchart_mobile/features/chart/domain/entities/instrument.dart';
+import 'package:sandchart_mobile/features/chart/domain/entities/timeframe.dart';
+import 'package:sandchart_mobile/features/chart/presentation/widgets/timeframe_bar.dart';
+import 'package:sandchart_mobile/features/replay/domain/entities/replay_snapshot.dart';
+import 'package:sandchart_mobile/features/replay/presentation/bloc/replay_bloc.dart';
+import 'package:sandchart_mobile/features/replay/presentation/widgets/replay_chart.dart';
+import 'package:sandchart_mobile/features/replay/presentation/widgets/replay_controls.dart';
+import 'package:sandchart_mobile/features/replay/presentation/widgets/replay_status_line.dart';
+import 'package:sandchart_mobile/features/replay/presentation/widgets/start_picker_bar.dart';
+import 'package:sandchart_mobile/l10n/l10n.dart';
+
+/// The replay route, `/replay/:symbol/:tf?source=`, full screen: pick a
+/// start on the pair's chart, then step or play bar by bar and trade.
+/// Leaving ends the engine's session.
+class ReplayPage extends StatefulWidget {
+  const ReplayPage({
+    required this.symbol,
+    required this.timeframe,
+    this.source,
+    super.key,
+  });
+
+  final String symbol;
+  final String timeframe;
+  final String? source;
+
+  InstrumentId get id => InstrumentId(
+    source: source ?? InstrumentId.defaultSource,
+    symbol: symbol,
+  );
+
+  Timeframe get tf => Timeframe.tryParse(timeframe) ?? Timeframe.fallback;
+
+  @override
+  State<ReplayPage> createState() => _ReplayPageState();
+}
+
+class _ReplayPageState extends State<ReplayPage> {
+  late final ReplayBloc _bloc = getIt<ReplayBloc>()
+    ..add(ReplayOpened(widget.id, widget.tf));
+
+  /// Pauses play when the app is hidden.
+  late final AppLifecycleListener _lifecycle;
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle = AppLifecycleListener(
+      onHide: () => _bloc.add(const ReplayPaused()),
+    );
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    _bloc.close().ignore();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      BlocProvider.value(value: _bloc, child: const ReplayView());
+}
+
+/// Split from [ReplayPage] so widget tests can pump it with a mocked bloc.
+class ReplayView extends StatefulWidget {
+  const ReplayView({super.key});
+
+  @override
+  State<ReplayView> createState() => _ReplayViewState();
+}
+
+class _ReplayViewState extends State<ReplayView> {
+  int? _picked;
+
+  Future<bool> _confirmLeave(BuildContext context) async {
+    final state = context.read<ReplayBloc>().state;
+    if (!state.unsaved || state.trades.isEmpty) return true;
+    final l10n = context.l10n;
+    final leave = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.replayLeaveTitle),
+        content: Text(l10n.replayLeaveBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(l10n.replayStay),
+          ),
+          TextButton(
+            key: const ValueKey('replay-leave'),
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(l10n.replayLeave),
+          ),
+        ],
+      ),
+    );
+    return leave ?? false;
+  }
+
+  void _notify(BuildContext context, ReplayState state) {
+    final l10n = context.l10n;
+    final text = switch (state) {
+      ReplayState(:final failure?) => _failureText(context, failure),
+      ReplayState(:final newlyCancelled) when newlyCancelled.isNotEmpty =>
+        l10n.replayOrdersCancelled(
+          newlyCancelled.map((c) => '#${c.id}').join(', '),
+        ),
+      _ => null,
+    };
+    if (text == null) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(text)));
+    context.read<ReplayBloc>().add(const ReplayNoticeDismissed());
+  }
+
+  static String _failureText(BuildContext context, Failure failure) {
+    final l10n = context.l10n;
+    return switch (failure) {
+      // The engine's own words: a rule the user's input broke.
+      InvalidInputFailure(:final message) => message,
+      ProviderFailure() || NetworkFailure() => l10n.chartErrorProvider,
+      StorageFailure() => l10n.chartErrorStorage,
+      _ => l10n.chartErrorOther,
+    };
+  }
+
+  @override
+  Widget build(BuildContext context) => BlocConsumer<ReplayBloc, ReplayState>(
+    listenWhen: (a, b) => a.noticeId != b.noticeId,
+    listener: _notify,
+    buildWhen: (a, b) =>
+        a.status != b.status ||
+        a.instrument != b.instrument ||
+        a.timeframe != b.timeframe ||
+        a.session?.base != b.session?.base ||
+        a.session?.finished != b.session?.finished ||
+        a.session?.atEnd != b.session?.atEnd ||
+        a.session?.newerError != b.session?.newerError ||
+        a.loadingOlder != b.loadingOlder,
+    builder: (context, state) => PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) async {
+        if (didPop) return;
+        if (await _confirmLeave(context) && context.mounted) context.pop();
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(
+            _title(context, state),
+            style: context.text.titleMedium,
+            overflow: TextOverflow.ellipsis,
+          ),
+          actions: [
+            if (state.status == ReplayStatus.ready)
+              IconButton(
+                key: const ValueKey('replay-restart'),
+                tooltip: context.l10n.replayNewStart,
+                icon: const Icon(Icons.restart_alt),
+                onPressed: () async {
+                  final bloc = context.read<ReplayBloc>();
+                  if (await _confirmLeave(context)) {
+                    bloc.add(const ReplayRestarted());
+                  }
+                },
+              ),
+          ],
+        ),
+        body: SafeArea(
+          top: false,
+          child: Column(
+            children: [
+              _timeframes(context, state),
+              const Divider(height: Sizes.dividerThickness),
+              Expanded(child: _body(context, state)),
+              if (state.status == ReplayStatus.picking ||
+                  state.status == ReplayStatus.starting)
+                StartPickerBar(picked: _picked),
+              if (state.status == ReplayStatus.ready) ...[
+                const Divider(height: Sizes.dividerThickness),
+                const ReplayStatusLine(),
+                const ReplayControls(),
+              ],
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
+
+  String _title(BuildContext context, ReplayState state) {
+    final name = state.instrument?.displayName ?? state.id?.symbol ?? '';
+    final base = state.session?.base;
+    final tf = base == null || base == state.timeframe
+        ? state.timeframe.code
+        : '${state.timeframe.code} · ${context.l10n.replayStepsOf(base.code)}';
+    return context.l10n.replayTitle(name, tf);
+  }
+
+  /// While picking every timeframe; in a session those built from its base.
+  Widget _timeframes(BuildContext context, ReplayState state) {
+    final base = state.session?.base;
+    return TimeframeBar(
+      selected: state.timeframe,
+      enabled: base == null ? null : (tf) => replayTimeframeBuilds(tf, base),
+      onSelected: (tf) =>
+          context.read<ReplayBloc>().add(ReplayTimeframeChanged(tf)),
+    );
+  }
+
+  Widget _body(BuildContext context, ReplayState state) {
+    switch (state.status) {
+      case ReplayStatus.initial || ReplayStatus.loadingStart:
+        return const LoadingView();
+      case ReplayStatus.failure:
+        return MessageView(
+          icon: Icons.error_outline,
+          title: context.l10n.chartLoadFailed,
+          action: OutlinedButton(
+            onPressed: () {
+              final id = state.id;
+              if (id != null) {
+                context.read<ReplayBloc>().add(
+                  ReplayOpened(id, state.timeframe),
+                );
+              }
+            },
+            child: Text(context.l10n.commonRetry),
+          ),
+        );
+      case ReplayStatus.picking || ReplayStatus.starting || ReplayStatus.ready:
+        final banner = _banner(context, state);
+        return Stack(
+          children: [
+            Positioned.fill(
+              child: ReplayChart(
+                key: const ValueKey('replay-chart'),
+                onCrosshair: (time) {
+                  if (time != _picked) setState(() => _picked = time);
+                },
+              ),
+            ),
+            if (banner != null)
+              Positioned(
+                top: Spacing.sm,
+                left: Spacing.sm,
+                right: Spacing.sm,
+                child: Center(child: banner),
+              ),
+            if (state.status == ReplayStatus.starting || state.loadingOlder)
+              const Positioned(
+                top: Spacing.sm,
+                left: Spacing.sm,
+                child: SizedBox.square(
+                  dimension: Sizes.iconMd,
+                  child: CircularProgressIndicator(
+                    strokeWidth: Sizes.dividerThickness * 2,
+                  ),
+                ),
+              ),
+          ],
+        );
+    }
+  }
+
+  Widget? _banner(BuildContext context, ReplayState state) {
+    final s = state.session;
+    if (s == null) return null;
+    final l10n = context.l10n;
+    final text = switch (s) {
+      ReplaySnapshot(finished: true) => l10n.replayCaughtUp,
+      ReplaySnapshot(atEnd: true) => l10n.replayAtEnd,
+      ReplaySnapshot(newerError: _?) => l10n.replayNewerFailed,
+      _ => null,
+    };
+    if (text == null) return null;
+    return Material(
+      color: context.colors.surfaceContainerHigh,
+      shape: const StadiumBorder(),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: Spacing.md,
+          vertical: Spacing.xs,
+        ),
+        child: Text(
+          text,
+          style: context.text.labelMedium,
+          textAlign: TextAlign.center,
+        ),
+      ),
+    );
+  }
+}

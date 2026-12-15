@@ -145,3 +145,19 @@ final class ReplayFileData extends Equatable {
   @override
   List<Object?> get props => [name, bytes];
 }
+
+/// Whether a chart of [timeframe] can be built from bars of [base], so a
+/// replay stepping [base] can show it: `Timeframe::builds_from` of the core.
+/// 3d never builds (its grid is the pair's own); a week needs its Monday
+/// start on the base's grid; a month builds from any length dividing a day.
+bool replayTimeframeBuilds(Timeframe timeframe, Timeframe base) {
+  if (timeframe == base) return true;
+  if (timeframe == Timeframe.d3) return false;
+  final b = base.fixedDuration?.inMilliseconds;
+  if (b == null) return false;
+  const day = 86400000;
+  final t = timeframe.fixedDuration?.inMilliseconds;
+  if (t == null) return day % b == 0;
+  final offset = timeframe == Timeframe.w1 ? 4 * day : 0;
+  return t > b && t % b == 0 && offset % b == 0;
+}

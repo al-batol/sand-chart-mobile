@@ -395,4 +395,102 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get chartSetAlert => 'Создать оповещение здесь';
+
+  @override
+  String get replayOpenFromChart => 'Повтор';
+
+  @override
+  String replayTitle(String name, String timeframe) {
+    return 'Повтор · $name · $timeframe';
+  }
+
+  @override
+  String replayStepsOf(String base) {
+    return 'шаг $base';
+  }
+
+  @override
+  String get replayNewStart => 'Новый старт';
+
+  @override
+  String get replayLeaveTitle => 'Выйти из повтора?';
+
+  @override
+  String get replayLeaveBody => 'Сделки этой сессии будут потеряны.';
+
+  @override
+  String get replayStay => 'Остаться';
+
+  @override
+  String get replayLeave => 'Выйти';
+
+  @override
+  String replayOrdersCancelled(String ids) {
+    return 'Ордера $ids отменены сессией';
+  }
+
+  @override
+  String get replayCaughtUp =>
+      'Повтор дошёл до реального времени: тест завершён';
+
+  @override
+  String get replayAtEnd => 'Больше нет баров для повтора';
+
+  @override
+  String get replayNewerFailed =>
+      'Не удалось загрузить новые бары; следующий шаг попробует снова';
+
+  @override
+  String get replayPickHint => 'Удерживайте бар, чтобы выбрать начало повтора';
+
+  @override
+  String get replayStartHere => 'Начать здесь';
+
+  @override
+  String get replayRandomStart => 'Случайно';
+
+  @override
+  String get replayPickDate => 'Выбрать дату';
+
+  @override
+  String get replayBuy => 'Купить';
+
+  @override
+  String get replaySell => 'Продать';
+
+  @override
+  String get replayClosePosition => 'Закрыть';
+
+  @override
+  String get replayPlay => 'Пуск';
+
+  @override
+  String get replayPause => 'Пауза';
+
+  @override
+  String get replayStep => 'Следующий бар';
+
+  @override
+  String replaySpeed(int speed) {
+    return '$speed×';
+  }
+
+  @override
+  String replaySpeedLabel(int speed) {
+    return 'Скорость: $speed бар/с';
+  }
+
+  @override
+  String get replaySkipToExit => 'Перейти к выходу из сделки';
+
+  @override
+  String get replayLong => 'Лонг';
+
+  @override
+  String get replayShort => 'Шорт';
+
+  @override
+  String replayResultsLine(int count, int winRate, String totalR, String pnl) {
+    return 'Сделок: $count · $winRate% прибыльных · $totalR · $pnl';
+  }
 }
