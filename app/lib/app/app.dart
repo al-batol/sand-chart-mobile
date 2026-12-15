@@ -3,6 +3,8 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sandchart_mobile/core/router/app_router.dart';
 import 'package:sandchart_mobile/core/theme/app_theme.dart';
+import 'package:sandchart_mobile/features/alerts/presentation/cubit/alerts_cubit.dart';
+import 'package:sandchart_mobile/features/alerts/presentation/widgets/alerts_listener.dart';
 import 'package:sandchart_mobile/features/connection/presentation/cubit/connection_cubit.dart';
 import 'package:sandchart_mobile/features/settings/presentation/cubit/settings_cubit.dart';
 import 'package:sandchart_mobile/features/settings/presentation/theme_mapping.dart';
@@ -17,6 +19,7 @@ class SandchartApp extends StatefulWidget {
   const SandchartApp({
     required this.connectionCubit,
     required this.settingsCubit,
+    required this.alertsCubit,
     this.router,
     super.key,
   });
@@ -24,6 +27,7 @@ class SandchartApp extends StatefulWidget {
   /// App-wide BLoCs are created by the caller (bootstrap or a test).
   final ConnectionCubit connectionCubit;
   final SettingsCubit settingsCubit;
+  final AlertsCubit alertsCubit;
   final GoRouter? router;
 
   @override
@@ -44,6 +48,7 @@ class _SandchartAppState extends State<SandchartApp> {
     providers: [
       BlocProvider.value(value: widget.connectionCubit),
       BlocProvider.value(value: widget.settingsCubit),
+      BlocProvider.value(value: widget.alertsCubit),
     ],
     // Theme, candle colours and language follow the engine's settings live.
     child: BlocBuilder<SettingsCubit, SettingsState>(
@@ -64,7 +69,7 @@ class _SandchartAppState extends State<SandchartApp> {
         builder: (context, child) => MediaQuery.withClampedTextScaling(
           minScaleFactor: minTextScale,
           maxScaleFactor: maxTextScale,
-          child: child!,
+          child: AlertsListener(onOpenChart: _router.go, child: child!),
         ),
       ),
     ),

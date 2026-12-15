@@ -244,4 +244,107 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hostRoleOnDemand => 'on request';
+
+  @override
+  String get alertsNew => 'New alert';
+
+  @override
+  String get alertsEmptyTitle => 'No alerts yet';
+
+  @override
+  String get alertsEmptyMessage =>
+      'Get a notification when a pair reaches a price.';
+
+  @override
+  String get alertsActive => 'Active';
+
+  @override
+  String get alertsTriggered => 'Triggered';
+
+  @override
+  String get alertsDirectionAbove => 'Above';
+
+  @override
+  String get alertsDirectionBelow => 'Below';
+
+  @override
+  String get alertsDirectionCross => 'Either way';
+
+  @override
+  String get alertsLine => 'Line alert';
+
+  @override
+  String get alertsPair => 'Pair';
+
+  @override
+  String get alertsPrice => 'Price';
+
+  @override
+  String get alertsDirection => 'Direction';
+
+  @override
+  String get alertsCreate => 'Create';
+
+  @override
+  String get alertsCancel => 'Cancel';
+
+  @override
+  String get alertsOpenChart => 'Open chart';
+
+  @override
+  String get alertsRearm => 'Re-arm';
+
+  @override
+  String get alertsDelete => 'Delete';
+
+  @override
+  String get alertsDeleted => 'Alert deleted';
+
+  @override
+  String get alertsMenu => 'Alert actions';
+
+  @override
+  String get alertsInvalidPair => 'Enter a pair such as BTCUSDT';
+
+  @override
+  String get alertsInvalidPrice => 'Enter a price above zero, such as 42000.5';
+
+  @override
+  String get alertsErrorRefused =>
+      'The alert was refused. Check the pair and the price.';
+
+  @override
+  String get alertsErrorModuleOff =>
+      'This pair\'s data source is turned off in Settings.';
+
+  @override
+  String get alertsErrorGeneric =>
+      'Something went wrong with the alert. Try again.';
+
+  @override
+  String get alertsBackgroundNote =>
+      'Alerts are checked while Sandchart runs, also in the background until the system closes the app.';
+
+  @override
+  String alertsFiredAt(String price, String time) {
+    return 'Fired at $price · $time';
+  }
+
+  @override
+  String alertsNotifyAbove(String symbol, String price) {
+    return '$symbol rose to $price';
+  }
+
+  @override
+  String alertsNotifyBelow(String symbol, String price) {
+    return '$symbol fell to $price';
+  }
+
+  @override
+  String alertsNotifyCross(String symbol, String price) {
+    return '$symbol crossed $price';
+  }
+
+  @override
+  String get alertsNotifyBody => 'Tap to open the chart.';
 }

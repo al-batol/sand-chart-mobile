@@ -490,6 +490,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'on request'**
   String get hostRoleOnDemand;
+
+  /// Button and sheet title: create an alert.
+  ///
+  /// In en, this message translates to:
+  /// **'New alert'**
+  String get alertsNew;
+
+  /// Alerts page when there are none.
+  ///
+  /// In en, this message translates to:
+  /// **'No alerts yet'**
+  String get alertsEmptyTitle;
+
+  /// Alerts page when there are none, under the title.
+  ///
+  /// In en, this message translates to:
+  /// **'Get a notification when a pair reaches a price.'**
+  String get alertsEmptyMessage;
+
+  /// Section of alerts that have not fired.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get alertsActive;
+
+  /// Section of alerts that fired.
+  ///
+  /// In en, this message translates to:
+  /// **'Triggered'**
+  String get alertsTriggered;
+
+  /// Direction: fires when the price rises to the level.
+  ///
+  /// In en, this message translates to:
+  /// **'Above'**
+  String get alertsDirectionAbove;
+
+  /// Direction: fires when the price falls to the level.
+  ///
+  /// In en, this message translates to:
+  /// **'Below'**
+  String get alertsDirectionBelow;
+
+  /// Direction: fires when the price crosses the level either way.
+  ///
+  /// In en, this message translates to:
+  /// **'Either way'**
+  String get alertsDirectionCross;
+
+  /// An alert that follows a line drawing instead of a fixed price.
+  ///
+  /// In en, this message translates to:
+  /// **'Line alert'**
+  String get alertsLine;
+
+  /// Create sheet: the pair field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Pair'**
+  String get alertsPair;
+
+  /// Create sheet: the price field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get alertsPrice;
+
+  /// Create sheet: label of the direction choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Direction'**
+  String get alertsDirection;
+
+  /// Create sheet: confirm button.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get alertsCreate;
+
+  /// Create sheet: cancel button.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get alertsCancel;
+
+  /// Alert menu: open the chart at the alert's level.
+  ///
+  /// In en, this message translates to:
+  /// **'Open chart'**
+  String get alertsOpenChart;
+
+  /// Alert menu: arm a fired alert again.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-arm'**
+  String get alertsRearm;
+
+  /// Alert menu: delete the alert.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get alertsDelete;
+
+  /// Snack bar after deleting an alert.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert deleted'**
+  String get alertsDeleted;
+
+  /// Accessibility label of the alert's menu button.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert actions'**
+  String get alertsMenu;
+
+  /// Create sheet: the pair is empty or malformed.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a pair such as BTCUSDT'**
+  String get alertsInvalidPair;
+
+  /// Create sheet: the price is not a positive number.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a price above zero, such as 42000.5'**
+  String get alertsInvalidPrice;
+
+  /// The engine refused an alert (unknown pair, too many alerts).
+  ///
+  /// In en, this message translates to:
+  /// **'The alert was refused. Check the pair and the price.'**
+  String get alertsErrorRefused;
+
+  /// The data module of the pair is off.
+  ///
+  /// In en, this message translates to:
+  /// **'This pair\'s data source is turned off in Settings.'**
+  String get alertsErrorModuleOff;
+
+  /// Any other alert error.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong with the alert. Try again.'**
+  String get alertsErrorGeneric;
+
+  /// Note on the alerts page about when alerts can fire.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts are checked while Sandchart runs, also in the background until the system closes the app.'**
+  String get alertsBackgroundNote;
+
+  /// Subtitle of a triggered alert.
+  ///
+  /// In en, this message translates to:
+  /// **'Fired at {price} · {time}'**
+  String alertsFiredAt(String price, String time);
+
+  /// Notification title: the price rose to the alert level.
+  ///
+  /// In en, this message translates to:
+  /// **'{symbol} rose to {price}'**
+  String alertsNotifyAbove(String symbol, String price);
+
+  /// Notification title: the price fell to the alert level.
+  ///
+  /// In en, this message translates to:
+  /// **'{symbol} fell to {price}'**
+  String alertsNotifyBelow(String symbol, String price);
+
+  /// Notification title: the price crossed the alert level.
+  ///
+  /// In en, this message translates to:
+  /// **'{symbol} crossed {price}'**
+  String alertsNotifyCross(String symbol, String price);
+
+  /// Notification body of a fired alert.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to open the chart.'**
+  String get alertsNotifyBody;
 }
 
 class _AppLocalizationsDelegate
