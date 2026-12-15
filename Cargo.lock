@@ -1815,6 +1815,8 @@ dependencies = [
  "sandchart-core",
  "sandchart-data",
  "sandchart-engine",
+ "sandchart-indicators",
+ "sandchart-store",
  "serde_json",
  "tempfile",
  "tokio",
