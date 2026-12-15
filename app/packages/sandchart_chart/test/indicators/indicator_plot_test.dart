@@ -38,7 +38,7 @@ void main() {
   group('valueRange', () {
     test('finite values of the visible bars only', () {
       final p = _plot([
-        _line([5, double.nan, 1, 9, 100], offset: 0),
+        _line([5, double.nan, 1, 9, 100]),
       ]);
       expect(valueRange([p], 0, 3), (1.0, 9.0));
       expect(valueRange([p], 1, 1), isNull);
