@@ -58,6 +58,8 @@ import 'package:sandchart_mobile/features/market/domain/usecases/search_instrume
     as _i743;
 import 'package:sandchart_mobile/features/market/domain/usecases/sync_instruments.dart'
     as _i903;
+import 'package:sandchart_mobile/features/market/presentation/bloc/search_bloc.dart'
+    as _i547;
 import 'package:sandchart_mobile/features/market/presentation/cubit/watchlist_cubit.dart'
     as _i386;
 import 'package:sandchart_mobile/features/settings/data/datasources/app_info_engine_data_source.dart'
@@ -164,6 +166,12 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i272.AddToWatchlist>(),
         gh<_i272.RemoveFromWatchlist>(),
         gh<_i272.MoveInWatchlist>(),
+      ),
+    );
+    gh.factory<_i547.SearchBloc>(
+      () => _i547.SearchBloc(
+        gh<_i743.SearchInstruments>(),
+        gh<_i903.SyncInstruments>(),
       ),
     );
     gh.factory<_i269.ChartBloc>(
