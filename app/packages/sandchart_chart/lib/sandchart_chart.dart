@@ -19,4 +19,5 @@ export 'src/engine/time_axis.dart' show formatCrosshairTime, formatTimeLabel;
 export 'src/engine/viewport.dart';
 export 'src/engine/volume.dart' show VolumeMode, formatVolume;
 export 'src/format.dart';
+export 'src/indicators/indicators.dart';
 export 'src/sandchart_chart_widget.dart';
