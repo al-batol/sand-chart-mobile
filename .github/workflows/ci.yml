@@ -229,7 +229,12 @@ jobs:
       - name: Get packages
         working-directory: app
         run: flutter pub get
-      # flutter test builds for the connected emulator only, so cargokit builds one ABI (x86_64).
+      # Build before the emulator boots: compiling the Rust core while the emulator runs
+      # starves the runner (it lost contact with GitHub). flutter test then reuses the
+      # Gradle and cargokit outputs for the same ABI.
+      - name: Pre-build the debug APK (x86_64)
+        working-directory: app
+        run: flutter build apk --debug --target-platform android-x64
       - name: Run integration tests on an emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -237,6 +242,8 @@ jobs:
           arch: x86_64
           target: google_apis
           disable-animations: true
+          cores: 2
+          ram-size: 3072M
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           working-directory: app
           script: flutter test integration_test --timeout 15m
