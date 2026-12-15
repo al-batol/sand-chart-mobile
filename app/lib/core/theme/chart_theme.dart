@@ -24,6 +24,9 @@ class ChartColors extends ThemeExtension<ChartColors> {
     required this.volumeDown,
     required this.lastPriceLine,
     required this.selection,
+    required this.seriesPalette,
+    required this.positionProfit,
+    required this.positionRisk,
   });
 
   factory ChartColors.of(Brightness b, CandlePreset preset) {
@@ -53,8 +56,16 @@ class ChartColors extends ThemeExtension<ChartColors> {
       selection: (dark ? Palette.accent : Palette.accentDark).withValues(
         alpha: 0.2,
       ),
+      seriesPalette: dark ? Palette.seriesDark : Palette.seriesLight,
+      positionProfit: dark
+          ? Palette.positionProfitDark
+          : Palette.positionProfitLight,
+      positionRisk: dark ? Palette.positionRiskDark : Palette.positionRiskLight,
     );
   }
+
+  /// Slots in [seriesPalette]; indicator and drawing colours are stored as a slot.
+  static const int seriesSlots = 8;
 
   final Color background;
   final Color grid;
@@ -70,6 +81,16 @@ class ChartColors extends ThemeExtension<ChartColors> {
   final Color volumeDown;
   final Color lastPriceLine;
   final Color selection;
+
+  /// Eight colours shared by indicator series and drawings, by slot (0..7).
+  final List<Color> seriesPalette;
+
+  /// The reward and risk zones of a long/short position drawing.
+  final Color positionProfit;
+  final Color positionRisk;
+
+  /// The colour of palette [slot]; out-of-range slots wrap.
+  Color series(int slot) => seriesPalette[slot % seriesPalette.length];
 
   @override
   ChartColors copyWith({
@@ -87,6 +108,9 @@ class ChartColors extends ThemeExtension<ChartColors> {
     Color? volumeDown,
     Color? lastPriceLine,
     Color? selection,
+    List<Color>? seriesPalette,
+    Color? positionProfit,
+    Color? positionRisk,
   }) => ChartColors(
     background: background ?? this.background,
     grid: grid ?? this.grid,
@@ -102,6 +126,9 @@ class ChartColors extends ThemeExtension<ChartColors> {
     volumeDown: volumeDown ?? this.volumeDown,
     lastPriceLine: lastPriceLine ?? this.lastPriceLine,
     selection: selection ?? this.selection,
+    seriesPalette: seriesPalette ?? this.seriesPalette,
+    positionProfit: positionProfit ?? this.positionProfit,
+    positionRisk: positionRisk ?? this.positionRisk,
   );
 
   @override
@@ -123,6 +150,12 @@ class ChartColors extends ThemeExtension<ChartColors> {
       volumeDown: l(volumeDown, other.volumeDown),
       lastPriceLine: l(lastPriceLine, other.lastPriceLine),
       selection: l(selection, other.selection),
+      seriesPalette: [
+        for (var i = 0; i < seriesPalette.length; i++)
+          l(seriesPalette[i], other.seriesPalette[i]),
+      ],
+      positionProfit: l(positionProfit, other.positionProfit),
+      positionRisk: l(positionRisk, other.positionRisk),
     );
   }
 }
