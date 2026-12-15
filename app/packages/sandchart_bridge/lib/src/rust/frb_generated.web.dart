@@ -10,6 +10,7 @@ import 'api/dto.dart';
 import 'api/engine.dart';
 import 'api/market.dart';
 import 'api/meta.dart';
+import 'api/settings.dart';
 
 import 'dart:async';
 import 'dart:convert';
@@ -57,6 +58,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  RustStreamSink<List<SettingDto>> dco_decode_StreamSink_list_setting_dto_Sse(
+    dynamic raw,
+  );
+
+  @protected
   String dco_decode_String(dynamic raw);
 
   @protected
@@ -84,6 +90,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ConnectionDto dco_decode_connection_dto(dynamic raw);
 
   @protected
+  HostDto dco_decode_host_dto(dynamic raw);
+
+  @protected
+  HostRoleDto dco_decode_host_role_dto(dynamic raw);
+
+  @protected
   int dco_decode_i_32(dynamic raw);
 
   @protected
@@ -102,10 +114,16 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<CandleDto> dco_decode_list_candle_dto(dynamic raw);
 
   @protected
+  List<HostDto> dco_decode_list_host_dto(dynamic raw);
+
+  @protected
   List<InstrumentDto> dco_decode_list_instrument_dto(dynamic raw);
 
   @protected
   List<InstrumentKeyDto> dco_decode_list_instrument_key_dto(dynamic raw);
+
+  @protected
+  List<ModuleDto> dco_decode_list_module_dto(dynamic raw);
 
   @protected
   Uint8List dco_decode_list_prim_u_8_strict(dynamic raw);
@@ -114,7 +132,16 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<QuoteDto> dco_decode_list_quote_dto(dynamic raw);
 
   @protected
+  List<SettingDto> dco_decode_list_setting_dto(dynamic raw);
+
+  @protected
   List<WatchlistItemDto> dco_decode_list_watchlist_item_dto(dynamic raw);
+
+  @protected
+  ModuleDto dco_decode_module_dto(dynamic raw);
+
+  @protected
+  ModuleSwitchDto dco_decode_module_switch_dto(dynamic raw);
 
   @protected
   String? dco_decode_opt_String(dynamic raw);
@@ -129,7 +156,16 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   QuoteDto dco_decode_quote_dto(dynamic raw);
 
   @protected
+  SettingDto dco_decode_setting_dto(dynamic raw);
+
+  @protected
+  int dco_decode_u_16(dynamic raw);
+
+  @protected
   int dco_decode_u_32(dynamic raw);
+
+  @protected
+  BigInt dco_decode_u_64(dynamic raw);
 
   @protected
   int dco_decode_u_8(dynamic raw);
@@ -170,6 +206,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  RustStreamSink<List<SettingDto>> sse_decode_StreamSink_list_setting_dto_Sse(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   String sse_decode_String(SseDeserializer deserializer);
 
   @protected
@@ -199,6 +240,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ConnectionDto sse_decode_connection_dto(SseDeserializer deserializer);
 
   @protected
+  HostDto sse_decode_host_dto(SseDeserializer deserializer);
+
+  @protected
+  HostRoleDto sse_decode_host_role_dto(SseDeserializer deserializer);
+
+  @protected
   int sse_decode_i_32(SseDeserializer deserializer);
 
   @protected
@@ -217,6 +264,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<CandleDto> sse_decode_list_candle_dto(SseDeserializer deserializer);
 
   @protected
+  List<HostDto> sse_decode_list_host_dto(SseDeserializer deserializer);
+
+  @protected
   List<InstrumentDto> sse_decode_list_instrument_dto(
     SseDeserializer deserializer,
   );
@@ -227,15 +277,27 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  List<ModuleDto> sse_decode_list_module_dto(SseDeserializer deserializer);
+
+  @protected
   Uint8List sse_decode_list_prim_u_8_strict(SseDeserializer deserializer);
 
   @protected
   List<QuoteDto> sse_decode_list_quote_dto(SseDeserializer deserializer);
 
   @protected
+  List<SettingDto> sse_decode_list_setting_dto(SseDeserializer deserializer);
+
+  @protected
   List<WatchlistItemDto> sse_decode_list_watchlist_item_dto(
     SseDeserializer deserializer,
   );
+
+  @protected
+  ModuleDto sse_decode_module_dto(SseDeserializer deserializer);
+
+  @protected
+  ModuleSwitchDto sse_decode_module_switch_dto(SseDeserializer deserializer);
 
   @protected
   String? sse_decode_opt_String(SseDeserializer deserializer);
@@ -252,7 +314,16 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   QuoteDto sse_decode_quote_dto(SseDeserializer deserializer);
 
   @protected
+  SettingDto sse_decode_setting_dto(SseDeserializer deserializer);
+
+  @protected
+  int sse_decode_u_16(SseDeserializer deserializer);
+
+  @protected
   int sse_decode_u_32(SseDeserializer deserializer);
+
+  @protected
+  BigInt sse_decode_u_64(SseDeserializer deserializer);
 
   @protected
   int sse_decode_u_8(SseDeserializer deserializer);
@@ -300,6 +371,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_StreamSink_list_setting_dto_Sse(
+    RustStreamSink<List<SettingDto>> self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_String(String self, SseSerializer serializer);
 
   @protected
@@ -336,6 +413,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_connection_dto(ConnectionDto self, SseSerializer serializer);
 
   @protected
+  void sse_encode_host_dto(HostDto self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_host_role_dto(HostRoleDto self, SseSerializer serializer);
+
+  @protected
   void sse_encode_i_32(int self, SseSerializer serializer);
 
   @protected
@@ -360,6 +443,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_list_host_dto(List<HostDto> self, SseSerializer serializer);
+
+  @protected
   void sse_encode_list_instrument_dto(
     List<InstrumentDto> self,
     SseSerializer serializer,
@@ -368,6 +454,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_list_instrument_key_dto(
     List<InstrumentKeyDto> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_module_dto(
+    List<ModuleDto> self,
     SseSerializer serializer,
   );
 
@@ -381,8 +473,23 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_list_quote_dto(List<QuoteDto> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_setting_dto(
+    List<SettingDto> self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_list_watchlist_item_dto(
     List<WatchlistItemDto> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_module_dto(ModuleDto self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_module_switch_dto(
+    ModuleSwitchDto self,
     SseSerializer serializer,
   );
 
@@ -405,7 +512,16 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_quote_dto(QuoteDto self, SseSerializer serializer);
 
   @protected
+  void sse_encode_setting_dto(SettingDto self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_u_16(int self, SseSerializer serializer);
+
+  @protected
   void sse_encode_u_32(int self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_u_64(BigInt self, SseSerializer serializer);
 
   @protected
   void sse_encode_u_8(int self, SseSerializer serializer);
