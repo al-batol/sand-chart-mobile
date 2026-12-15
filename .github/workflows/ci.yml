@@ -121,7 +121,7 @@ jobs:
         run: flutter test
 
   android:
-    name: Android debug build (cargokit + NDK)
+    name: Android build (cargokit + NDK)
     needs: [rust, flutter]
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -158,15 +158,21 @@ jobs:
           cache: true
       - name: Build Sandchart built-in indicators (wasm)
         run: cargo build --release --locked --target wasm32-wasip2 --manifest-path third_party/sandchart/indicators/Cargo.toml
-      - name: Build APK (arm64)
+      # A debug APK makes cargokit build the Rust core for x86 and x64 too, which fills
+      # the runner's disk; a release APK builds only the requested ABI.
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android/sdk/emulator /opt/ghc /usr/local/.ghcup /usr/local/share/boost && df -h /
+      - name: Build APK (release, arm64, debug-signed)
         working-directory: app
+        env:
+          CARGO_PROFILE_RELEASE_LTO: "false"
         run: |
           flutter pub get
-          flutter build apk --debug --target-platform android-arm64
+          flutter build apk --release --target-platform android-arm64
       - uses: actions/upload-artifact@v4
         with:
-          name: sandchart-debug-apk
-          path: app/build/app/outputs/flutter-apk/app-debug.apk
+          name: sandchart-arm64-apk
+          path: app/build/app/outputs/flutter-apk/app-release.apk
           retention-days: 7
 
   ios:
