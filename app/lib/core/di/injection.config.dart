@@ -26,6 +26,22 @@ import 'package:sandchart_mobile/features/connection/domain/usecases/watch_conne
     as _i422;
 import 'package:sandchart_mobile/features/connection/presentation/cubit/connection_cubit.dart'
     as _i550;
+import 'package:sandchart_mobile/features/market/data/datasources/market_engine_data_source.dart'
+    as _i224;
+import 'package:sandchart_mobile/features/market/data/repositories/market_repository_impl.dart'
+    as _i974;
+import 'package:sandchart_mobile/features/market/domain/repositories/market_repository.dart'
+    as _i621;
+import 'package:sandchart_mobile/features/market/domain/usecases/edit_watchlist.dart'
+    as _i272;
+import 'package:sandchart_mobile/features/market/domain/usecases/get_watchlist.dart'
+    as _i299;
+import 'package:sandchart_mobile/features/market/domain/usecases/get_watchlist_quotes.dart'
+    as _i237;
+import 'package:sandchart_mobile/features/market/domain/usecases/search_instruments.dart'
+    as _i743;
+import 'package:sandchart_mobile/features/market/domain/usecases/sync_instruments.dart'
+    as _i903;
 import 'package:sandchart_mobile/features/settings/data/datasources/app_info_engine_data_source.dart'
     as _i1024;
 import 'package:sandchart_mobile/features/settings/data/repositories/app_info_repository_impl.dart'
@@ -55,6 +71,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i317.HostPolicy>(
       () => coreModule.hostPolicy(gh<_i527.EngineHandle>()),
     );
+    gh.lazySingleton<_i224.MarketDataSource>(
+      () => _i224.MarketEngineDataSource(gh<_i527.EngineHandle>()),
+    );
     gh.lazySingleton<_i361.Dio>(() => coreModule.dio(gh<_i317.HostPolicy>()));
     gh.lazySingleton<_i807.ConnectionDataSource>(
       () => _i807.ConnectionEngineDataSource(gh<_i527.EngineHandle>()),
@@ -71,10 +90,34 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i422.WatchConnectionStatus>(
       () => _i422.WatchConnectionStatus(gh<_i211.ConnectionRepository>()),
     );
+    gh.lazySingleton<_i621.MarketRepository>(
+      () => _i974.MarketRepositoryImpl(gh<_i224.MarketDataSource>()),
+    );
     gh.factory<_i550.ConnectionCubit>(
       () => _i550.ConnectionCubit(gh<_i422.WatchConnectionStatus>()),
     );
     gh.factory<_i74.AboutCubit>(() => _i74.AboutCubit(gh<_i341.GetAppInfo>()));
+    gh.factory<_i272.AddToWatchlist>(
+      () => _i272.AddToWatchlist(gh<_i621.MarketRepository>()),
+    );
+    gh.factory<_i272.RemoveFromWatchlist>(
+      () => _i272.RemoveFromWatchlist(gh<_i621.MarketRepository>()),
+    );
+    gh.factory<_i272.MoveInWatchlist>(
+      () => _i272.MoveInWatchlist(gh<_i621.MarketRepository>()),
+    );
+    gh.factory<_i299.GetWatchlist>(
+      () => _i299.GetWatchlist(gh<_i621.MarketRepository>()),
+    );
+    gh.factory<_i237.GetWatchlistQuotes>(
+      () => _i237.GetWatchlistQuotes(gh<_i621.MarketRepository>()),
+    );
+    gh.factory<_i743.SearchInstruments>(
+      () => _i743.SearchInstruments(gh<_i621.MarketRepository>()),
+    );
+    gh.factory<_i903.SyncInstruments>(
+      () => _i903.SyncInstruments(gh<_i621.MarketRepository>()),
+    );
     return this;
   }
 }
