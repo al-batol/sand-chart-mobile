@@ -1,40 +1,117 @@
 {
   "@@locale": "en",
   "appTitle": "Sandchart",
-  "@appTitle": {"description": "App name, shown by the OS task switcher."},
-
+  "@appTitle": {
+    "description": "App name, shown by the OS task switcher."
+  },
   "navChart": "Chart",
-  "@navChart": {"description": "Bottom bar / rail destination: the chart tab."},
+  "@navChart": {
+    "description": "Bottom bar / rail destination: the chart tab."
+  },
   "navWatchlist": "Watchlist",
-  "@navWatchlist": {"description": "Bottom bar / rail destination: the watchlist tab."},
+  "@navWatchlist": {
+    "description": "Bottom bar / rail destination: the watchlist tab."
+  },
   "navAlerts": "Alerts",
-  "@navAlerts": {"description": "Bottom bar / rail destination: the alerts tab."},
+  "@navAlerts": {
+    "description": "Bottom bar / rail destination: the alerts tab."
+  },
   "navSettings": "Settings",
-  "@navSettings": {"description": "Bottom bar / rail destination: the settings tab."},
-
+  "@navSettings": {
+    "description": "Bottom bar / rail destination: the settings tab."
+  },
   "commonErrorTitle": "Something went wrong",
-  "@commonErrorTitle": {"description": "Title of the shared error view."},
+  "@commonErrorTitle": {
+    "description": "Title of the shared error view."
+  },
   "commonRetry": "Try again",
-  "@commonRetry": {"description": "Button that repeats a failed action."},
+  "@commonRetry": {
+    "description": "Button that repeats a failed action."
+  },
   "commonComingSoon": "Arrives in {milestone}",
   "@commonComingSoon": {
     "description": "Placeholder for a screen a later milestone builds.",
-    "placeholders": {"milestone": {"type": "String", "example": "M8"}}
+    "placeholders": {
+      "milestone": {
+        "type": "String",
+        "example": "M8"
+      }
+    }
   },
-
   "settingsTitle": "Settings",
-  "@settingsTitle": {"description": "Settings page title."},
+  "@settingsTitle": {
+    "description": "Settings page title."
+  },
   "settingsModules": "Modules and hosts",
-  "@settingsModules": {"description": "Settings entry and page title: data modules and the hosts they contact."},
+  "@settingsModules": {
+    "description": "Settings entry and page title: data modules and the hosts they contact."
+  },
   "settingsAbout": "About",
-  "@settingsAbout": {"description": "Settings entry and page title: versions and licence."},
-
+  "@settingsAbout": {
+    "description": "Settings entry and page title: versions and licence."
+  },
   "aboutAppName": "Sandchart mobile",
-  "@aboutAppName": {"description": "First row of the About page."},
+  "@aboutAppName": {
+    "description": "First row of the About page."
+  },
   "aboutBridge": "Bridge",
-  "@aboutBridge": {"description": "About row: version of the Rust bridge."},
+  "@aboutBridge": {
+    "description": "About row: version of the Rust bridge."
+  },
   "aboutCore": "Sandchart core",
-  "@aboutCore": {"description": "About row: commit of the Sandchart core."},
+  "@aboutCore": {
+    "description": "About row: commit of the Sandchart core."
+  },
   "aboutLicence": "Licence",
-  "@aboutLicence": {"description": "About row: the licence of the app."}
+  "@aboutLicence": {
+    "description": "About row: the licence of the app."
+  },
+  "settingsAppearance": "Appearance",
+  "@settingsAppearance": {
+    "description": "Settings section header: theme, candle colours, language."
+  },
+  "settingsTheme": "Theme",
+  "@settingsTheme": {
+    "description": "Setting title: dark or light theme."
+  },
+  "settingsThemeDark": "Dark",
+  "@settingsThemeDark": {
+    "description": "Theme choice."
+  },
+  "settingsThemeLight": "Light",
+  "@settingsThemeLight": {
+    "description": "Theme choice."
+  },
+  "settingsCandles": "Candle colours",
+  "@settingsCandles": {
+    "description": "Setting title: colour preset of rising and falling candles."
+  },
+  "settingsCandlesMono": "Mono",
+  "@settingsCandlesMono": {
+    "description": "Candle colour preset: black and grey."
+  },
+  "settingsCandlesClassic": "Classic",
+  "@settingsCandlesClassic": {
+    "description": "Candle colour preset: green and red."
+  },
+  "settingsCandlesSafe": "Colour-blind safe",
+  "@settingsCandlesSafe": {
+    "description": "Candle colour preset: blue and orange."
+  },
+  "settingsLanguage": "Language",
+  "@settingsLanguage": {
+    "description": "Setting title: app language."
+  },
+  "settingsLanguageAuto": "Device",
+  "@settingsLanguageAuto": {
+    "description": "Language choice: follow the device language."
+  },
+  "settingsModulesHint": "Data sources and the hosts they contact",
+  "@settingsModulesHint": {
+    "description": "Subtitle of the modules entry in settings."
+  },
+  "settingsSaveFailed": "The setting could not be saved",
+  "@settingsSaveFailed": {
+    "description": "Snack bar when the engine refused or failed to store a setting."
+  }
 }
