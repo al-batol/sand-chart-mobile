@@ -258,7 +258,9 @@ jobs:
           disk-size: 6G
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           working-directory: app
-          script: flutter test integration_test --timeout 15m
+          script: |
+            adb shell ping -c 1 data-api.binance.vision || true
+            flutter test integration_test --timeout 15m
 
   ios:
     name: iOS simulator build (no signing)
