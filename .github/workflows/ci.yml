@@ -256,7 +256,8 @@ jobs:
           cores: 2
           ram-size: 3072M
           disk-size: 6G
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          # The runner's resolver is not reachable from the emulator: give it public DNS.
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -dns-server 8.8.8.8,1.1.1.1
           working-directory: app
           script: |
             adb shell ping -c 1 data-api.binance.vision || true
