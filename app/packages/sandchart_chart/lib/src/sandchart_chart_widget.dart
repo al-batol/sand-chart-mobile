@@ -195,18 +195,16 @@ class _SandchartChartState extends State<SandchartChart>
     return LayoutBuilder(
       builder: (context, constraints) {
         final size = constraints.biggest;
-        // A wider axis at large text so labels fit.
-        final axisWidth = math.max(
-          style.priceAxisWidth,
-          style.priceAxisWidth * scaler.scale(1) * 0.85,
-        );
+        final labelStyle = style.axisTextStyle;
         _c.layout(
           size,
-          priceAxisWidth: axisWidth,
+          priceAxisWidth: style.priceAxisWidth,
           timeAxisHeight: math.max(
             style.timeAxisHeight,
             scaler.scale(style.timeAxisHeight * 0.6) + 8,
           ),
+          measureLabel: (label) => _cache.get(label, labelStyle, scaler).width,
+          labelStyleKey: (labelStyle, scaler),
         );
         Widget layer(CustomPainter p) => RepaintBoundary(
           child: CustomPaint(painter: p, size: size),

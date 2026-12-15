@@ -43,8 +43,9 @@ void main() {
   testWidgets('lays out and shows the latest bars', (tester) async {
     final c = await pumpChart(tester);
     expect(find.byType(SandchartChart), findsOneWidget);
-    // 390 - 64 axis = 326 px plot / 8 px bars.
-    expect(c.frame.plot.width, 326);
+    // The axis fits the price labels (wider than the 64 px minimum here).
+    expect(c.frame.priceAxis.width, greaterThan(64));
+    expect(c.frame.plot.width + c.frame.priceAxis.width, 390);
     expect(c.frame.last, 199);
     expect(tester.takeException(), isNull);
   });
