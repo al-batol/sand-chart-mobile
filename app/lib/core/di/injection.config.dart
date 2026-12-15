@@ -78,6 +78,8 @@ import 'package:sandchart_mobile/features/drawings/domain/usecases/drawing_useca
     as _i337;
 import 'package:sandchart_mobile/features/drawings/presentation/bloc/drawings_bloc.dart'
     as _i1023;
+import 'package:sandchart_mobile/features/indicators/data/datasources/file_selector_picker.dart'
+    as _i219;
 import 'package:sandchart_mobile/features/indicators/data/datasources/indicators_engine_data_source.dart'
     as _i563;
 import 'package:sandchart_mobile/features/indicators/data/repositories/indicators_repository_impl.dart'
@@ -88,6 +90,8 @@ import 'package:sandchart_mobile/features/indicators/domain/usecases/catalog_use
     as _i1046;
 import 'package:sandchart_mobile/features/indicators/domain/usecases/chart_indicator_usecases.dart'
     as _i639;
+import 'package:sandchart_mobile/features/indicators/presentation/cubit/indicators_cubit.dart'
+    as _i95;
 import 'package:sandchart_mobile/features/market/data/datasources/market_engine_data_source.dart'
     as _i224;
 import 'package:sandchart_mobile/features/market/data/repositories/market_repository_impl.dart'
@@ -165,6 +169,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i1024.AppInfoDataSource>(
       () => _i1024.AppInfoEngineDataSource(),
+    );
+    gh.lazySingleton<_i448.IndicatorFilePicker>(
+      () => _i219.FileSelectorIndicatorPicker(),
     );
     gh.lazySingleton<_i68.AlertNotifier>(() => _i492.LocalAlertNotifier());
     gh.factory<_i24.NotifyFiredAlert>(
@@ -412,6 +419,18 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i493.WatchLiveCandles>(
       () => _i493.WatchLiveCandles(gh<_i318.ChartRepository>()),
+    );
+    gh.factory<_i95.IndicatorsCubit>(
+      () => _i95.IndicatorsCubit(
+        gh<_i1046.LoadIndicatorCatalog>(),
+        gh<_i639.LoadChartIndicators>(),
+        gh<_i639.SaveChartIndicators>(),
+        gh<_i639.NewChartIndicator>(),
+        gh<_i639.ComputeIndicators>(),
+        gh<_i1046.PickIndicatorFile>(),
+        gh<_i1046.InstallIndicator>(),
+        gh<_i1046.UninstallIndicator>(),
+      ),
     );
     gh.factory<_i882.AlertsCubit>(
       () => _i882.AlertsCubit(

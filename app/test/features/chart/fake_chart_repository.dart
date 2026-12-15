@@ -15,6 +15,8 @@ import 'package:sandchart_mobile/features/chart/domain/usecases/load_older_candl
 import 'package:sandchart_mobile/features/chart/domain/usecases/watch_live_candles.dart';
 import 'package:sandchart_mobile/features/chart/presentation/bloc/chart_bloc.dart';
 
+import '../indicators/fake_indicators_repository.dart';
+
 /// An engine-free chart repository for app-level widget tests: 50 hourly
 /// bars of any `<BASE>USDT` pair, at the history start, and no live updates.
 class FakeChartRepository implements ChartRepository {
@@ -64,8 +66,10 @@ class FakeChartRepository implements ChartRepository {
   ) async => const Right(unit);
 }
 
-/// Registers a [ChartBloc] over [FakeChartRepository] in get_it.
+/// Registers a [ChartBloc] over [FakeChartRepository] in get_it, and the
+/// chart's indicators over an empty fake.
 void registerFakeChartBloc() {
+  registerFakeIndicatorsCubit();
   final repo = FakeChartRepository();
   getIt.registerFactory<ChartBloc>(
     () => ChartBloc(

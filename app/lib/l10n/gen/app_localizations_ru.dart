@@ -665,4 +665,119 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get replayExitUnfinished => 'не завершена';
+
+  @override
+  String get indicatorsTitle => 'Индикаторы';
+
+  @override
+  String get indicatorsOnChart => 'На графике';
+
+  @override
+  String get indicatorsAvailable => 'Добавить на график';
+
+  @override
+  String get indicatorsNone => 'На графике пока нет индикаторов';
+
+  @override
+  String get indicatorsBuiltIn => 'Встроенный';
+
+  @override
+  String get indicatorsCustom => 'Установленный';
+
+  @override
+  String get indicatorsInstallFromFile => 'Установить из файла';
+
+  @override
+  String get indicatorsUninstall => 'Удалить';
+
+  @override
+  String indicatorsUninstallConfirm(String name) {
+    return 'Удалить $name? Он будет убран и с графика.';
+  }
+
+  @override
+  String get indicatorsRemove => 'Убрать с графика';
+
+  @override
+  String get indicatorsShow => 'Показать';
+
+  @override
+  String get indicatorsHide => 'Скрыть';
+
+  @override
+  String get indicatorsSettings => 'Настройки';
+
+  @override
+  String get indicatorsRepaints =>
+      'Перерисовывается: прошлые значения могут отличаться от показанных в реальном времени.';
+
+  @override
+  String get indicatorsFailedToLoad => 'Не удалось загрузить';
+
+  @override
+  String indicatorsComputeFailed(String error) {
+    return 'Индикатор не сработал на этом графике: $error';
+  }
+
+  @override
+  String get indicatorsLoadFailed => 'Не удалось загрузить индикаторы';
+
+  @override
+  String indicatorsInstallTitle(String name) {
+    return 'Установить $name?';
+  }
+
+  @override
+  String indicatorsInstallBody(String version) {
+    return 'Версия $version. Работает в песочнице: видит только свечи графика и не имеет доступа к сети и вашим файлам.';
+  }
+
+  @override
+  String indicatorsReplaces(String version) {
+    return 'Заменит установленную версию $version.';
+  }
+
+  @override
+  String get indicatorsInstall => 'Установить';
+
+  @override
+  String indicatorsInstalled(String name) {
+    return '$name установлен';
+  }
+
+  @override
+  String indicatorsNotValid(String reason) {
+    return 'Этот файл не является индикатором: $reason';
+  }
+
+  @override
+  String get indicatorsFileError => 'Не удалось прочитать файл.';
+
+  @override
+  String get indicatorsSaveFailed => 'Не удалось сохранить изменение.';
+
+  @override
+  String get indicatorsParameters => 'Параметры';
+
+  @override
+  String get indicatorsColors => 'Цвета';
+
+  @override
+  String indicatorsColorSlot(int slot) {
+    return 'Цвет $slot';
+  }
+
+  @override
+  String indicatorsOutOfRange(String min, String max) {
+    return 'Введите значение от $min до $max';
+  }
+
+  @override
+  String get indicatorsInvalidValue => 'Введите корректное значение';
+
+  @override
+  String get indicatorsReset => 'Сбросить настройки';
+
+  @override
+  String get indicatorsApply => 'Применить';
 }
