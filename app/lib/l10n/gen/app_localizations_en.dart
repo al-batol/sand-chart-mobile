@@ -91,4 +91,91 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsSaveFailed => 'The setting could not be saved';
+
+  @override
+  String get commonCancel => 'Cancel';
+
+  @override
+  String get modulesIntro =>
+      'Each module is a data source. A module that is off contacts none of its hosts; its cached data stays until you clear it.';
+
+  @override
+  String get modulesAlwaysOn => 'Always on';
+
+  @override
+  String modulesCachedCandles(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString cached candles',
+      one: '1 cached candle',
+      zero: 'No cached candles',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get modulesClearData => 'Clear cached data';
+
+  @override
+  String get modulesClearNeedsOff => 'Turn the module off to clear its data.';
+
+  @override
+  String modulesClearTitle(String module) {
+    return 'Clear $module data?';
+  }
+
+  @override
+  String get modulesClearBody =>
+      'Cached candles are deleted. Pairs, watchlist, drawings and alerts stay.';
+
+  @override
+  String modulesCleared(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString candles deleted',
+      one: '1 candle deleted',
+      zero: 'Nothing to clear',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get modulesActionFailed => 'The module could not be changed';
+
+  @override
+  String get moduleBinance => 'Binance spot';
+
+  @override
+  String get moduleUpdates => 'App updates';
+
+  @override
+  String get hostPurposeMarketData => 'Market data';
+
+  @override
+  String get hostPurposeLiveCandles => 'Live candles';
+
+  @override
+  String get hostPurposeUpdateCheck => 'Update check';
+
+  @override
+  String get hostPurposeUpdateFile => 'Update download';
+
+  @override
+  String get hostRolePrimary => 'primary';
+
+  @override
+  String get hostRoleFallback => 'fallback';
+
+  @override
+  String get hostRoleOnDemand => 'on request';
 }
