@@ -8,6 +8,7 @@
 
 import 'api/alerts.dart';
 import 'api/chart.dart';
+import 'api/drawings.dart';
 import 'api/dto.dart';
 import 'api/engine.dart';
 import 'api/market.dart';
@@ -127,6 +128,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ConnectionDto dco_decode_connection_dto(dynamic raw);
 
   @protected
+  DrawingDto dco_decode_drawing_dto(dynamic raw);
+
+  @protected
   double dco_decode_f_64(dynamic raw);
 
   @protected
@@ -160,6 +164,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<CandleDto> dco_decode_list_candle_dto(dynamic raw);
 
   @protected
+  List<DrawingDto> dco_decode_list_drawing_dto(dynamic raw);
+
+  @protected
   List<HostDto> dco_decode_list_host_dto(dynamic raw);
 
   @protected
@@ -170,6 +177,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<ModuleDto> dco_decode_list_module_dto(dynamic raw);
+
+  @protected
+  List<PositionDto> dco_decode_list_position_dto(dynamic raw);
+
+  @protected
+  List<PositionOutcomeDto> dco_decode_list_position_outcome_dto(dynamic raw);
 
   @protected
   List<int> dco_decode_list_prim_u_8_loose(dynamic raw);
@@ -229,6 +242,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ReplayPositionDto? dco_decode_opt_box_autoadd_replay_position_dto(
     dynamic raw,
   );
+
+  @protected
+  PositionDto dco_decode_position_dto(dynamic raw);
+
+  @protected
+  PositionOutcomeDto dco_decode_position_outcome_dto(dynamic raw);
+
+  @protected
+  PositionSideDto dco_decode_position_side_dto(dynamic raw);
+
+  @protected
+  PositionStatusDto dco_decode_position_status_dto(dynamic raw);
 
   @protected
   QuoteDto dco_decode_quote_dto(dynamic raw);
@@ -397,6 +422,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ConnectionDto sse_decode_connection_dto(SseDeserializer deserializer);
 
   @protected
+  DrawingDto sse_decode_drawing_dto(SseDeserializer deserializer);
+
+  @protected
   double sse_decode_f_64(SseDeserializer deserializer);
 
   @protected
@@ -430,6 +458,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<CandleDto> sse_decode_list_candle_dto(SseDeserializer deserializer);
 
   @protected
+  List<DrawingDto> sse_decode_list_drawing_dto(SseDeserializer deserializer);
+
+  @protected
   List<HostDto> sse_decode_list_host_dto(SseDeserializer deserializer);
 
   @protected
@@ -444,6 +475,14 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<ModuleDto> sse_decode_list_module_dto(SseDeserializer deserializer);
+
+  @protected
+  List<PositionDto> sse_decode_list_position_dto(SseDeserializer deserializer);
+
+  @protected
+  List<PositionOutcomeDto> sse_decode_list_position_outcome_dto(
+    SseDeserializer deserializer,
+  );
 
   @protected
   List<int> sse_decode_list_prim_u_8_loose(SseDeserializer deserializer);
@@ -509,6 +548,22 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   ReplayPositionDto? sse_decode_opt_box_autoadd_replay_position_dto(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  PositionDto sse_decode_position_dto(SseDeserializer deserializer);
+
+  @protected
+  PositionOutcomeDto sse_decode_position_outcome_dto(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  PositionSideDto sse_decode_position_side_dto(SseDeserializer deserializer);
+
+  @protected
+  PositionStatusDto sse_decode_position_status_dto(
     SseDeserializer deserializer,
   );
 
@@ -708,6 +763,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_connection_dto(ConnectionDto self, SseSerializer serializer);
 
   @protected
+  void sse_encode_drawing_dto(DrawingDto self, SseSerializer serializer);
+
+  @protected
   void sse_encode_f_64(double self, SseSerializer serializer);
 
   @protected
@@ -747,6 +805,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_list_drawing_dto(
+    List<DrawingDto> self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_list_host_dto(List<HostDto> self, SseSerializer serializer);
 
   @protected
@@ -764,6 +828,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_list_module_dto(
     List<ModuleDto> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_position_dto(
+    List<PositionDto> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_position_outcome_dto(
+    List<PositionOutcomeDto> self,
     SseSerializer serializer,
   );
 
@@ -851,6 +927,27 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_opt_box_autoadd_replay_position_dto(
     ReplayPositionDto? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_position_dto(PositionDto self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_position_outcome_dto(
+    PositionOutcomeDto self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_position_side_dto(
+    PositionSideDto self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_position_status_dto(
+    PositionStatusDto self,
     SseSerializer serializer,
   );
 

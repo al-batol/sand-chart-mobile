@@ -71,7 +71,7 @@ pub struct LastChartDto {
     pub restore: bool,
 }
 
-fn parse_timeframe(code: &str) -> Result<Timeframe, BridgeError> {
+pub(crate) fn parse_timeframe(code: &str) -> Result<Timeframe, BridgeError> {
     Timeframe::from_code(code)
         .ok_or_else(|| BridgeError::invalid(format!("unknown timeframe {code:?}")))
 }
