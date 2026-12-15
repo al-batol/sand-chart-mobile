@@ -8,6 +8,7 @@
 
 import 'api/dto.dart';
 import 'api/engine.dart';
+import 'api/market.dart';
 import 'api/meta.dart';
 
 import 'dart:async';
@@ -65,6 +66,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   PlatformInt64 dco_decode_box_autoadd_i_64(dynamic raw);
 
   @protected
+  InstrumentDto dco_decode_box_autoadd_instrument_dto(dynamic raw);
+
+  @protected
   BridgeError dco_decode_bridge_error(dynamic raw);
 
   @protected
@@ -89,6 +93,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   InstrumentDto dco_decode_instrument_dto(dynamic raw);
 
   @protected
+  InstrumentKeyDto dco_decode_instrument_key_dto(dynamic raw);
+
+  @protected
   List<String> dco_decode_list_String(dynamic raw);
 
   @protected
@@ -98,13 +105,28 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<InstrumentDto> dco_decode_list_instrument_dto(dynamic raw);
 
   @protected
+  List<InstrumentKeyDto> dco_decode_list_instrument_key_dto(dynamic raw);
+
+  @protected
   Uint8List dco_decode_list_prim_u_8_strict(dynamic raw);
+
+  @protected
+  List<QuoteDto> dco_decode_list_quote_dto(dynamic raw);
+
+  @protected
+  List<WatchlistItemDto> dco_decode_list_watchlist_item_dto(dynamic raw);
 
   @protected
   String? dco_decode_opt_String(dynamic raw);
 
   @protected
   PlatformInt64? dco_decode_opt_box_autoadd_i_64(dynamic raw);
+
+  @protected
+  InstrumentDto? dco_decode_opt_box_autoadd_instrument_dto(dynamic raw);
+
+  @protected
+  QuoteDto dco_decode_quote_dto(dynamic raw);
 
   @protected
   int dco_decode_u_32(dynamic raw);
@@ -117,6 +139,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   BigInt dco_decode_usize(dynamic raw);
+
+  @protected
+  WatchlistItemDto dco_decode_watchlist_item_dto(dynamic raw);
 
   @protected
   AnyhowException sse_decode_AnyhowException(SseDeserializer deserializer);
@@ -154,6 +179,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   PlatformInt64 sse_decode_box_autoadd_i_64(SseDeserializer deserializer);
 
   @protected
+  InstrumentDto sse_decode_box_autoadd_instrument_dto(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   BridgeError sse_decode_bridge_error(SseDeserializer deserializer);
 
   @protected
@@ -178,6 +208,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   InstrumentDto sse_decode_instrument_dto(SseDeserializer deserializer);
 
   @protected
+  InstrumentKeyDto sse_decode_instrument_key_dto(SseDeserializer deserializer);
+
+  @protected
   List<String> sse_decode_list_String(SseDeserializer deserializer);
 
   @protected
@@ -189,13 +222,34 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  List<InstrumentKeyDto> sse_decode_list_instrument_key_dto(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   Uint8List sse_decode_list_prim_u_8_strict(SseDeserializer deserializer);
+
+  @protected
+  List<QuoteDto> sse_decode_list_quote_dto(SseDeserializer deserializer);
+
+  @protected
+  List<WatchlistItemDto> sse_decode_list_watchlist_item_dto(
+    SseDeserializer deserializer,
+  );
 
   @protected
   String? sse_decode_opt_String(SseDeserializer deserializer);
 
   @protected
   PlatformInt64? sse_decode_opt_box_autoadd_i_64(SseDeserializer deserializer);
+
+  @protected
+  InstrumentDto? sse_decode_opt_box_autoadd_instrument_dto(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  QuoteDto sse_decode_quote_dto(SseDeserializer deserializer);
 
   @protected
   int sse_decode_u_32(SseDeserializer deserializer);
@@ -208,6 +262,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   BigInt sse_decode_usize(SseDeserializer deserializer);
+
+  @protected
+  WatchlistItemDto sse_decode_watchlist_item_dto(SseDeserializer deserializer);
 
   @protected
   void sse_encode_AnyhowException(
@@ -255,6 +312,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_box_autoadd_instrument_dto(
+    InstrumentDto self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_bridge_error(BridgeError self, SseSerializer serializer);
 
   @protected
@@ -282,6 +345,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_instrument_dto(InstrumentDto self, SseSerializer serializer);
 
   @protected
+  void sse_encode_instrument_key_dto(
+    InstrumentKeyDto self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_list_String(List<String> self, SseSerializer serializer);
 
   @protected
@@ -297,8 +366,23 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_list_instrument_key_dto(
+    List<InstrumentKeyDto> self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_list_prim_u_8_strict(
     Uint8List self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_quote_dto(List<QuoteDto> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_watchlist_item_dto(
+    List<WatchlistItemDto> self,
     SseSerializer serializer,
   );
 
@@ -312,6 +396,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_opt_box_autoadd_instrument_dto(
+    InstrumentDto? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_quote_dto(QuoteDto self, SseSerializer serializer);
+
+  @protected
   void sse_encode_u_32(int self, SseSerializer serializer);
 
   @protected
@@ -322,6 +415,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_usize(BigInt self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_watchlist_item_dto(
+    WatchlistItemDto self,
+    SseSerializer serializer,
+  );
 }
 
 // Section: wire_class

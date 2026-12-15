@@ -6,5 +6,6 @@ library;
 
 export 'src/rust/api/dto.dart';
 export 'src/rust/api/engine.dart';
+export 'src/rust/api/market.dart';
 export 'src/rust/api/meta.dart';
 export 'src/rust/frb_generated.dart' show RustLib;

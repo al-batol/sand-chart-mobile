@@ -5,6 +5,7 @@
 
 import '../frb_generated.dart';
 import 'dto.dart';
+import 'market.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
@@ -41,10 +42,21 @@ abstract class SandchartEngine implements RustOpaqueInterface {
     required int limit,
   });
 
+  /// Replaces the whole watchlist with `items`, in that order. A pair listed twice
+  /// keeps its first place.
+  Future<void> setWatchlist({required List<InstrumentKeyDto> items});
+
   /// Refreshes the instrument list of `source` (for example `binance`) from the
   /// provider. Returns how many instruments are known afterwards.
   Future<int> syncInstruments({required String source});
 
   /// Connection state of the live data feeds: the current state first, then every change.
   Stream<ConnectionDto> watchConnection();
+
+  /// The watchlist in its saved order.
+  Future<List<WatchlistItemDto>> watchlist();
+
+  /// 24 h quotes for the watchlist: one provider call per source. Pairs without a
+  /// provider (CSV imports, a module that is off, unknown pairs) are left out.
+  Future<List<QuoteDto>> watchlistQuotes();
 }
