@@ -16,7 +16,7 @@ import 'package:sandchart_mobile/features/indicators/domain/entities/indicator_p
 
 import '../fixtures.dart';
 
-class _MockSource extends Mock implements IndicatorsDataSource {}
+class _MockSource extends Mock implements IndicatorsDataSource;
 
 ParamValueDto _int(int v) => ParamValueDto(kind: ParamKindDto.int, intValue: v);
 

@@ -17,9 +17,9 @@ import 'package:sandchart_mobile/features/indicators/domain/usecases/chart_indic
 
 import '../fixtures.dart';
 
-class _MockRepo extends Mock implements IndicatorsRepository {}
+class _MockRepo extends Mock implements IndicatorsRepository;
 
-class _MockPicker extends Mock implements IndicatorFilePicker {}
+class _MockPicker extends Mock implements IndicatorFilePicker;
 
 void main() {
   late _MockRepo repo;
