@@ -18,6 +18,7 @@ sandchart-core = { path = "third_party/sandchart/crates/core" }
 sandchart-data = { path = "third_party/sandchart/crates/data" }
 sandchart-engine = { path = "third_party/sandchart/crates/engine" }
 sandchart-indicators = { path = "third_party/sandchart/crates/indicators" }
+sandchart-store = { path = "third_party/sandchart/crates/store" }
 
 # Same as upstream: the indicator compiler is slow unoptimised, even in dev builds.
 [profile.dev.package.cranelift-codegen]
