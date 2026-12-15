@@ -8,6 +8,7 @@ import 'package:injectable/injectable.dart';
 import 'package:sandchart_mobile/core/error/failures.dart';
 import 'package:sandchart_mobile/core/usecase/usecase.dart';
 import 'package:sandchart_mobile/features/chart/domain/entities/instrument.dart';
+import 'package:sandchart_mobile/features/chart/domain/usecases/last_chart_usecases.dart';
 import 'package:sandchart_mobile/features/market/domain/entities/quote.dart';
 import 'package:sandchart_mobile/features/market/domain/entities/watchlist_item.dart';
 import 'package:sandchart_mobile/features/market/domain/usecases/edit_watchlist.dart';
@@ -44,8 +45,14 @@ abstract class WatchlistState with _$WatchlistState {
 /// stars and the tablet watchlist pane all show the same list.
 @injectable
 class WatchlistCubit extends Cubit<WatchlistState> {
-  WatchlistCubit(this._get, this._quotes, this._add, this._remove, this._move)
-    : super(const WatchlistState());
+  WatchlistCubit(
+    this._get,
+    this._quotes,
+    this._add,
+    this._remove,
+    this._move,
+    this._lastChart,
+  ) : super(const WatchlistState());
 
   /// How often visible quotes refresh.
   static const Duration quoteInterval = Duration(seconds: 15);
@@ -55,6 +62,7 @@ class WatchlistCubit extends Cubit<WatchlistState> {
   final AddToWatchlist _add;
   final RemoveFromWatchlist _remove;
   final MoveInWatchlist _move;
+  final GetLastChart _lastChart;
 
   Timer? _poll;
   int _pollers = 0;
@@ -136,6 +144,16 @@ class WatchlistCubit extends Cubit<WatchlistState> {
       ),
     );
     if (refresh && result.isRight()) await refreshQuotes();
+  }
+
+  /// The timeframe code to open a watchlist pair's chart on: the one of the
+  /// last opened chart, or [fallback] when there is none or it fails.
+  Future<String> chartTimeframe({required String fallback}) async {
+    final result = await _lastChart(const NoParams());
+    return switch (result) {
+      Right(value: final last) => last.timeframe.code,
+      Left() => fallback,
+    };
   }
 
   /// A screen that shows quotes calls this when it appears and
