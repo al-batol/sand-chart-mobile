@@ -68,6 +68,16 @@ import 'package:sandchart_mobile/features/connection/domain/usecases/watch_conne
     as _i422;
 import 'package:sandchart_mobile/features/connection/presentation/cubit/connection_cubit.dart'
     as _i550;
+import 'package:sandchart_mobile/features/drawings/data/datasources/drawings_engine_data_source.dart'
+    as _i656;
+import 'package:sandchart_mobile/features/drawings/data/repositories/drawings_repository_impl.dart'
+    as _i504;
+import 'package:sandchart_mobile/features/drawings/domain/repositories/drawings_repository.dart'
+    as _i989;
+import 'package:sandchart_mobile/features/drawings/domain/usecases/drawing_usecases.dart'
+    as _i337;
+import 'package:sandchart_mobile/features/drawings/presentation/bloc/drawings_bloc.dart'
+    as _i1023;
 import 'package:sandchart_mobile/features/market/data/datasources/market_engine_data_source.dart'
     as _i224;
 import 'package:sandchart_mobile/features/market/data/repositories/market_repository_impl.dart'
@@ -159,6 +169,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i417.ReplayDataSource>(
       () => _i417.ReplayEngineDataSource(gh<_i527.EngineHandle>()),
     );
+    gh.lazySingleton<_i656.DrawingsDataSource>(
+      () => _i656.DrawingsEngineDataSource(gh<_i527.EngineHandle>()),
+    );
     gh.lazySingleton<_i11.SettingsDataSource>(
       () => _i11.SettingsEngineDataSource(gh<_i527.EngineHandle>()),
     );
@@ -238,6 +251,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i422.WatchConnectionStatus>(
       () => _i422.WatchConnectionStatus(gh<_i211.ConnectionRepository>()),
     );
+    gh.lazySingleton<_i989.DrawingsRepository>(
+      () => _i504.DrawingsRepositoryImpl(gh<_i656.DrawingsDataSource>()),
+    );
     gh.factory<_i84.GetModules>(
       () => _i84.GetModules(gh<_i714.ModulesRepository>()),
     );
@@ -255,6 +271,15 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i318.ChartRepository>(
       () => _i779.ChartRepositoryImpl(gh<_i776.ChartDataSource>()),
+    );
+    gh.factory<_i337.LoadDrawings>(
+      () => _i337.LoadDrawings(gh<_i989.DrawingsRepository>()),
+    );
+    gh.factory<_i337.ApplyDrawingStep>(
+      () => _i337.ApplyDrawingStep(gh<_i989.DrawingsRepository>()),
+    );
+    gh.factory<_i337.LoadPositionOutcomes>(
+      () => _i337.LoadPositionOutcomes(gh<_i989.DrawingsRepository>()),
     );
     gh.lazySingleton<_i621.MarketRepository>(
       () => _i974.MarketRepositoryImpl(gh<_i224.MarketDataSource>()),
@@ -293,6 +318,13 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i725.ExportReplay>(),
         gh<_i725.OpenReplayFile>(),
         gh<_i840.ExitReplay>(),
+      ),
+    );
+    gh.factory<_i1023.DrawingsBloc>(
+      () => _i1023.DrawingsBloc(
+        gh<_i337.LoadDrawings>(),
+        gh<_i337.ApplyDrawingStep>(),
+        gh<_i337.LoadPositionOutcomes>(),
       ),
     );
     gh.factory<_i122.ModulesCubit>(
