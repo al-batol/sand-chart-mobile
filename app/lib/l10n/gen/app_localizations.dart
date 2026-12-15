@@ -916,6 +916,306 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} trades · {winRate}% won · {totalR} · {pnl}'**
   String replayResultsLine(int count, int winRate, String totalR, String pnl);
+
+  /// Button that opens the order ticket.
+  ///
+  /// In en, this message translates to:
+  /// **'Order ticket'**
+  String get replayOrderTicket;
+
+  /// Order ticket title.
+  ///
+  /// In en, this message translates to:
+  /// **'New order · {name}'**
+  String replayTicketTitle(String name);
+
+  /// Order type: market.
+  ///
+  /// In en, this message translates to:
+  /// **'Market'**
+  String get replayMarket;
+
+  /// Order type: limit.
+  ///
+  /// In en, this message translates to:
+  /// **'Limit'**
+  String get replayLimit;
+
+  /// Order price field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Price, {quote}'**
+  String replayTicketPrice(String quote);
+
+  /// Order quantity field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity, {base}'**
+  String replayTicketQty(String base);
+
+  /// Hint for a market order.
+  ///
+  /// In en, this message translates to:
+  /// **'Fills at the close of the bar on screen: {price}'**
+  String replayTicketMarketAt(String price);
+
+  /// Stop loss field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop loss'**
+  String get replayStop;
+
+  /// Take profit field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Take profit'**
+  String get replayTake;
+
+  /// Order ticket error.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a price above 0'**
+  String get replayTicketBadPrice;
+
+  /// Order ticket error.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a quantity above 0'**
+  String get replayTicketBadQty;
+
+  /// Order ticket error.
+  ///
+  /// In en, this message translates to:
+  /// **'The stop must be on the losing side of the entry'**
+  String get replayTicketBadStop;
+
+  /// Order ticket error.
+  ///
+  /// In en, this message translates to:
+  /// **'The take must be on the winning side of the entry'**
+  String get replayTicketBadTake;
+
+  /// Order ticket error.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough funds: {free} free'**
+  String replayTicketNoFunds(String free);
+
+  /// Order ticket error.
+  ///
+  /// In en, this message translates to:
+  /// **'Above the position of {qty}'**
+  String replayTicketAbovePosition(String qty);
+
+  /// Order ticket summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost with fee: {cost} of {free} free'**
+  String replayTicketCost(String cost, String free);
+
+  /// Order ticket summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Risk to the stop: {risk} ({percent}% of the balance)'**
+  String replayTicketRisk(String risk, String percent);
+
+  /// Order ticket submit button for a buy.
+  ///
+  /// In en, this message translates to:
+  /// **'Place buy order'**
+  String get replayTicketPlaceBuy;
+
+  /// Order ticket submit button for a sell.
+  ///
+  /// In en, this message translates to:
+  /// **'Place sell order'**
+  String get replayTicketPlaceSell;
+
+  /// Trade panel heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Position'**
+  String get replayPosition;
+
+  /// Trade panel heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending orders'**
+  String get replayPendingOrders;
+
+  /// Trade panel heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get replayAccount;
+
+  /// Trade panel heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Results'**
+  String get replayResults;
+
+  /// Trade panel heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Trades'**
+  String get replayTrades;
+
+  /// Trade panel text without trades.
+  ///
+  /// In en, this message translates to:
+  /// **'No trades yet'**
+  String get replayNoTrades;
+
+  /// Label of the open position's P&L.
+  ///
+  /// In en, this message translates to:
+  /// **'Unrealized'**
+  String get replayUnrealized;
+
+  /// Helper under the take field.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty removes the take'**
+  String get replayTakeEmptyHint;
+
+  /// Button that saves edited values.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get replayUpdateLevels;
+
+  /// Dialog title.
+  ///
+  /// In en, this message translates to:
+  /// **'Change order #{id}'**
+  String replayModifyOrder(int id);
+
+  /// Tooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel order'**
+  String get replayCancelOrder;
+
+  /// Account field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting balance, {quote}'**
+  String replayBalance(String quote);
+
+  /// Account field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee per fill, %'**
+  String get replayFeePercent;
+
+  /// Account hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed once the first order is placed.'**
+  String get replayAccountHint;
+
+  /// Stat label.
+  ///
+  /// In en, this message translates to:
+  /// **'Trades (won/lost)'**
+  String get replayStatTrades;
+
+  /// Stat label.
+  ///
+  /// In en, this message translates to:
+  /// **'Win rate'**
+  String get replayStatWinRate;
+
+  /// Stat label.
+  ///
+  /// In en, this message translates to:
+  /// **'Total R'**
+  String get replayStatTotalR;
+
+  /// Stat label.
+  ///
+  /// In en, this message translates to:
+  /// **'Average R'**
+  String get replayStatAverageR;
+
+  /// Stat label.
+  ///
+  /// In en, this message translates to:
+  /// **'Profit factor'**
+  String get replayStatProfitFactor;
+
+  /// Stat label.
+  ///
+  /// In en, this message translates to:
+  /// **'Max drawdown, R'**
+  String get replayStatMaxDrawdownR;
+
+  /// Stat label.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest losing streak'**
+  String get replayStatLosingStreak;
+
+  /// Stat label.
+  ///
+  /// In en, this message translates to:
+  /// **'Net P&L'**
+  String get replayStatNetPnl;
+
+  /// Stat label.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees'**
+  String get replayStatFees;
+
+  /// Stat label.
+  ///
+  /// In en, this message translates to:
+  /// **'Return'**
+  String get replayStatReturn;
+
+  /// Stat label.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance'**
+  String get replayStatBalance;
+
+  /// Stat label.
+  ///
+  /// In en, this message translates to:
+  /// **'Max drawdown'**
+  String get replayStatMaxDrawdown;
+
+  /// Trade exit reason.
+  ///
+  /// In en, this message translates to:
+  /// **'take'**
+  String get replayExitTake;
+
+  /// Trade exit reason.
+  ///
+  /// In en, this message translates to:
+  /// **'stop'**
+  String get replayExitStop;
+
+  /// Trade exit reason.
+  ///
+  /// In en, this message translates to:
+  /// **'closed'**
+  String get replayExitManual;
+
+  /// Trade still open.
+  ///
+  /// In en, this message translates to:
+  /// **'open'**
+  String get replayExitOpen;
+
+  /// Trade open when the replay caught up.
+  ///
+  /// In en, this message translates to:
+  /// **'unfinished'**
+  String get replayExitUnfinished;
 }
 
 class _AppLocalizationsDelegate

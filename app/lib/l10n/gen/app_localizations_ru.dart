@@ -493,4 +493,176 @@ class AppLocalizationsRu extends AppLocalizations {
   String replayResultsLine(int count, int winRate, String totalR, String pnl) {
     return 'Сделок: $count · $winRate% прибыльных · $totalR · $pnl';
   }
+
+  @override
+  String get replayOrderTicket => 'Тикет ордера';
+
+  @override
+  String replayTicketTitle(String name) {
+    return 'Новый ордер · $name';
+  }
+
+  @override
+  String get replayMarket => 'Рыночный';
+
+  @override
+  String get replayLimit => 'Лимитный';
+
+  @override
+  String replayTicketPrice(String quote) {
+    return 'Цена, $quote';
+  }
+
+  @override
+  String replayTicketQty(String base) {
+    return 'Количество, $base';
+  }
+
+  @override
+  String replayTicketMarketAt(String price) {
+    return 'Исполнится по закрытию текущего бара: $price';
+  }
+
+  @override
+  String get replayStop => 'Стоп-лосс';
+
+  @override
+  String get replayTake => 'Тейк-профит';
+
+  @override
+  String get replayTicketBadPrice => 'Введите цену больше 0';
+
+  @override
+  String get replayTicketBadQty => 'Введите количество больше 0';
+
+  @override
+  String get replayTicketBadStop =>
+      'Стоп должен быть на убыточной стороне от входа';
+
+  @override
+  String get replayTicketBadTake =>
+      'Тейк должен быть на прибыльной стороне от входа';
+
+  @override
+  String replayTicketNoFunds(String free) {
+    return 'Недостаточно средств: свободно $free';
+  }
+
+  @override
+  String replayTicketAbovePosition(String qty) {
+    return 'Больше позиции $qty';
+  }
+
+  @override
+  String replayTicketCost(String cost, String free) {
+    return 'Стоимость с комиссией: $cost из $free свободно';
+  }
+
+  @override
+  String replayTicketRisk(String risk, String percent) {
+    return 'Риск до стопа: $risk ($percent% баланса)';
+  }
+
+  @override
+  String get replayTicketPlaceBuy => 'Разместить покупку';
+
+  @override
+  String get replayTicketPlaceSell => 'Разместить продажу';
+
+  @override
+  String get replayPosition => 'Позиция';
+
+  @override
+  String get replayPendingOrders => 'Отложенные ордера';
+
+  @override
+  String get replayAccount => 'Счёт';
+
+  @override
+  String get replayResults => 'Результаты';
+
+  @override
+  String get replayTrades => 'Сделки';
+
+  @override
+  String get replayNoTrades => 'Сделок пока нет';
+
+  @override
+  String get replayUnrealized => 'Нереализовано';
+
+  @override
+  String get replayTakeEmptyHint => 'Пусто — без тейка';
+
+  @override
+  String get replayUpdateLevels => 'Сохранить';
+
+  @override
+  String replayModifyOrder(int id) {
+    return 'Изменить ордер #$id';
+  }
+
+  @override
+  String get replayCancelOrder => 'Отменить ордер';
+
+  @override
+  String replayBalance(String quote) {
+    return 'Начальный баланс, $quote';
+  }
+
+  @override
+  String get replayFeePercent => 'Комиссия за сделку, %';
+
+  @override
+  String get replayAccountHint => 'Фиксируется после первого ордера.';
+
+  @override
+  String get replayStatTrades => 'Сделки (+/−)';
+
+  @override
+  String get replayStatWinRate => 'Доля прибыльных';
+
+  @override
+  String get replayStatTotalR => 'Итого R';
+
+  @override
+  String get replayStatAverageR => 'Среднее R';
+
+  @override
+  String get replayStatProfitFactor => 'Профит-фактор';
+
+  @override
+  String get replayStatMaxDrawdownR => 'Макс. просадка, R';
+
+  @override
+  String get replayStatLosingStreak => 'Самая длинная серия убытков';
+
+  @override
+  String get replayStatNetPnl => 'Чистый P&L';
+
+  @override
+  String get replayStatFees => 'Комиссии';
+
+  @override
+  String get replayStatReturn => 'Доходность';
+
+  @override
+  String get replayStatBalance => 'Баланс';
+
+  @override
+  String get replayStatMaxDrawdown => 'Макс. просадка';
+
+  @override
+  String get replayExitTake => 'тейк';
+
+  @override
+  String get replayExitStop => 'стоп';
+
+  @override
+  String get replayExitManual => 'закрыта';
+
+  @override
+  String get replayExitOpen => 'открыта';
+
+  @override
+  String get replayExitUnfinished => 'не завершена';
 }

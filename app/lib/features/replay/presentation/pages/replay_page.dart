@@ -1,9 +1,9 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-
 import 'package:sandchart_mobile/core/di/injection.dart';
 import 'package:sandchart_mobile/core/error/failures.dart';
+import 'package:sandchart_mobile/core/layout/breakpoints.dart';
 import 'package:sandchart_mobile/core/theme/theme_context.dart';
 import 'package:sandchart_mobile/core/theme/tokens.dart';
 import 'package:sandchart_mobile/core/widgets/status_views.dart';
@@ -12,9 +12,11 @@ import 'package:sandchart_mobile/features/chart/domain/entities/timeframe.dart';
 import 'package:sandchart_mobile/features/chart/presentation/widgets/timeframe_bar.dart';
 import 'package:sandchart_mobile/features/replay/domain/entities/replay_snapshot.dart';
 import 'package:sandchart_mobile/features/replay/presentation/bloc/replay_bloc.dart';
+import 'package:sandchart_mobile/features/replay/presentation/widgets/order_ticket_sheet.dart';
 import 'package:sandchart_mobile/features/replay/presentation/widgets/replay_chart.dart';
 import 'package:sandchart_mobile/features/replay/presentation/widgets/replay_controls.dart';
 import 'package:sandchart_mobile/features/replay/presentation/widgets/replay_status_line.dart';
+import 'package:sandchart_mobile/features/replay/presentation/widgets/replay_trade_panel.dart';
 import 'package:sandchart_mobile/features/replay/presentation/widgets/start_picker_bar.dart';
 import 'package:sandchart_mobile/l10n/l10n.dart';
 
@@ -182,14 +184,18 @@ class _ReplayViewState extends State<ReplayView> {
             children: [
               _timeframes(context, state),
               const Divider(height: Sizes.dividerThickness),
-              Expanded(child: _body(context, state)),
+              Expanded(child: _panes(context, state)),
               if (state.status == ReplayStatus.picking ||
                   state.status == ReplayStatus.starting)
                 StartPickerBar(picked: _picked),
               if (state.status == ReplayStatus.ready) ...[
                 const Divider(height: Sizes.dividerThickness),
-                const ReplayStatusLine(),
-                const ReplayControls(),
+                ReplayStatusLine(
+                  onTap: _tablet(context)
+                      ? null
+                      : () => ReplayTradePanel.show(context),
+                ),
+                const ReplayControls(onTicket: OrderTicketSheet.show),
               ],
             ],
           ),
@@ -215,6 +221,27 @@ class _ReplayViewState extends State<ReplayView> {
       enabled: base == null ? null : (tf) => replayTimeframeBuilds(tf, base),
       onSelected: (tf) =>
           context.read<ReplayBloc>().add(ReplayTimeframeChanged(tf)),
+    );
+  }
+
+  /// Tablets only: a phone in landscape is wide but too short for two panes.
+  static bool _tablet(BuildContext context) =>
+      context.windowSize.isExpanded &&
+      MediaQuery.sizeOf(context).shortestSide >= WindowSize.mediumMin;
+
+  /// On tablets the trade panel sits beside the chart while a session runs.
+  Widget _panes(BuildContext context, ReplayState state) {
+    final body = _body(context, state);
+    if (state.status != ReplayStatus.ready || !_tablet(context)) return body;
+    return Row(
+      children: [
+        Expanded(child: body),
+        const VerticalDivider(width: Sizes.dividerThickness),
+        const SizedBox(
+          width: Sizes.railWidth + Sizes.railExtendedWidth,
+          child: ReplayTradePanel(),
+        ),
+      ],
     );
   }
 
