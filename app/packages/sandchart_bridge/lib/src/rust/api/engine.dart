@@ -4,6 +4,7 @@
 // ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import
 
 import '../frb_generated.dart';
+import 'alerts.dart';
 import 'chart.dart';
 import 'dto.dart';
 import 'market.dart';
@@ -18,8 +19,13 @@ abstract class SandchartEngine implements RustOpaqueInterface {
   /// host (Sandchart's "no request to an undeclared host" promise).
   Future<List<String>> allowedHosts();
 
+  Future<void> deleteAlert({required String id});
+
   /// The last opened chart and whether to restore it.
   Future<LastChartDto> lastChart();
+
+  /// Every alert, oldest first.
+  Future<List<AlertDto>> listAlerts();
 
   /// One page of candles: the newest when `before` is `None`, otherwise the page that
   /// ends just before `before` (ms). `timeframe` is a code such as `1m`, `1h` or `1d`.
@@ -40,11 +46,18 @@ abstract class SandchartEngine implements RustOpaqueInterface {
     cacheDir: cacheDir,
   );
 
+  /// Arms a fired alert again; it fires on the next crossing from now on.
+  Future<AlertDto> rearmAlert({required String id});
+
   /// Instruments whose symbol, base or quote matches `query`, best first.
   Future<List<InstrumentDto>> search({
     required String query,
     required int limit,
   });
+
+  /// Validates, stores and arms an alert. Refused (`InvalidInput`) for an unknown pair,
+  /// a bad id, a line alert on a missing drawing, or past the engine's caps.
+  Future<AlertDto> setAlert({required NewAlertDto alert});
 
   /// Remembers the open chart: `instrument` as `source/symbol`, `timeframe` as a code.
   Future<void> setLastChart({
@@ -59,6 +72,10 @@ abstract class SandchartEngine implements RustOpaqueInterface {
   /// Refreshes the instrument list of `source` (for example `binance`) from the
   /// provider. Returns how many instruments are known afterwards.
   Future<int> syncInstruments({required String source});
+
+  /// Alert events until Dart cancels. A receiver that fell behind gets one event with
+  /// no `fired` for what it missed, so the list is read again.
+  Stream<AlertEventDto> watchAlerts();
 
   /// Connection state of the live data feeds: the current state first, then every change.
   Stream<ConnectionDto> watchConnection();
