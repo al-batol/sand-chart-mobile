@@ -11,6 +11,8 @@ import 'market.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
+import 'settings.dart';
+
 // These functions are ignored because they are not marked as `pub`: `core`
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SandchartEngine>>
@@ -18,6 +20,9 @@ abstract class SandchartEngine implements RustOpaqueInterface {
   /// Host names the enabled modules declare. The Dart Dio client refuses any other
   /// host (Sandchart's "no request to an undeclared host" promise).
   Future<List<String>> allowedHosts();
+
+  /// Deletes the cached candles of module `id`, which must be off; returns how many went.
+  Future<BigInt> clearModuleData({required String id});
 
   Future<void> deleteAlert({required String id});
 
@@ -35,6 +40,9 @@ abstract class SandchartEngine implements RustOpaqueInterface {
     required String timeframe,
     PlatformInt64? before,
   });
+
+  /// Every module in the registry's order, with its hosts and cached candle count.
+  Future<List<ModuleDto>> modules();
 
   /// Opens (or creates) the database in `data_dir`; compiled indicators are cached in
   /// `cache_dir`. Starts the module watcher and the alert service, like the desktop shell does.
@@ -65,9 +73,19 @@ abstract class SandchartEngine implements RustOpaqueInterface {
     required String timeframe,
   });
 
+  /// Turns module `id` on or off at once. A module with a fixed switch is refused.
+  Future<void> setModuleEnabled({required String id, required bool enabled});
+
+  /// Stores one setting. `value_json` must be JSON that fits the key's kind; an unknown
+  /// key, a value that does not fit and a reserved key are refused as invalid input.
+  Future<void> setSetting({required String key, required String valueJson});
+
   /// Replaces the whole watchlist with `items`, in that order. A pair listed twice
   /// keeps its first place.
   Future<void> setWatchlist({required List<InstrumentKeyDto> items});
+
+  /// Every setting the user can see, defaults filled in, in the engine's order.
+  Future<List<SettingDto>> settings();
 
   /// Refreshes the instrument list of `source` (for example `binance`) from the
   /// provider. Returns how many instruments are known afterwards.
@@ -90,6 +108,10 @@ abstract class SandchartEngine implements RustOpaqueInterface {
     required String symbol,
     required String timeframe,
   });
+
+  /// The settings that change, as they are written (by this app or another reader of
+  /// the database). When the reader falls behind it gets every setting again.
+  Stream<List<SettingDto>> watchSettings();
 
   /// The watchlist in its saved order.
   Future<List<WatchlistItemDto>> watchlist();

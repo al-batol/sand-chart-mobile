@@ -62,12 +62,26 @@ import 'package:sandchart_mobile/features/market/presentation/cubit/watchlist_cu
     as _i386;
 import 'package:sandchart_mobile/features/settings/data/datasources/app_info_engine_data_source.dart'
     as _i1024;
+import 'package:sandchart_mobile/features/settings/data/datasources/settings_engine_data_source.dart'
+    as _i11;
 import 'package:sandchart_mobile/features/settings/data/repositories/app_info_repository_impl.dart'
     as _i119;
+import 'package:sandchart_mobile/features/settings/data/repositories/modules_repository_impl.dart'
+    as _i328;
+import 'package:sandchart_mobile/features/settings/data/repositories/settings_repository_impl.dart'
+    as _i239;
 import 'package:sandchart_mobile/features/settings/domain/repositories/app_info_repository.dart'
     as _i1002;
+import 'package:sandchart_mobile/features/settings/domain/repositories/modules_repository.dart'
+    as _i714;
+import 'package:sandchart_mobile/features/settings/domain/repositories/settings_repository.dart'
+    as _i880;
 import 'package:sandchart_mobile/features/settings/domain/usecases/get_app_info.dart'
     as _i341;
+import 'package:sandchart_mobile/features/settings/domain/usecases/modules_usecases.dart'
+    as _i84;
+import 'package:sandchart_mobile/features/settings/domain/usecases/settings_usecases.dart'
+    as _i732;
 import 'package:sandchart_mobile/features/settings/presentation/cubit/about_cubit.dart'
     as _i74;
 
@@ -89,6 +103,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i317.HostPolicy>(
       () => coreModule.hostPolicy(gh<_i527.EngineHandle>()),
     );
+    gh.lazySingleton<_i11.SettingsDataSource>(
+      () => _i11.SettingsEngineDataSource(gh<_i527.EngineHandle>()),
+    );
     gh.lazySingleton<_i224.MarketDataSource>(
       () => _i224.MarketEngineDataSource(gh<_i527.EngineHandle>()),
     );
@@ -108,8 +125,32 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i211.ConnectionRepository>(
       () => _i72.ConnectionRepositoryImpl(gh<_i807.ConnectionDataSource>()),
     );
+    gh.lazySingleton<_i714.ModulesRepository>(
+      () => _i328.ModulesRepositoryImpl(gh<_i11.SettingsDataSource>()),
+    );
+    gh.lazySingleton<_i880.SettingsRepository>(
+      () => _i239.SettingsRepositoryImpl(gh<_i11.SettingsDataSource>()),
+    );
+    gh.factory<_i732.GetSettings>(
+      () => _i732.GetSettings(gh<_i880.SettingsRepository>()),
+    );
+    gh.factory<_i732.UpdateSetting>(
+      () => _i732.UpdateSetting(gh<_i880.SettingsRepository>()),
+    );
+    gh.factory<_i732.WatchSettings>(
+      () => _i732.WatchSettings(gh<_i880.SettingsRepository>()),
+    );
     gh.factory<_i422.WatchConnectionStatus>(
       () => _i422.WatchConnectionStatus(gh<_i211.ConnectionRepository>()),
+    );
+    gh.factory<_i84.GetModules>(
+      () => _i84.GetModules(gh<_i714.ModulesRepository>()),
+    );
+    gh.factory<_i84.SetModuleEnabled>(
+      () => _i84.SetModuleEnabled(gh<_i714.ModulesRepository>()),
+    );
+    gh.factory<_i84.ClearModuleData>(
+      () => _i84.ClearModuleData(gh<_i714.ModulesRepository>()),
     );
     gh.lazySingleton<_i318.ChartRepository>(
       () => _i779.ChartRepositoryImpl(gh<_i776.ChartDataSource>()),
