@@ -665,4 +665,13 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get replayExitUnfinished => 'не завершена';
+
+  @override
+  String get replayOpenFile => 'Открыть файл .replay';
+
+  @override
+  String get replayShare => 'Поделиться сессией';
+
+  @override
+  String get replayShareFirst => 'Сначала поделиться';
 }

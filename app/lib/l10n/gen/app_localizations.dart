@@ -1216,6 +1216,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'unfinished'**
   String get replayExitUnfinished;
+
+  /// Tooltip: pick a .replay file (from this app or the desktop app) and open it.
+  ///
+  /// In en, this message translates to:
+  /// **'Open a .replay file'**
+  String get replayOpenFile;
+
+  /// Tooltip: save or send the session as a .replay file.
+  ///
+  /// In en, this message translates to:
+  /// **'Share the session'**
+  String get replayShare;
+
+  /// Leave dialog button: keep the session by sharing it as a .replay file.
+  ///
+  /// In en, this message translates to:
+  /// **'Share first'**
+  String get replayShareFirst;
 }
 
 class _AppLocalizationsDelegate

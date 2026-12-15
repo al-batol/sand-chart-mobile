@@ -662,4 +662,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get replayExitUnfinished => 'unfinished';
+
+  @override
+  String get replayOpenFile => 'Open a .replay file';
+
+  @override
+  String get replayShare => 'Share the session';
+
+  @override
+  String get replayShareFirst => 'Share first';
 }

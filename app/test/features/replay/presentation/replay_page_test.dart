@@ -190,6 +190,43 @@ void main() {
     expect(find.text('Leave the replay?'), findsOneWidget);
   });
 
+  testWidgets('the leave dialog can share the session first', (tester) async {
+    await pump(tester, ready(withTrade: true).copyWith(unsaved: true));
+    await tester.state<NavigatorState>(find.byType(Navigator)).maybePop();
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('replay-leave-share')));
+    await tester.pumpAndSettle();
+    expect(find.text('Leave the replay?'), findsNothing);
+    verify(() => bloc.add(const ReplayShareRequested())).called(1);
+  });
+
+  testWidgets('a .replay file can be opened while picking', (tester) async {
+    await pump(tester, picking);
+    expect(find.byKey(const ValueKey('replay-share')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('replay-open-file')));
+    await tester.pump();
+    verify(() => bloc.add(const ReplayOpenFileRequested())).called(1);
+  });
+
+  testWidgets('share anchors the sheet on its button', (tester) async {
+    await pump(tester, ready());
+    await tester.tap(find.byKey(const ValueKey('replay-share')));
+    await tester.pump();
+    final event =
+        verify(() => bloc.add(captureAny())).captured.single
+            as ReplayShareRequested;
+    final box = tester.getRect(find.byKey(const ValueKey('replay-share')));
+    expect(event.origin, (box.left, box.top, box.width, box.height));
+  });
+
+  testWidgets('file buttons wait while a file is busy', (tester) async {
+    await pump(tester, ready().copyWith(filing: true));
+    for (final key in ['replay-open-file', 'replay-share']) {
+      final button = tester.widget<IconButton>(find.byKey(ValueKey(key)));
+      expect(button.onPressed, isNull);
+    }
+  });
+
   for (final brightness in Brightness.values) {
     for (final MapEntry(key: name, value: size) in _sizes.entries) {
       testWidgets('lays out at text scale 2 on $name, ${brightness.name}', (

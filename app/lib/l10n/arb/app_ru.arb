@@ -188,5 +188,8 @@
   "replayExitStop": "стоп",
   "replayExitManual": "закрыта",
   "replayExitOpen": "открыта",
-  "replayExitUnfinished": "не завершена"
+  "replayExitUnfinished": "не завершена",
+  "replayOpenFile": "Открыть файл .replay",
+  "replayShare": "Поделиться сессией",
+  "replayShareFirst": "Сначала поделиться"
 }

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';
@@ -6,6 +8,7 @@ import 'package:sandchart_bridge/sandchart_bridge.dart' as bridge;
 import 'package:sandchart_mobile/core/error/failures.dart';
 import 'package:sandchart_mobile/features/chart/domain/entities/candle.dart';
 import 'package:sandchart_mobile/features/chart/domain/entities/timeframe.dart';
+import 'package:sandchart_mobile/features/replay/data/datasources/replay_device_files.dart';
 import 'package:sandchart_mobile/features/replay/data/datasources/replay_engine_data_source.dart';
 import 'package:sandchart_mobile/features/replay/data/models/replay_mappers.dart';
 import 'package:sandchart_mobile/features/replay/data/repositories/replay_repository_impl.dart';
@@ -16,6 +19,8 @@ import 'package:sandchart_mobile/features/replay/domain/entities/replay_trading.
 import '../helpers.dart';
 
 class _MockSource extends Mock implements ReplayDataSource;
+
+class _MockFiles extends Mock implements ReplayDeviceFiles;
 
 const _stats = bridge.ReplayStatsDto(
   count: 1,
@@ -117,6 +122,7 @@ bridge.ReplayStateDto _dto({String base = '1h', String tf = '1h'}) =>
 
 void main() {
   late _MockSource source;
+  late _MockFiles files;
   late ReplayRepositoryImpl repo;
 
   setUpAll(() {
@@ -126,7 +132,8 @@ void main() {
 
   setUp(() {
     source = _MockSource();
-    repo = ReplayRepositoryImpl(source);
+    files = _MockFiles();
+    repo = ReplayRepositoryImpl(source, files);
   });
 
   group('mappers', () {
@@ -379,6 +386,34 @@ void main() {
         const Right<Failure, Unit>(unit),
       );
       expect(await repo.exit(), const Right<Failure, Unit>(unit));
+    });
+
+    test('pick passes the size cap and a cancel through', () async {
+      when(() => files.pick(maxBytes: any(named: 'maxBytes')))
+          .thenAnswer((_) async => null);
+      expect(await repo.pickFile(), const Right<Failure, List<int>?>(null));
+      verify(() => files.pick(maxBytes: 32 * 1024 * 1024)).called(1);
+    });
+
+    test('a file over the cap is invalid input', () async {
+      when(() => files.pick(maxBytes: any(named: 'maxBytes')))
+          .thenThrow(const FileSystemException('too big', 'a.replay'));
+      final r = await repo.pickFile();
+      expect(r.getLeft().toNullable(), isA<InvalidInputFailure>());
+    });
+
+    test('share hands the name, bytes and origin over', () async {
+      when(() => files.share(any(), any(), origin: any(named: 'origin')))
+          .thenAnswer((_) async => true);
+      expect(
+        await repo.shareFile(
+          const ReplayFileData(name: 'a.replay', bytes: [1]),
+          origin: (1, 2, 3, 4),
+        ),
+        const Right<Failure, bool>(true),
+      );
+      verify(() => files.share('a.replay', [1], origin: (1.0, 2.0, 3.0, 4.0)))
+          .called(1);
     });
   });
 }

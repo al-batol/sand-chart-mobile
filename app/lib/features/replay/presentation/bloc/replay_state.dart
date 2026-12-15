@@ -61,8 +61,8 @@ abstract class ReplayState with _$ReplayState {
     @Default(<ReplayCancelled>[]) List<ReplayCancelled> newlyCancelled,
     @Default(0) int noticeId,
 
-    /// A file to share, set by an export until handled.
-    ReplayFileData? export,
+    /// The share sheet or the file picker is open.
+    @Default(false) bool filing,
   }) = _ReplayState;
 
   const ReplayState._();
