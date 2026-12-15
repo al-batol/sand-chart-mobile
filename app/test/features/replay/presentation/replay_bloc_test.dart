@@ -107,7 +107,11 @@ class _FakeRepository implements ReplayRepository {
     trades = const [closedTrade];
     position = null;
     return _or(
-      ReplayStepResult(cut: t0, bars: 3, stopped: ReplayStopped.tradeClosed),
+      const ReplayStepResult(
+        cut: t0,
+        bars: 3,
+        stopped: ReplayStopped.tradeClosed,
+      ),
     );
   }
 
