@@ -40,7 +40,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.13.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -2069578658;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -1231807457;
 
 // Section: executor
 
@@ -492,6 +492,836 @@ fn wire__crate__api__engine__SandchartEngine_rearm_alert_impl(
                     let api_that_guard = api_that_guard.unwrap();
                     let output_ok =
                         crate::api::engine::SandchartEngine::rearm_alert(&*api_that_guard, api_id)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__engine__SandchartEngine_replay_cancel_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "SandchartEngine_replay_cancel",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SandchartEngine>,
+            >>::sse_decode(&mut deserializer);
+            let api_cut = <i64>::sse_decode(&mut deserializer);
+            let api_id = <u32>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, crate::api::dto::BridgeError>((move || {
+                    let mut api_that_guard = None;
+                    let decode_indices_ =
+                        flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                            flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                &api_that, 0, false,
+                            ),
+                        ]);
+                    for i in decode_indices_ {
+                        match i {
+                            0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                            _ => unreachable!(),
+                        }
+                    }
+                    let api_that_guard = api_that_guard.unwrap();
+                    let output_ok = crate::api::engine::SandchartEngine::replay_cancel(
+                        &*api_that_guard,
+                        api_cut,
+                        api_id,
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__engine__SandchartEngine_replay_close_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "SandchartEngine_replay_close",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SandchartEngine>,
+            >>::sse_decode(&mut deserializer);
+            let api_cut = <i64>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, crate::api::dto::BridgeError>((move || {
+                    let mut api_that_guard = None;
+                    let decode_indices_ =
+                        flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                            flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                &api_that, 0, false,
+                            ),
+                        ]);
+                    for i in decode_indices_ {
+                        match i {
+                            0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                            _ => unreachable!(),
+                        }
+                    }
+                    let api_that_guard = api_that_guard.unwrap();
+                    let output_ok = crate::api::engine::SandchartEngine::replay_close(
+                        &*api_that_guard,
+                        api_cut,
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__engine__SandchartEngine_replay_exit_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "SandchartEngine_replay_exit",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SandchartEngine>,
+            >>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let mut api_that_guard = None;
+                    let decode_indices_ =
+                        flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                            flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                &api_that, 0, false,
+                            ),
+                        ]);
+                    for i in decode_indices_ {
+                        match i {
+                            0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                            _ => unreachable!(),
+                        }
+                    }
+                    let api_that_guard = api_that_guard.unwrap();
+                    let output_ok = Ok::<_, ()>({
+                        crate::api::engine::SandchartEngine::replay_exit(&*api_that_guard);
+                    })?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__engine__SandchartEngine_replay_export_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "SandchartEngine_replay_export",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SandchartEngine>,
+            >>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, crate::api::dto::BridgeError>((move || {
+                    let mut api_that_guard = None;
+                    let decode_indices_ =
+                        flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                            flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                &api_that, 0, false,
+                            ),
+                        ]);
+                    for i in decode_indices_ {
+                        match i {
+                            0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                            _ => unreachable!(),
+                        }
+                    }
+                    let api_that_guard = api_that_guard.unwrap();
+                    let output_ok =
+                        crate::api::engine::SandchartEngine::replay_export(&*api_that_guard)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__engine__SandchartEngine_replay_file_name_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "SandchartEngine_replay_file_name",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SandchartEngine>,
+            >>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, crate::api::dto::BridgeError>((move || {
+                    let mut api_that_guard = None;
+                    let decode_indices_ =
+                        flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                            flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                &api_that, 0, false,
+                            ),
+                        ]);
+                    for i in decode_indices_ {
+                        match i {
+                            0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                            _ => unreachable!(),
+                        }
+                    }
+                    let api_that_guard = api_that_guard.unwrap();
+                    let output_ok =
+                        crate::api::engine::SandchartEngine::replay_file_name(&*api_that_guard)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__engine__SandchartEngine_replay_modify_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "SandchartEngine_replay_modify",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SandchartEngine>,
+            >>::sse_decode(&mut deserializer);
+            let api_cut = <i64>::sse_decode(&mut deserializer);
+            let api_id = <u32>::sse_decode(&mut deserializer);
+            let api_price = <Option<i64>>::sse_decode(&mut deserializer);
+            let api_qty = <Option<i64>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, crate::api::dto::BridgeError>((move || {
+                    let mut api_that_guard = None;
+                    let decode_indices_ =
+                        flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                            flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                &api_that, 0, false,
+                            ),
+                        ]);
+                    for i in decode_indices_ {
+                        match i {
+                            0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                            _ => unreachable!(),
+                        }
+                    }
+                    let api_that_guard = api_that_guard.unwrap();
+                    let output_ok = crate::api::engine::SandchartEngine::replay_modify(
+                        &*api_that_guard,
+                        api_cut,
+                        api_id,
+                        api_price,
+                        api_qty,
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__engine__SandchartEngine_replay_open_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "SandchartEngine_replay_open",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SandchartEngine>,
+            >>::sse_decode(&mut deserializer);
+            let api_bytes = <Vec<u8>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, crate::api::dto::BridgeError>((move || {
+                    let mut api_that_guard = None;
+                    let decode_indices_ =
+                        flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                            flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                &api_that, 0, false,
+                            ),
+                        ]);
+                    for i in decode_indices_ {
+                        match i {
+                            0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                            _ => unreachable!(),
+                        }
+                    }
+                    let api_that_guard = api_that_guard.unwrap();
+                    let output_ok = crate::api::engine::SandchartEngine::replay_open(
+                        &*api_that_guard,
+                        api_bytes,
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__engine__SandchartEngine_replay_order_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "SandchartEngine_replay_order",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SandchartEngine>,
+            >>::sse_decode(&mut deserializer);
+            let api_cut = <i64>::sse_decode(&mut deserializer);
+            let api_side = <crate::api::replay::ReplayOrderSide>::sse_decode(&mut deserializer);
+            let api_order_type =
+                <crate::api::replay::ReplayOrderType>::sse_decode(&mut deserializer);
+            let api_qty = <i64>::sse_decode(&mut deserializer);
+            let api_price = <Option<i64>>::sse_decode(&mut deserializer);
+            let api_stop = <Option<i64>>::sse_decode(&mut deserializer);
+            let api_take = <Option<i64>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, crate::api::dto::BridgeError>((move || {
+                    let mut api_that_guard = None;
+                    let decode_indices_ =
+                        flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                            flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                &api_that, 0, false,
+                            ),
+                        ]);
+                    for i in decode_indices_ {
+                        match i {
+                            0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                            _ => unreachable!(),
+                        }
+                    }
+                    let api_that_guard = api_that_guard.unwrap();
+                    let output_ok = crate::api::engine::SandchartEngine::replay_order(
+                        &*api_that_guard,
+                        api_cut,
+                        api_side,
+                        api_order_type,
+                        api_qty,
+                        api_price,
+                        api_stop,
+                        api_take,
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__engine__SandchartEngine_replay_protect_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "SandchartEngine_replay_protect",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SandchartEngine>,
+            >>::sse_decode(&mut deserializer);
+            let api_cut = <i64>::sse_decode(&mut deserializer);
+            let api_stop = <Option<i64>>::sse_decode(&mut deserializer);
+            let api_take = <Option<i64>>::sse_decode(&mut deserializer);
+            let api_no_take = <bool>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, crate::api::dto::BridgeError>((move || {
+                    let mut api_that_guard = None;
+                    let decode_indices_ =
+                        flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                            flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                &api_that, 0, false,
+                            ),
+                        ]);
+                    for i in decode_indices_ {
+                        match i {
+                            0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                            _ => unreachable!(),
+                        }
+                    }
+                    let api_that_guard = api_that_guard.unwrap();
+                    let output_ok = crate::api::engine::SandchartEngine::replay_protect(
+                        &*api_that_guard,
+                        api_cut,
+                        api_stop,
+                        api_take,
+                        api_no_take,
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__engine__SandchartEngine_replay_set_account_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "SandchartEngine_replay_set_account",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SandchartEngine>,
+            >>::sse_decode(&mut deserializer);
+            let api_balance = <i64>::sse_decode(&mut deserializer);
+            let api_fee_ppm = <u32>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, crate::api::dto::BridgeError>((move || {
+                    let mut api_that_guard = None;
+                    let decode_indices_ =
+                        flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                            flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                &api_that, 0, false,
+                            ),
+                        ]);
+                    for i in decode_indices_ {
+                        match i {
+                            0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                            _ => unreachable!(),
+                        }
+                    }
+                    let api_that_guard = api_that_guard.unwrap();
+                    let output_ok = crate::api::engine::SandchartEngine::replay_set_account(
+                        &*api_that_guard,
+                        api_balance,
+                        api_fee_ppm,
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__engine__SandchartEngine_replay_start_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "SandchartEngine_replay_start",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SandchartEngine>,
+            >>::sse_decode(&mut deserializer);
+            let api_source = <String>::sse_decode(&mut deserializer);
+            let api_symbol = <String>::sse_decode(&mut deserializer);
+            let api_base = <String>::sse_decode(&mut deserializer);
+            let api_start_time = <i64>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, crate::api::dto::BridgeError>((move || {
+                    let mut api_that_guard = None;
+                    let decode_indices_ =
+                        flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                            flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                &api_that, 0, false,
+                            ),
+                        ]);
+                    for i in decode_indices_ {
+                        match i {
+                            0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                            _ => unreachable!(),
+                        }
+                    }
+                    let api_that_guard = api_that_guard.unwrap();
+                    let output_ok = crate::api::engine::SandchartEngine::replay_start(
+                        &*api_that_guard,
+                        api_source,
+                        api_symbol,
+                        api_base,
+                        api_start_time,
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__engine__SandchartEngine_replay_start_near_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "SandchartEngine_replay_start_near",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SandchartEngine>,
+            >>::sse_decode(&mut deserializer);
+            let api_source = <String>::sse_decode(&mut deserializer);
+            let api_symbol = <String>::sse_decode(&mut deserializer);
+            let api_base = <String>::sse_decode(&mut deserializer);
+            let api_time = <i64>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, crate::api::dto::BridgeError>((move || {
+                    let mut api_that_guard = None;
+                    let decode_indices_ =
+                        flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                            flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                &api_that, 0, false,
+                            ),
+                        ]);
+                    for i in decode_indices_ {
+                        match i {
+                            0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                            _ => unreachable!(),
+                        }
+                    }
+                    let api_that_guard = api_that_guard.unwrap();
+                    let output_ok = crate::api::engine::SandchartEngine::replay_start_near(
+                        &*api_that_guard,
+                        api_source,
+                        api_symbol,
+                        api_base,
+                        api_time,
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__engine__SandchartEngine_replay_state_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "SandchartEngine_replay_state",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SandchartEngine>,
+            >>::sse_decode(&mut deserializer);
+            let api_timeframe = <String>::sse_decode(&mut deserializer);
+            let api_cursor = <u32>::sse_decode(&mut deserializer);
+            let api_trades_from = <u32>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, crate::api::dto::BridgeError>((move || {
+                    let mut api_that_guard = None;
+                    let decode_indices_ =
+                        flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                            flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                &api_that, 0, false,
+                            ),
+                        ]);
+                    for i in decode_indices_ {
+                        match i {
+                            0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                            _ => unreachable!(),
+                        }
+                    }
+                    let api_that_guard = api_that_guard.unwrap();
+                    let output_ok = crate::api::engine::SandchartEngine::replay_state(
+                        &*api_that_guard,
+                        api_timeframe,
+                        api_cursor,
+                        api_trades_from,
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__engine__SandchartEngine_replay_step_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "SandchartEngine_replay_step",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SandchartEngine>,
+            >>::sse_decode(&mut deserializer);
+            let api_n = <u32>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, crate::api::dto::BridgeError>((move || {
+                    let mut api_that_guard = None;
+                    let decode_indices_ =
+                        flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                            flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                &api_that, 0, false,
+                            ),
+                        ]);
+                    for i in decode_indices_ {
+                        match i {
+                            0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                            _ => unreachable!(),
+                        }
+                    }
+                    let api_that_guard = api_that_guard.unwrap();
+                    let output_ok =
+                        crate::api::engine::SandchartEngine::replay_step(&*api_that_guard, api_n)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__engine__SandchartEngine_replay_step_until_exit_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "SandchartEngine_replay_step_until_exit",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SandchartEngine>,
+            >>::sse_decode(&mut deserializer);
+            let api_max_bars = <u32>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, crate::api::dto::BridgeError>((move || {
+                    let mut api_that_guard = None;
+                    let decode_indices_ =
+                        flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                            flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                &api_that, 0, false,
+                            ),
+                        ]);
+                    for i in decode_indices_ {
+                        match i {
+                            0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                            _ => unreachable!(),
+                        }
+                    }
+                    let api_that_guard = api_that_guard.unwrap();
+                    let output_ok = crate::api::engine::SandchartEngine::replay_step_until_exit(
+                        &*api_that_guard,
+                        api_max_bars,
+                    )?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -1591,6 +2421,13 @@ impl SseDecode for crate::api::dto::ConnectionDto {
     }
 }
 
+impl SseDecode for f64 {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        deserializer.cursor.read_f64::<NativeEndian>().unwrap()
+    }
+}
+
 impl SseDecode for crate::api::settings::HostDto {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -1792,6 +2629,34 @@ impl SseDecode for Vec<crate::api::market::QuoteDto> {
     }
 }
 
+impl SseDecode for Vec<crate::api::replay::ReplayCancelledDto> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::replay::ReplayCancelledDto>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::replay::ReplayOrderDto> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::replay::ReplayOrderDto>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
 impl SseDecode for Vec<crate::api::settings::SettingDto> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -1799,6 +2664,18 @@ impl SseDecode for Vec<crate::api::settings::SettingDto> {
         let mut ans_ = Vec::with_capacity(len_ as usize);
         for idx_ in 0..len_ {
             ans_.push(<crate::api::settings::SettingDto>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::replay::TradeDto> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::replay::TradeDto>::sse_decode(deserializer));
         }
         return ans_;
     }
@@ -1922,6 +2799,17 @@ impl SseDecode for Option<crate::api::alerts::AlertDto> {
     }
 }
 
+impl SseDecode for Option<f64> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<f64>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
 impl SseDecode for Option<i64> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -1944,6 +2832,19 @@ impl SseDecode for Option<crate::api::dto::InstrumentDto> {
     }
 }
 
+impl SseDecode for Option<crate::api::replay::ReplayPositionDto> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::api::replay::ReplayPositionDto>::sse_decode(
+                deserializer,
+            ));
+        } else {
+            return None;
+        }
+    }
+}
+
 impl SseDecode for crate::api::market::QuoteDto {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -1960,6 +2861,222 @@ impl SseDecode for crate::api::market::QuoteDto {
     }
 }
 
+impl SseDecode for crate::api::replay::ReplayCancelReason {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::replay::ReplayCancelReason::PositionClosed,
+            1 => crate::api::replay::ReplayCancelReason::BelowStop,
+            _ => unreachable!("Invalid variant for ReplayCancelReason: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::replay::ReplayCancelledDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_id = <u32>::sse_decode(deserializer);
+        let mut var_time = <i64>::sse_decode(deserializer);
+        let mut var_reason = <crate::api::replay::ReplayCancelReason>::sse_decode(deserializer);
+        return crate::api::replay::ReplayCancelledDto {
+            id: var_id,
+            time: var_time,
+            reason: var_reason,
+        };
+    }
+}
+
+impl SseDecode for crate::api::replay::ReplayOrderDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_id = <u32>::sse_decode(deserializer);
+        let mut var_side = <crate::api::replay::ReplayOrderSide>::sse_decode(deserializer);
+        let mut var_qty = <i64>::sse_decode(deserializer);
+        let mut var_price = <i64>::sse_decode(deserializer);
+        let mut var_stop = <Option<i64>>::sse_decode(deserializer);
+        let mut var_take = <Option<i64>>::sse_decode(deserializer);
+        let mut var_placed = <i64>::sse_decode(deserializer);
+        return crate::api::replay::ReplayOrderDto {
+            id: var_id,
+            side: var_side,
+            qty: var_qty,
+            price: var_price,
+            stop: var_stop,
+            take: var_take,
+            placed: var_placed,
+        };
+    }
+}
+
+impl SseDecode for crate::api::replay::ReplayOrderSide {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::replay::ReplayOrderSide::Buy,
+            1 => crate::api::replay::ReplayOrderSide::Sell,
+            _ => unreachable!("Invalid variant for ReplayOrderSide: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::replay::ReplayOrderType {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::replay::ReplayOrderType::Market,
+            1 => crate::api::replay::ReplayOrderType::Limit,
+            _ => unreachable!("Invalid variant for ReplayOrderType: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::replay::ReplayPositionDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_side = <crate::api::replay::TradeSide>::sse_decode(deserializer);
+        let mut var_qty = <i64>::sse_decode(deserializer);
+        let mut var_avgEntry = <i64>::sse_decode(deserializer);
+        let mut var_stop = <i64>::sse_decode(deserializer);
+        let mut var_take = <Option<i64>>::sse_decode(deserializer);
+        let mut var_risk = <i64>::sse_decode(deserializer);
+        let mut var_unrealized = <i64>::sse_decode(deserializer);
+        return crate::api::replay::ReplayPositionDto {
+            side: var_side,
+            qty: var_qty,
+            avg_entry: var_avgEntry,
+            stop: var_stop,
+            take: var_take,
+            risk: var_risk,
+            unrealized: var_unrealized,
+        };
+    }
+}
+
+impl SseDecode for crate::api::replay::ReplayStateDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_instrument = <crate::api::dto::InstrumentDto>::sse_decode(deserializer);
+        let mut var_base = <String>::sse_decode(deserializer);
+        let mut var_timeframe = <String>::sse_decode(deserializer);
+        let mut var_start = <u32>::sse_decode(deserializer);
+        let mut var_current = <u32>::sse_decode(deserializer);
+        let mut var_cut = <i64>::sse_decode(deserializer);
+        let mut var_atEnd = <bool>::sse_decode(deserializer);
+        let mut var_caughtUp = <bool>::sse_decode(deserializer);
+        let mut var_caughtUpAt = <Option<i64>>::sse_decode(deserializer);
+        let mut var_partial = <bool>::sse_decode(deserializer);
+        let mut var_newerError = <Option<String>>::sse_decode(deserializer);
+        let mut var_from = <u32>::sse_decode(deserializer);
+        let mut var_bars = <Vec<crate::api::dto::CandleDto>>::sse_decode(deserializer);
+        let mut var_tradesFrom = <u32>::sse_decode(deserializer);
+        let mut var_trades = <Vec<crate::api::replay::TradeDto>>::sse_decode(deserializer);
+        let mut var_stats = <crate::api::replay::ReplayStatsDto>::sse_decode(deserializer);
+        let mut var_balance = <i64>::sse_decode(deserializer);
+        let mut var_feePpm = <u32>::sse_decode(deserializer);
+        let mut var_accountLocked = <bool>::sse_decode(deserializer);
+        let mut var_position =
+            <Option<crate::api::replay::ReplayPositionDto>>::sse_decode(deserializer);
+        let mut var_orders = <Vec<crate::api::replay::ReplayOrderDto>>::sse_decode(deserializer);
+        let mut var_cancelled =
+            <Vec<crate::api::replay::ReplayCancelledDto>>::sse_decode(deserializer);
+        let mut var_free = <i64>::sse_decode(deserializer);
+        return crate::api::replay::ReplayStateDto {
+            instrument: var_instrument,
+            base: var_base,
+            timeframe: var_timeframe,
+            start: var_start,
+            current: var_current,
+            cut: var_cut,
+            at_end: var_atEnd,
+            caught_up: var_caughtUp,
+            caught_up_at: var_caughtUpAt,
+            partial: var_partial,
+            newer_error: var_newerError,
+            from: var_from,
+            bars: var_bars,
+            trades_from: var_tradesFrom,
+            trades: var_trades,
+            stats: var_stats,
+            balance: var_balance,
+            fee_ppm: var_feePpm,
+            account_locked: var_accountLocked,
+            position: var_position,
+            orders: var_orders,
+            cancelled: var_cancelled,
+            free: var_free,
+        };
+    }
+}
+
+impl SseDecode for crate::api::replay::ReplayStatsDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_count = <u32>::sse_decode(deserializer);
+        let mut var_wins = <u32>::sse_decode(deserializer);
+        let mut var_losses = <u32>::sse_decode(deserializer);
+        let mut var_winRate = <f64>::sse_decode(deserializer);
+        let mut var_totalR = <f64>::sse_decode(deserializer);
+        let mut var_averageR = <f64>::sse_decode(deserializer);
+        let mut var_profitFactor = <Option<f64>>::sse_decode(deserializer);
+        let mut var_maxDrawdownR = <f64>::sse_decode(deserializer);
+        let mut var_longestLosingStreak = <u32>::sse_decode(deserializer);
+        let mut var_netPnl = <i64>::sse_decode(deserializer);
+        let mut var_fees = <i64>::sse_decode(deserializer);
+        let mut var_returnPct = <f64>::sse_decode(deserializer);
+        let mut var_balance = <i64>::sse_decode(deserializer);
+        let mut var_maxDrawdown = <i64>::sse_decode(deserializer);
+        let mut var_maxDrawdownPct = <f64>::sse_decode(deserializer);
+        return crate::api::replay::ReplayStatsDto {
+            count: var_count,
+            wins: var_wins,
+            losses: var_losses,
+            win_rate: var_winRate,
+            total_r: var_totalR,
+            average_r: var_averageR,
+            profit_factor: var_profitFactor,
+            max_drawdown_r: var_maxDrawdownR,
+            longest_losing_streak: var_longestLosingStreak,
+            net_pnl: var_netPnl,
+            fees: var_fees,
+            return_pct: var_returnPct,
+            balance: var_balance,
+            max_drawdown: var_maxDrawdown,
+            max_drawdown_pct: var_maxDrawdownPct,
+        };
+    }
+}
+
+impl SseDecode for crate::api::replay::ReplayStepDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_cut = <i64>::sse_decode(deserializer);
+        let mut var_bars = <u32>::sse_decode(deserializer);
+        let mut var_stopped = <crate::api::replay::ReplayStopped>::sse_decode(deserializer);
+        return crate::api::replay::ReplayStepDto {
+            cut: var_cut,
+            bars: var_bars,
+            stopped: var_stopped,
+        };
+    }
+}
+
+impl SseDecode for crate::api::replay::ReplayStopped {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::replay::ReplayStopped::TradeClosed,
+            1 => crate::api::replay::ReplayStopped::MaxBars,
+            2 => crate::api::replay::ReplayStopped::CaughtUp,
+            3 => crate::api::replay::ReplayStopped::AtEnd,
+            _ => unreachable!("Invalid variant for ReplayStopped: {}", inner),
+        };
+    }
+}
+
 impl SseDecode for crate::api::settings::SettingDto {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -1968,6 +3085,71 @@ impl SseDecode for crate::api::settings::SettingDto {
         return crate::api::settings::SettingDto {
             key: var_key,
             value_json: var_valueJson,
+        };
+    }
+}
+
+impl SseDecode for crate::api::replay::TradeDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_side = <crate::api::replay::TradeSide>::sse_decode(deserializer);
+        let mut var_entryTime = <i64>::sse_decode(deserializer);
+        let mut var_entryPrice = <i64>::sse_decode(deserializer);
+        let mut var_initialStop = <i64>::sse_decode(deserializer);
+        let mut var_stop = <i64>::sse_decode(deserializer);
+        let mut var_take = <Option<i64>>::sse_decode(deserializer);
+        let mut var_exitTime = <Option<i64>>::sse_decode(deserializer);
+        let mut var_exitPrice = <Option<i64>>::sse_decode(deserializer);
+        let mut var_exit = <crate::api::replay::TradeExit>::sse_decode(deserializer);
+        let mut var_ambiguous = <bool>::sse_decode(deserializer);
+        let mut var_qty = <i64>::sse_decode(deserializer);
+        let mut var_risk = <i64>::sse_decode(deserializer);
+        let mut var_pnl = <i64>::sse_decode(deserializer);
+        let mut var_fees = <i64>::sse_decode(deserializer);
+        let mut var_r = <f64>::sse_decode(deserializer);
+        return crate::api::replay::TradeDto {
+            side: var_side,
+            entry_time: var_entryTime,
+            entry_price: var_entryPrice,
+            initial_stop: var_initialStop,
+            stop: var_stop,
+            take: var_take,
+            exit_time: var_exitTime,
+            exit_price: var_exitPrice,
+            exit: var_exit,
+            ambiguous: var_ambiguous,
+            qty: var_qty,
+            risk: var_risk,
+            pnl: var_pnl,
+            fees: var_fees,
+            r: var_r,
+        };
+    }
+}
+
+impl SseDecode for crate::api::replay::TradeExit {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::replay::TradeExit::Take,
+            1 => crate::api::replay::TradeExit::Stop,
+            2 => crate::api::replay::TradeExit::Manual,
+            3 => crate::api::replay::TradeExit::Open,
+            4 => crate::api::replay::TradeExit::Unfinished,
+            _ => unreachable!("Invalid variant for TradeExit: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::replay::TradeSide {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::replay::TradeSide::Long,
+            1 => crate::api::replay::TradeSide::Short,
+            _ => unreachable!("Invalid variant for TradeSide: {}", inner),
         };
     }
 }
@@ -2084,88 +3266,178 @@ fn pde_ffi_dispatcher_primary_impl(
             rust_vec_len,
             data_len,
         ),
-        10 => {
+        10 => wire__crate__api__engine__SandchartEngine_replay_cancel_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        11 => wire__crate__api__engine__SandchartEngine_replay_close_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        12 => wire__crate__api__engine__SandchartEngine_replay_exit_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        13 => wire__crate__api__engine__SandchartEngine_replay_export_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        14 => wire__crate__api__engine__SandchartEngine_replay_file_name_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        15 => wire__crate__api__engine__SandchartEngine_replay_modify_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        16 => wire__crate__api__engine__SandchartEngine_replay_open_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        17 => wire__crate__api__engine__SandchartEngine_replay_order_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        18 => wire__crate__api__engine__SandchartEngine_replay_protect_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        19 => wire__crate__api__engine__SandchartEngine_replay_set_account_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        20 => wire__crate__api__engine__SandchartEngine_replay_start_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        21 => wire__crate__api__engine__SandchartEngine_replay_start_near_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        22 => wire__crate__api__engine__SandchartEngine_replay_state_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        23 => wire__crate__api__engine__SandchartEngine_replay_step_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        24 => wire__crate__api__engine__SandchartEngine_replay_step_until_exit_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        25 => {
             wire__crate__api__engine__SandchartEngine_search_impl(port, ptr, rust_vec_len, data_len)
         }
-        11 => wire__crate__api__engine__SandchartEngine_set_alert_impl(
+        26 => wire__crate__api__engine__SandchartEngine_set_alert_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        12 => wire__crate__api__engine__SandchartEngine_set_last_chart_impl(
+        27 => wire__crate__api__engine__SandchartEngine_set_last_chart_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        13 => wire__crate__api__engine__SandchartEngine_set_module_enabled_impl(
+        28 => wire__crate__api__engine__SandchartEngine_set_module_enabled_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        14 => wire__crate__api__engine__SandchartEngine_set_setting_impl(
+        29 => wire__crate__api__engine__SandchartEngine_set_setting_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        15 => wire__crate__api__engine__SandchartEngine_set_watchlist_impl(
+        30 => wire__crate__api__engine__SandchartEngine_set_watchlist_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        16 => wire__crate__api__engine__SandchartEngine_settings_impl(
+        31 => wire__crate__api__engine__SandchartEngine_settings_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        17 => wire__crate__api__engine__SandchartEngine_sync_instruments_impl(
+        32 => wire__crate__api__engine__SandchartEngine_sync_instruments_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        18 => wire__crate__api__engine__SandchartEngine_watch_alerts_impl(
+        33 => wire__crate__api__engine__SandchartEngine_watch_alerts_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        19 => wire__crate__api__engine__SandchartEngine_watch_connection_impl(
+        34 => wire__crate__api__engine__SandchartEngine_watch_connection_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        20 => wire__crate__api__engine__SandchartEngine_watch_live_impl(
+        35 => wire__crate__api__engine__SandchartEngine_watch_live_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        21 => wire__crate__api__engine__SandchartEngine_watch_settings_impl(
+        36 => wire__crate__api__engine__SandchartEngine_watch_settings_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        22 => wire__crate__api__engine__SandchartEngine_watchlist_impl(
+        37 => wire__crate__api__engine__SandchartEngine_watchlist_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        23 => wire__crate__api__engine__SandchartEngine_watchlist_quotes_impl(
+        38 => wire__crate__api__engine__SandchartEngine_watchlist_quotes_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        26 => wire__crate__api__meta__init_app_impl(port, ptr, rust_vec_len, data_len),
+        41 => wire__crate__api__meta__init_app_impl(port, ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -2178,8 +3450,8 @@ fn pde_ffi_dispatcher_sync_impl(
 ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
     // Codec=Pde (Serialization + dispatch), see doc to use other codecs
     match func_id {
-        24 => wire__crate__api__meta__bridge_version_impl(ptr, rust_vec_len, data_len),
-        25 => wire__crate__api__meta__core_revision_impl(ptr, rust_vec_len, data_len),
+        39 => wire__crate__api__meta__bridge_version_impl(ptr, rust_vec_len, data_len),
+        40 => wire__crate__api__meta__core_revision_impl(ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -2642,6 +3914,264 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::market::QuoteDto>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::replay::ReplayCancelReason {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::PositionClosed => 0.into_dart(),
+            Self::BelowStop => 1.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::replay::ReplayCancelReason
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::replay::ReplayCancelReason>
+    for crate::api::replay::ReplayCancelReason
+{
+    fn into_into_dart(self) -> crate::api::replay::ReplayCancelReason {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::replay::ReplayCancelledDto {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.id.into_into_dart().into_dart(),
+            self.time.into_into_dart().into_dart(),
+            self.reason.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::replay::ReplayCancelledDto
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::replay::ReplayCancelledDto>
+    for crate::api::replay::ReplayCancelledDto
+{
+    fn into_into_dart(self) -> crate::api::replay::ReplayCancelledDto {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::replay::ReplayOrderDto {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.id.into_into_dart().into_dart(),
+            self.side.into_into_dart().into_dart(),
+            self.qty.into_into_dart().into_dart(),
+            self.price.into_into_dart().into_dart(),
+            self.stop.into_into_dart().into_dart(),
+            self.take.into_into_dart().into_dart(),
+            self.placed.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::replay::ReplayOrderDto
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::replay::ReplayOrderDto>
+    for crate::api::replay::ReplayOrderDto
+{
+    fn into_into_dart(self) -> crate::api::replay::ReplayOrderDto {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::replay::ReplayOrderSide {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Buy => 0.into_dart(),
+            Self::Sell => 1.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::replay::ReplayOrderSide
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::replay::ReplayOrderSide>
+    for crate::api::replay::ReplayOrderSide
+{
+    fn into_into_dart(self) -> crate::api::replay::ReplayOrderSide {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::replay::ReplayOrderType {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Market => 0.into_dart(),
+            Self::Limit => 1.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::replay::ReplayOrderType
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::replay::ReplayOrderType>
+    for crate::api::replay::ReplayOrderType
+{
+    fn into_into_dart(self) -> crate::api::replay::ReplayOrderType {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::replay::ReplayPositionDto {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.side.into_into_dart().into_dart(),
+            self.qty.into_into_dart().into_dart(),
+            self.avg_entry.into_into_dart().into_dart(),
+            self.stop.into_into_dart().into_dart(),
+            self.take.into_into_dart().into_dart(),
+            self.risk.into_into_dart().into_dart(),
+            self.unrealized.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::replay::ReplayPositionDto
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::replay::ReplayPositionDto>
+    for crate::api::replay::ReplayPositionDto
+{
+    fn into_into_dart(self) -> crate::api::replay::ReplayPositionDto {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::replay::ReplayStateDto {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.instrument.into_into_dart().into_dart(),
+            self.base.into_into_dart().into_dart(),
+            self.timeframe.into_into_dart().into_dart(),
+            self.start.into_into_dart().into_dart(),
+            self.current.into_into_dart().into_dart(),
+            self.cut.into_into_dart().into_dart(),
+            self.at_end.into_into_dart().into_dart(),
+            self.caught_up.into_into_dart().into_dart(),
+            self.caught_up_at.into_into_dart().into_dart(),
+            self.partial.into_into_dart().into_dart(),
+            self.newer_error.into_into_dart().into_dart(),
+            self.from.into_into_dart().into_dart(),
+            self.bars.into_into_dart().into_dart(),
+            self.trades_from.into_into_dart().into_dart(),
+            self.trades.into_into_dart().into_dart(),
+            self.stats.into_into_dart().into_dart(),
+            self.balance.into_into_dart().into_dart(),
+            self.fee_ppm.into_into_dart().into_dart(),
+            self.account_locked.into_into_dart().into_dart(),
+            self.position.into_into_dart().into_dart(),
+            self.orders.into_into_dart().into_dart(),
+            self.cancelled.into_into_dart().into_dart(),
+            self.free.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::replay::ReplayStateDto
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::replay::ReplayStateDto>
+    for crate::api::replay::ReplayStateDto
+{
+    fn into_into_dart(self) -> crate::api::replay::ReplayStateDto {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::replay::ReplayStatsDto {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.count.into_into_dart().into_dart(),
+            self.wins.into_into_dart().into_dart(),
+            self.losses.into_into_dart().into_dart(),
+            self.win_rate.into_into_dart().into_dart(),
+            self.total_r.into_into_dart().into_dart(),
+            self.average_r.into_into_dart().into_dart(),
+            self.profit_factor.into_into_dart().into_dart(),
+            self.max_drawdown_r.into_into_dart().into_dart(),
+            self.longest_losing_streak.into_into_dart().into_dart(),
+            self.net_pnl.into_into_dart().into_dart(),
+            self.fees.into_into_dart().into_dart(),
+            self.return_pct.into_into_dart().into_dart(),
+            self.balance.into_into_dart().into_dart(),
+            self.max_drawdown.into_into_dart().into_dart(),
+            self.max_drawdown_pct.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::replay::ReplayStatsDto
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::replay::ReplayStatsDto>
+    for crate::api::replay::ReplayStatsDto
+{
+    fn into_into_dart(self) -> crate::api::replay::ReplayStatsDto {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::replay::ReplayStepDto {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.cut.into_into_dart().into_dart(),
+            self.bars.into_into_dart().into_dart(),
+            self.stopped.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::replay::ReplayStepDto
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::replay::ReplayStepDto>
+    for crate::api::replay::ReplayStepDto
+{
+    fn into_into_dart(self) -> crate::api::replay::ReplayStepDto {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::replay::ReplayStopped {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::TradeClosed => 0.into_dart(),
+            Self::MaxBars => 1.into_dart(),
+            Self::CaughtUp => 2.into_dart(),
+            Self::AtEnd => 3.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::replay::ReplayStopped
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::replay::ReplayStopped>
+    for crate::api::replay::ReplayStopped
+{
+    fn into_into_dart(self) -> crate::api::replay::ReplayStopped {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::settings::SettingDto {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -2659,6 +4189,76 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::settings::SettingDto>
     for crate::api::settings::SettingDto
 {
     fn into_into_dart(self) -> crate::api::settings::SettingDto {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::replay::TradeDto {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.side.into_into_dart().into_dart(),
+            self.entry_time.into_into_dart().into_dart(),
+            self.entry_price.into_into_dart().into_dart(),
+            self.initial_stop.into_into_dart().into_dart(),
+            self.stop.into_into_dart().into_dart(),
+            self.take.into_into_dart().into_dart(),
+            self.exit_time.into_into_dart().into_dart(),
+            self.exit_price.into_into_dart().into_dart(),
+            self.exit.into_into_dart().into_dart(),
+            self.ambiguous.into_into_dart().into_dart(),
+            self.qty.into_into_dart().into_dart(),
+            self.risk.into_into_dart().into_dart(),
+            self.pnl.into_into_dart().into_dart(),
+            self.fees.into_into_dart().into_dart(),
+            self.r.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::replay::TradeDto {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::replay::TradeDto>
+    for crate::api::replay::TradeDto
+{
+    fn into_into_dart(self) -> crate::api::replay::TradeDto {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::replay::TradeExit {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Take => 0.into_dart(),
+            Self::Stop => 1.into_dart(),
+            Self::Manual => 2.into_dart(),
+            Self::Open => 3.into_dart(),
+            Self::Unfinished => 4.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::replay::TradeExit {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::replay::TradeExit>
+    for crate::api::replay::TradeExit
+{
+    fn into_into_dart(self) -> crate::api::replay::TradeExit {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::replay::TradeSide {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Long => 0.into_dart(),
+            Self::Short => 1.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::replay::TradeSide {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::replay::TradeSide>
+    for crate::api::replay::TradeSide
+{
+    fn into_into_dart(self) -> crate::api::replay::TradeSide {
         self
     }
 }
@@ -2879,6 +4479,13 @@ impl SseEncode for crate::api::dto::ConnectionDto {
     }
 }
 
+impl SseEncode for f64 {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        serializer.cursor.write_f64::<NativeEndian>(self).unwrap();
+    }
+}
+
 impl SseEncode for crate::api::settings::HostDto {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -3040,12 +4647,42 @@ impl SseEncode for Vec<crate::api::market::QuoteDto> {
     }
 }
 
+impl SseEncode for Vec<crate::api::replay::ReplayCancelledDto> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::replay::ReplayCancelledDto>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::replay::ReplayOrderDto> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::replay::ReplayOrderDto>::sse_encode(item, serializer);
+        }
+    }
+}
+
 impl SseEncode for Vec<crate::api::settings::SettingDto> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <i32>::sse_encode(self.len() as _, serializer);
         for item in self {
             <crate::api::settings::SettingDto>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::replay::TradeDto> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::replay::TradeDto>::sse_encode(item, serializer);
         }
     }
 }
@@ -3148,6 +4785,16 @@ impl SseEncode for Option<crate::api::alerts::AlertDto> {
     }
 }
 
+impl SseEncode for Option<f64> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <f64>::sse_encode(value, serializer);
+        }
+    }
+}
+
 impl SseEncode for Option<i64> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -3168,6 +4815,16 @@ impl SseEncode for Option<crate::api::dto::InstrumentDto> {
     }
 }
 
+impl SseEncode for Option<crate::api::replay::ReplayPositionDto> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::api::replay::ReplayPositionDto>::sse_encode(value, serializer);
+        }
+    }
+}
+
 impl SseEncode for crate::api::market::QuoteDto {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -3178,11 +4835,227 @@ impl SseEncode for crate::api::market::QuoteDto {
     }
 }
 
+impl SseEncode for crate::api::replay::ReplayCancelReason {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::replay::ReplayCancelReason::PositionClosed => 0,
+                crate::api::replay::ReplayCancelReason::BelowStop => 1,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::replay::ReplayCancelledDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <u32>::sse_encode(self.id, serializer);
+        <i64>::sse_encode(self.time, serializer);
+        <crate::api::replay::ReplayCancelReason>::sse_encode(self.reason, serializer);
+    }
+}
+
+impl SseEncode for crate::api::replay::ReplayOrderDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <u32>::sse_encode(self.id, serializer);
+        <crate::api::replay::ReplayOrderSide>::sse_encode(self.side, serializer);
+        <i64>::sse_encode(self.qty, serializer);
+        <i64>::sse_encode(self.price, serializer);
+        <Option<i64>>::sse_encode(self.stop, serializer);
+        <Option<i64>>::sse_encode(self.take, serializer);
+        <i64>::sse_encode(self.placed, serializer);
+    }
+}
+
+impl SseEncode for crate::api::replay::ReplayOrderSide {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::replay::ReplayOrderSide::Buy => 0,
+                crate::api::replay::ReplayOrderSide::Sell => 1,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::replay::ReplayOrderType {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::replay::ReplayOrderType::Market => 0,
+                crate::api::replay::ReplayOrderType::Limit => 1,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::replay::ReplayPositionDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::api::replay::TradeSide>::sse_encode(self.side, serializer);
+        <i64>::sse_encode(self.qty, serializer);
+        <i64>::sse_encode(self.avg_entry, serializer);
+        <i64>::sse_encode(self.stop, serializer);
+        <Option<i64>>::sse_encode(self.take, serializer);
+        <i64>::sse_encode(self.risk, serializer);
+        <i64>::sse_encode(self.unrealized, serializer);
+    }
+}
+
+impl SseEncode for crate::api::replay::ReplayStateDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::api::dto::InstrumentDto>::sse_encode(self.instrument, serializer);
+        <String>::sse_encode(self.base, serializer);
+        <String>::sse_encode(self.timeframe, serializer);
+        <u32>::sse_encode(self.start, serializer);
+        <u32>::sse_encode(self.current, serializer);
+        <i64>::sse_encode(self.cut, serializer);
+        <bool>::sse_encode(self.at_end, serializer);
+        <bool>::sse_encode(self.caught_up, serializer);
+        <Option<i64>>::sse_encode(self.caught_up_at, serializer);
+        <bool>::sse_encode(self.partial, serializer);
+        <Option<String>>::sse_encode(self.newer_error, serializer);
+        <u32>::sse_encode(self.from, serializer);
+        <Vec<crate::api::dto::CandleDto>>::sse_encode(self.bars, serializer);
+        <u32>::sse_encode(self.trades_from, serializer);
+        <Vec<crate::api::replay::TradeDto>>::sse_encode(self.trades, serializer);
+        <crate::api::replay::ReplayStatsDto>::sse_encode(self.stats, serializer);
+        <i64>::sse_encode(self.balance, serializer);
+        <u32>::sse_encode(self.fee_ppm, serializer);
+        <bool>::sse_encode(self.account_locked, serializer);
+        <Option<crate::api::replay::ReplayPositionDto>>::sse_encode(self.position, serializer);
+        <Vec<crate::api::replay::ReplayOrderDto>>::sse_encode(self.orders, serializer);
+        <Vec<crate::api::replay::ReplayCancelledDto>>::sse_encode(self.cancelled, serializer);
+        <i64>::sse_encode(self.free, serializer);
+    }
+}
+
+impl SseEncode for crate::api::replay::ReplayStatsDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <u32>::sse_encode(self.count, serializer);
+        <u32>::sse_encode(self.wins, serializer);
+        <u32>::sse_encode(self.losses, serializer);
+        <f64>::sse_encode(self.win_rate, serializer);
+        <f64>::sse_encode(self.total_r, serializer);
+        <f64>::sse_encode(self.average_r, serializer);
+        <Option<f64>>::sse_encode(self.profit_factor, serializer);
+        <f64>::sse_encode(self.max_drawdown_r, serializer);
+        <u32>::sse_encode(self.longest_losing_streak, serializer);
+        <i64>::sse_encode(self.net_pnl, serializer);
+        <i64>::sse_encode(self.fees, serializer);
+        <f64>::sse_encode(self.return_pct, serializer);
+        <i64>::sse_encode(self.balance, serializer);
+        <i64>::sse_encode(self.max_drawdown, serializer);
+        <f64>::sse_encode(self.max_drawdown_pct, serializer);
+    }
+}
+
+impl SseEncode for crate::api::replay::ReplayStepDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i64>::sse_encode(self.cut, serializer);
+        <u32>::sse_encode(self.bars, serializer);
+        <crate::api::replay::ReplayStopped>::sse_encode(self.stopped, serializer);
+    }
+}
+
+impl SseEncode for crate::api::replay::ReplayStopped {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::replay::ReplayStopped::TradeClosed => 0,
+                crate::api::replay::ReplayStopped::MaxBars => 1,
+                crate::api::replay::ReplayStopped::CaughtUp => 2,
+                crate::api::replay::ReplayStopped::AtEnd => 3,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
 impl SseEncode for crate::api::settings::SettingDto {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <String>::sse_encode(self.key, serializer);
         <String>::sse_encode(self.value_json, serializer);
+    }
+}
+
+impl SseEncode for crate::api::replay::TradeDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::api::replay::TradeSide>::sse_encode(self.side, serializer);
+        <i64>::sse_encode(self.entry_time, serializer);
+        <i64>::sse_encode(self.entry_price, serializer);
+        <i64>::sse_encode(self.initial_stop, serializer);
+        <i64>::sse_encode(self.stop, serializer);
+        <Option<i64>>::sse_encode(self.take, serializer);
+        <Option<i64>>::sse_encode(self.exit_time, serializer);
+        <Option<i64>>::sse_encode(self.exit_price, serializer);
+        <crate::api::replay::TradeExit>::sse_encode(self.exit, serializer);
+        <bool>::sse_encode(self.ambiguous, serializer);
+        <i64>::sse_encode(self.qty, serializer);
+        <i64>::sse_encode(self.risk, serializer);
+        <i64>::sse_encode(self.pnl, serializer);
+        <i64>::sse_encode(self.fees, serializer);
+        <f64>::sse_encode(self.r, serializer);
+    }
+}
+
+impl SseEncode for crate::api::replay::TradeExit {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::replay::TradeExit::Take => 0,
+                crate::api::replay::TradeExit::Stop => 1,
+                crate::api::replay::TradeExit::Manual => 2,
+                crate::api::replay::TradeExit::Open => 3,
+                crate::api::replay::TradeExit::Unfinished => 4,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::replay::TradeSide {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::replay::TradeSide::Long => 0,
+                crate::api::replay::TradeSide::Short => 1,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
     }
 }
 

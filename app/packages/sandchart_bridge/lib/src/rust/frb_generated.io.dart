@@ -9,6 +9,7 @@ import 'api/dto.dart';
 import 'api/engine.dart';
 import 'api/market.dart';
 import 'api/meta.dart';
+import 'api/replay.dart';
 import 'api/settings.dart';
 
 import 'dart:async';
@@ -94,6 +95,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   AlertDto dco_decode_box_autoadd_alert_dto(dynamic raw);
 
   @protected
+  double dco_decode_box_autoadd_f_64(dynamic raw);
+
+  @protected
   PlatformInt64 dco_decode_box_autoadd_i_64(dynamic raw);
 
   @protected
@@ -101,6 +105,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   NewAlertDto dco_decode_box_autoadd_new_alert_dto(dynamic raw);
+
+  @protected
+  ReplayPositionDto dco_decode_box_autoadd_replay_position_dto(dynamic raw);
 
   @protected
   BridgeError dco_decode_bridge_error(dynamic raw);
@@ -116,6 +123,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   ConnectionDto dco_decode_connection_dto(dynamic raw);
+
+  @protected
+  double dco_decode_f_64(dynamic raw);
 
   @protected
   HostDto dco_decode_host_dto(dynamic raw);
@@ -160,13 +170,25 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<ModuleDto> dco_decode_list_module_dto(dynamic raw);
 
   @protected
+  List<int> dco_decode_list_prim_u_8_loose(dynamic raw);
+
+  @protected
   Uint8List dco_decode_list_prim_u_8_strict(dynamic raw);
 
   @protected
   List<QuoteDto> dco_decode_list_quote_dto(dynamic raw);
 
   @protected
+  List<ReplayCancelledDto> dco_decode_list_replay_cancelled_dto(dynamic raw);
+
+  @protected
+  List<ReplayOrderDto> dco_decode_list_replay_order_dto(dynamic raw);
+
+  @protected
   List<SettingDto> dco_decode_list_setting_dto(dynamic raw);
+
+  @protected
+  List<TradeDto> dco_decode_list_trade_dto(dynamic raw);
 
   @protected
   List<WatchlistItemDto> dco_decode_list_watchlist_item_dto(dynamic raw);
@@ -193,16 +215,63 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   AlertDto? dco_decode_opt_box_autoadd_alert_dto(dynamic raw);
 
   @protected
+  double? dco_decode_opt_box_autoadd_f_64(dynamic raw);
+
+  @protected
   PlatformInt64? dco_decode_opt_box_autoadd_i_64(dynamic raw);
 
   @protected
   InstrumentDto? dco_decode_opt_box_autoadd_instrument_dto(dynamic raw);
 
   @protected
+  ReplayPositionDto? dco_decode_opt_box_autoadd_replay_position_dto(
+    dynamic raw,
+  );
+
+  @protected
   QuoteDto dco_decode_quote_dto(dynamic raw);
 
   @protected
+  ReplayCancelReason dco_decode_replay_cancel_reason(dynamic raw);
+
+  @protected
+  ReplayCancelledDto dco_decode_replay_cancelled_dto(dynamic raw);
+
+  @protected
+  ReplayOrderDto dco_decode_replay_order_dto(dynamic raw);
+
+  @protected
+  ReplayOrderSide dco_decode_replay_order_side(dynamic raw);
+
+  @protected
+  ReplayOrderType dco_decode_replay_order_type(dynamic raw);
+
+  @protected
+  ReplayPositionDto dco_decode_replay_position_dto(dynamic raw);
+
+  @protected
+  ReplayStateDto dco_decode_replay_state_dto(dynamic raw);
+
+  @protected
+  ReplayStatsDto dco_decode_replay_stats_dto(dynamic raw);
+
+  @protected
+  ReplayStepDto dco_decode_replay_step_dto(dynamic raw);
+
+  @protected
+  ReplayStopped dco_decode_replay_stopped(dynamic raw);
+
+  @protected
   SettingDto dco_decode_setting_dto(dynamic raw);
+
+  @protected
+  TradeDto dco_decode_trade_dto(dynamic raw);
+
+  @protected
+  TradeExit dco_decode_trade_exit(dynamic raw);
+
+  @protected
+  TradeSide dco_decode_trade_side(dynamic raw);
 
   @protected
   int dco_decode_u_16(dynamic raw);
@@ -290,6 +359,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   AlertDto sse_decode_box_autoadd_alert_dto(SseDeserializer deserializer);
 
   @protected
+  double sse_decode_box_autoadd_f_64(SseDeserializer deserializer);
+
+  @protected
   PlatformInt64 sse_decode_box_autoadd_i_64(SseDeserializer deserializer);
 
   @protected
@@ -299,6 +371,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   NewAlertDto sse_decode_box_autoadd_new_alert_dto(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ReplayPositionDto sse_decode_box_autoadd_replay_position_dto(
     SseDeserializer deserializer,
   );
 
@@ -316,6 +393,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   ConnectionDto sse_decode_connection_dto(SseDeserializer deserializer);
+
+  @protected
+  double sse_decode_f_64(SseDeserializer deserializer);
 
   @protected
   HostDto sse_decode_host_dto(SseDeserializer deserializer);
@@ -364,13 +444,29 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<ModuleDto> sse_decode_list_module_dto(SseDeserializer deserializer);
 
   @protected
+  List<int> sse_decode_list_prim_u_8_loose(SseDeserializer deserializer);
+
+  @protected
   Uint8List sse_decode_list_prim_u_8_strict(SseDeserializer deserializer);
 
   @protected
   List<QuoteDto> sse_decode_list_quote_dto(SseDeserializer deserializer);
 
   @protected
+  List<ReplayCancelledDto> sse_decode_list_replay_cancelled_dto(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<ReplayOrderDto> sse_decode_list_replay_order_dto(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   List<SettingDto> sse_decode_list_setting_dto(SseDeserializer deserializer);
+
+  @protected
+  List<TradeDto> sse_decode_list_trade_dto(SseDeserializer deserializer);
 
   @protected
   List<WatchlistItemDto> sse_decode_list_watchlist_item_dto(
@@ -399,6 +495,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   AlertDto? sse_decode_opt_box_autoadd_alert_dto(SseDeserializer deserializer);
 
   @protected
+  double? sse_decode_opt_box_autoadd_f_64(SseDeserializer deserializer);
+
+  @protected
   PlatformInt64? sse_decode_opt_box_autoadd_i_64(SseDeserializer deserializer);
 
   @protected
@@ -407,10 +506,60 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  ReplayPositionDto? sse_decode_opt_box_autoadd_replay_position_dto(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   QuoteDto sse_decode_quote_dto(SseDeserializer deserializer);
 
   @protected
+  ReplayCancelReason sse_decode_replay_cancel_reason(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ReplayCancelledDto sse_decode_replay_cancelled_dto(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ReplayOrderDto sse_decode_replay_order_dto(SseDeserializer deserializer);
+
+  @protected
+  ReplayOrderSide sse_decode_replay_order_side(SseDeserializer deserializer);
+
+  @protected
+  ReplayOrderType sse_decode_replay_order_type(SseDeserializer deserializer);
+
+  @protected
+  ReplayPositionDto sse_decode_replay_position_dto(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ReplayStateDto sse_decode_replay_state_dto(SseDeserializer deserializer);
+
+  @protected
+  ReplayStatsDto sse_decode_replay_stats_dto(SseDeserializer deserializer);
+
+  @protected
+  ReplayStepDto sse_decode_replay_step_dto(SseDeserializer deserializer);
+
+  @protected
+  ReplayStopped sse_decode_replay_stopped(SseDeserializer deserializer);
+
+  @protected
   SettingDto sse_decode_setting_dto(SseDeserializer deserializer);
+
+  @protected
+  TradeDto sse_decode_trade_dto(SseDeserializer deserializer);
+
+  @protected
+  TradeExit sse_decode_trade_exit(SseDeserializer deserializer);
+
+  @protected
+  TradeSide sse_decode_trade_side(SseDeserializer deserializer);
 
   @protected
   int sse_decode_u_16(SseDeserializer deserializer);
@@ -512,6 +661,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_box_autoadd_f_64(double self, SseSerializer serializer);
+
+  @protected
   void sse_encode_box_autoadd_i_64(
     PlatformInt64 self,
     SseSerializer serializer,
@@ -526,6 +678,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_box_autoadd_new_alert_dto(
     NewAlertDto self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_replay_position_dto(
+    ReplayPositionDto self,
     SseSerializer serializer,
   );
 
@@ -546,6 +704,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_connection_dto(ConnectionDto self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_f_64(double self, SseSerializer serializer);
 
   @protected
   void sse_encode_host_dto(HostDto self, SseSerializer serializer);
@@ -605,6 +766,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_list_prim_u_8_loose(List<int> self, SseSerializer serializer);
+
+  @protected
   void sse_encode_list_prim_u_8_strict(
     Uint8List self,
     SseSerializer serializer,
@@ -614,10 +778,25 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_list_quote_dto(List<QuoteDto> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_replay_cancelled_dto(
+    List<ReplayCancelledDto> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_replay_order_dto(
+    List<ReplayOrderDto> self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_list_setting_dto(
     List<SettingDto> self,
     SseSerializer serializer,
   );
+
+  @protected
+  void sse_encode_list_trade_dto(List<TradeDto> self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_watchlist_item_dto(
@@ -653,6 +832,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_opt_box_autoadd_f_64(double? self, SseSerializer serializer);
+
+  @protected
   void sse_encode_opt_box_autoadd_i_64(
     PlatformInt64? self,
     SseSerializer serializer,
@@ -665,10 +847,79 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_opt_box_autoadd_replay_position_dto(
+    ReplayPositionDto? self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_quote_dto(QuoteDto self, SseSerializer serializer);
 
   @protected
+  void sse_encode_replay_cancel_reason(
+    ReplayCancelReason self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_replay_cancelled_dto(
+    ReplayCancelledDto self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_replay_order_dto(
+    ReplayOrderDto self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_replay_order_side(
+    ReplayOrderSide self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_replay_order_type(
+    ReplayOrderType self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_replay_position_dto(
+    ReplayPositionDto self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_replay_state_dto(
+    ReplayStateDto self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_replay_stats_dto(
+    ReplayStatsDto self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_replay_step_dto(ReplayStepDto self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_replay_stopped(ReplayStopped self, SseSerializer serializer);
+
+  @protected
   void sse_encode_setting_dto(SettingDto self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_trade_dto(TradeDto self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_trade_exit(TradeExit self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_trade_side(TradeSide self, SseSerializer serializer);
 
   @protected
   void sse_encode_u_16(int self, SseSerializer serializer);
