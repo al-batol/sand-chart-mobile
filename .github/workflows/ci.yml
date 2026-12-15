@@ -108,7 +108,7 @@ jobs:
             echo "::error::Generated Dart code is stale. Run dart run build_runner build -d in app/ and commit."; exit 1; }
       - name: Format
         working-directory: app
-        run: dart format --output=none --set-exit-if-changed lib test tool packages/sandchart_chart
+        run: dart format --output=none --set-exit-if-changed lib test tool integration_test packages/sandchart_chart
       - name: Analyze
         working-directory: app
         run: |
@@ -182,6 +182,89 @@ jobs:
           path: app/build/app/outputs/flutter-apk/app-release.apk
           retention-days: 7
 
+  android-integration:
+    name: Android emulator integration test (engine + Binance)
+    needs: [rust, flutter]
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      # Debug info of the Rust core takes gigabytes; the emulator needs ~7 GB for userdata.
+      CARGO_PROFILE_DEV_DEBUG: "0"
+    steps:
+      # actions/checkout does not support SHA-256 repositories yet; fetch by hand.
+      - name: Checkout (SHA-256 repository)
+        shell: bash
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init --quiet --object-format=sha256 .
+          git config --local http.https://github.com/.extraheader \
+            "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')"
+          git remote add origin "https://github.com/${{ github.repository }}"
+          git fetch --quiet --no-tags --depth=1 origin "${{ github.ref }}"
+          git checkout --quiet --detach FETCH_HEAD
+          git log -1 --format='checked out %H'
+      - name: Enable KVM for the emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/share/boost \
+            /opt/hostedtoolcache/CodeQL /opt/hostedtoolcache/go /opt/hostedtoolcache/PyPy \
+            /usr/local/share/powershell /usr/share/swift /usr/local/lib/node_modules
+          sudo docker image prune --all --force >/dev/null || true
+          df -h /
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-wasip2, x86_64-linux-android
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            . -> target
+            third_party/sandchart/indicators -> target
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Build Sandchart built-in indicators (wasm)
+        run: cargo build --release --locked --target wasm32-wasip2 --manifest-path third_party/sandchart/indicators/Cargo.toml
+      - name: Get packages
+        working-directory: app
+        run: flutter pub get
+      # Build before the emulator boots: compiling the Rust core while the emulator runs
+      # starves the runner (it lost contact with GitHub). flutter test then reuses the
+      # Gradle and cargokit outputs for the same ABI.
+      - name: Pre-build the debug APK (x86_64)
+        working-directory: app
+        run: |
+          flutter build apk --debug --target-platform android-x64
+          df -h /
+      - name: Run integration tests on an emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          # API 30 networks over the emulated ethernet; on 34 the emulator's netsim Wi-Fi
+          # dropped on the runner and the guest had no network at all.
+          api-level: 30
+          arch: x86_64
+          target: default
+          disable-animations: true
+          cores: 2
+          ram-size: 3072M
+          disk-size: 6G
+          # The runner's resolver is not reachable from the emulator: give it public DNS.
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -dns-server 8.8.8.8,1.1.1.1
+          working-directory: app
+          script: |
+            for i in $(seq 1 30); do adb shell ping -c 1 -W 2 data-api.binance.vision && break; sleep 2; done
+            flutter test integration_test --timeout 15m
+
   ios:
     name: iOS simulator build (no signing)
     # macOS minutes cost 10x on private repos: run on main and on demand only.
@@ -218,3 +301,9 @@ jobs:
         run: |
           flutter pub get
           flutter build ios --simulator --debug --no-codesign
+      - name: Integration test on an iOS simulator (engine on Pulley, Binance)
+        working-directory: app
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"]; print(next(x["udid"] for r in d for x in d[r] if "iPhone" in x["name"]))')
+          xcrun simctl boot "$UDID"
+          flutter test integration_test -d "$UDID" --timeout 20m
