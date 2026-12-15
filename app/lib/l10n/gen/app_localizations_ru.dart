@@ -92,4 +92,96 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settingsSaveFailed => 'Не удалось сохранить настройку';
+
+  @override
+  String get commonCancel => 'Отмена';
+
+  @override
+  String get modulesIntro =>
+      'Каждый модуль — источник данных. Выключенный модуль не обращается ни к одному из своих хостов; его кэш остаётся, пока вы его не очистите.';
+
+  @override
+  String get modulesAlwaysOn => 'Всегда включён';
+
+  @override
+  String modulesCachedCandles(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString свечи в кэше',
+      many: '$countString свечей в кэше',
+      few: '$countString свечи в кэше',
+      one: '$countString свеча в кэше',
+      zero: 'Нет свечей в кэше',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get modulesClearData => 'Очистить кэш';
+
+  @override
+  String get modulesClearNeedsOff =>
+      'Выключите модуль, чтобы очистить его данные.';
+
+  @override
+  String modulesClearTitle(String module) {
+    return 'Очистить данные $module?';
+  }
+
+  @override
+  String get modulesClearBody =>
+      'Свечи из кэша будут удалены. Пары, избранное, рисунки и алерты останутся.';
+
+  @override
+  String modulesCleared(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Удалено $countString свечи',
+      many: 'Удалено $countString свечей',
+      few: 'Удалено $countString свечи',
+      one: 'Удалена $countString свеча',
+      zero: 'Нечего очищать',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get modulesActionFailed => 'Не удалось изменить модуль';
+
+  @override
+  String get moduleBinance => 'Binance спот';
+
+  @override
+  String get moduleUpdates => 'Обновления приложения';
+
+  @override
+  String get hostPurposeMarketData => 'Рыночные данные';
+
+  @override
+  String get hostPurposeLiveCandles => 'Свечи в реальном времени';
+
+  @override
+  String get hostPurposeUpdateCheck => 'Проверка обновлений';
+
+  @override
+  String get hostPurposeUpdateFile => 'Загрузка обновления';
+
+  @override
+  String get hostRolePrimary => 'основной';
+
+  @override
+  String get hostRoleFallback => 'запасной';
+
+  @override
+  String get hostRoleOnDemand => 'по запросу';
 }
