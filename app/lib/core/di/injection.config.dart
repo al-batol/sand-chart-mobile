@@ -88,6 +88,18 @@ import 'package:sandchart_mobile/features/market/presentation/bloc/search_bloc.d
     as _i547;
 import 'package:sandchart_mobile/features/market/presentation/cubit/watchlist_cubit.dart'
     as _i386;
+import 'package:sandchart_mobile/features/replay/data/datasources/replay_engine_data_source.dart'
+    as _i417;
+import 'package:sandchart_mobile/features/replay/data/repositories/replay_repository_impl.dart'
+    as _i214;
+import 'package:sandchart_mobile/features/replay/domain/repositories/replay_repository.dart'
+    as _i351;
+import 'package:sandchart_mobile/features/replay/domain/usecases/replay_file_usecases.dart'
+    as _i725;
+import 'package:sandchart_mobile/features/replay/domain/usecases/replay_session_usecases.dart'
+    as _i840;
+import 'package:sandchart_mobile/features/replay/domain/usecases/replay_trading_usecases.dart'
+    as _i946;
 import 'package:sandchart_mobile/features/settings/data/datasources/app_info_engine_data_source.dart'
     as _i1024;
 import 'package:sandchart_mobile/features/settings/data/datasources/settings_engine_data_source.dart'
@@ -142,6 +154,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i317.HostPolicy>(
       () => coreModule.hostPolicy(gh<_i527.EngineHandle>()),
     );
+    gh.lazySingleton<_i417.ReplayDataSource>(
+      () => _i417.ReplayEngineDataSource(gh<_i527.EngineHandle>()),
+    );
     gh.lazySingleton<_i11.SettingsDataSource>(
       () => _i11.SettingsEngineDataSource(gh<_i527.EngineHandle>()),
     );
@@ -164,6 +179,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i341.GetAppInfo>(
       () => _i341.GetAppInfo(gh<_i1002.AppInfoRepository>()),
     );
+    gh.lazySingleton<_i351.ReplayRepository>(
+      () => _i214.ReplayRepositoryImpl(gh<_i417.ReplayDataSource>()),
+    );
     gh.lazySingleton<_i211.ConnectionRepository>(
       () => _i72.ConnectionRepositoryImpl(gh<_i807.ConnectionDataSource>()),
     );
@@ -172,6 +190,36 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i714.ModulesRepository>(
       () => _i328.ModulesRepositoryImpl(gh<_i11.SettingsDataSource>()),
+    );
+    gh.factory<_i725.ExportReplay>(
+      () => _i725.ExportReplay(gh<_i351.ReplayRepository>()),
+    );
+    gh.factory<_i725.OpenReplayFile>(
+      () => _i725.OpenReplayFile(gh<_i351.ReplayRepository>()),
+    );
+    gh.factory<_i840.LoadStartCandles>(
+      () => _i840.LoadStartCandles(gh<_i351.ReplayRepository>()),
+    );
+    gh.factory<_i840.StartReplay>(
+      () => _i840.StartReplay(gh<_i351.ReplayRepository>()),
+    );
+    gh.factory<_i840.StepReplay>(
+      () => _i840.StepReplay(gh<_i351.ReplayRepository>()),
+    );
+    gh.factory<_i840.StepReplayUntilExit>(
+      () => _i840.StepReplayUntilExit(gh<_i351.ReplayRepository>()),
+    );
+    gh.factory<_i840.LoadReplayState>(
+      () => _i840.LoadReplayState(gh<_i351.ReplayRepository>()),
+    );
+    gh.factory<_i840.ExitReplay>(
+      () => _i840.ExitReplay(gh<_i351.ReplayRepository>()),
+    );
+    gh.factory<_i946.SendReplayCommand>(
+      () => _i946.SendReplayCommand(gh<_i351.ReplayRepository>()),
+    );
+    gh.factory<_i946.SetReplayAccount>(
+      () => _i946.SetReplayAccount(gh<_i351.ReplayRepository>()),
     );
     gh.lazySingleton<_i880.SettingsRepository>(
       () => _i239.SettingsRepositoryImpl(gh<_i11.SettingsDataSource>()),
