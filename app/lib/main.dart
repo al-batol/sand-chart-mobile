@@ -5,6 +5,7 @@ import 'package:sandchart_mobile/app/app.dart';
 import 'package:sandchart_mobile/core/di/injection.dart';
 import 'package:sandchart_mobile/features/connection/presentation/cubit/connection_cubit.dart';
 import 'package:sandchart_mobile/features/market/presentation/cubit/watchlist_cubit.dart';
+import 'package:sandchart_mobile/features/settings/presentation/cubit/settings_cubit.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -12,7 +13,10 @@ Future<void> main() async {
   runApp(
     BlocProvider(
       create: (_) => getIt<WatchlistCubit>()..load().ignore(),
-      child: SandchartApp(connectionCubit: getIt<ConnectionCubit>()..start()),
+      child: SandchartApp(
+        connectionCubit: getIt<ConnectionCubit>()..start(),
+        settingsCubit: getIt<SettingsCubit>()..start(),
+      ),
     ),
   );
 }

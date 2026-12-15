@@ -10,6 +10,7 @@ import 'package:sandchart_mobile/core/router/routes.dart';
 import 'package:sandchart_mobile/features/connection/domain/entities/connection_status.dart';
 import 'package:sandchart_mobile/features/connection/presentation/cubit/connection_cubit.dart';
 import 'package:sandchart_mobile/features/market/presentation/cubit/watchlist_cubit.dart';
+import 'package:sandchart_mobile/features/settings/presentation/cubit/settings_cubit.dart';
 
 class _MockConnectionCubit extends MockCubit<ConnectionStatus>
     implements ConnectionCubit;
@@ -17,13 +18,19 @@ class _MockConnectionCubit extends MockCubit<ConnectionStatus>
 class _MockWatchlistCubit extends MockCubit<WatchlistState>
     implements WatchlistCubit;
 
+class _MockSettingsCubit extends MockCubit<SettingsState>
+    implements SettingsCubit;
+
 void main() {
   late _MockConnectionCubit connection;
   late _MockWatchlistCubit watchlist;
+  late _MockSettingsCubit settings;
 
   setUp(() {
     connection = _MockConnectionCubit();
     when(() => connection.state).thenReturn(ConnectionStatus.live);
+    settings = _MockSettingsCubit();
+    when(() => settings.state).thenReturn(const SettingsState());
     watchlist = _MockWatchlistCubit();
     when(() => watchlist.state)
         .thenReturn(const WatchlistState(status: WatchlistStatus.ready));
@@ -43,6 +50,7 @@ void main() {
         value: watchlist,
         child: SandchartApp(
           connectionCubit: connection,
+          settingsCubit: settings,
           router: createRouter(initialLocation: at),
         ),
       ),

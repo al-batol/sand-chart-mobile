@@ -1,25 +1,20 @@
 {
   "@@locale": "ru",
   "appTitle": "Sandchart",
-
   "navChart": "График",
   "navWatchlist": "Избранное",
   "navAlerts": "Алерты",
   "navSettings": "Настройки",
-
   "commonErrorTitle": "Что-то пошло не так",
   "commonRetry": "Повторить",
   "commonComingSoon": "Появится в {milestone}",
-
   "settingsTitle": "Настройки",
   "settingsModules": "Модули и хосты",
   "settingsAbout": "О приложении",
-
   "aboutAppName": "Sandchart mobile",
   "aboutBridge": "Мост",
   "aboutCore": "Ядро Sandchart",
   "aboutLicence": "Лицензия",
-
   "marketSearchTitle": "Поиск пар",
   "marketSearchHint": "Символ, например BTCUSDT",
   "marketSearchPrompt": "Введите символ, чтобы найти пару",
@@ -39,5 +34,17 @@
   "marketErrorProvider": "Биржа недоступна. Проверьте подключение.",
   "marketErrorModuleOff": "Этот источник данных отключён в настройках.",
   "marketErrorStorage": "Не удалось прочитать сохранённые данные.",
-  "marketSearchNoResults": "Нет пар по запросу «{query}»"
+  "marketSearchNoResults": "Нет пар по запросу «{query}»",
+  "settingsAppearance": "Оформление",
+  "settingsTheme": "Тема",
+  "settingsThemeDark": "Тёмная",
+  "settingsThemeLight": "Светлая",
+  "settingsCandles": "Цвета свечей",
+  "settingsCandlesMono": "Монохром",
+  "settingsCandlesClassic": "Классика",
+  "settingsCandlesSafe": "Для дальтоников",
+  "settingsLanguage": "Язык",
+  "settingsLanguageAuto": "Как на устройстве",
+  "settingsModulesHint": "Источники данных и хосты, к которым они обращаются",
+  "settingsSaveFailed": "Не удалось сохранить настройку"
 }

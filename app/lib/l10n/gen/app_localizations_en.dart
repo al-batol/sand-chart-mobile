@@ -121,4 +121,40 @@ class AppLocalizationsEn extends AppLocalizations {
   String marketSearchNoResults(String query) {
     return 'No pairs match \"$query\"';
   }
+
+  @override
+  String get settingsAppearance => 'Appearance';
+
+  @override
+  String get settingsTheme => 'Theme';
+
+  @override
+  String get settingsThemeDark => 'Dark';
+
+  @override
+  String get settingsThemeLight => 'Light';
+
+  @override
+  String get settingsCandles => 'Candle colours';
+
+  @override
+  String get settingsCandlesMono => 'Mono';
+
+  @override
+  String get settingsCandlesClassic => 'Classic';
+
+  @override
+  String get settingsCandlesSafe => 'Colour-blind safe';
+
+  @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get settingsLanguageAuto => 'Device';
+
+  @override
+  String get settingsModulesHint => 'Data sources and the hosts they contact';
+
+  @override
+  String get settingsSaveFailed => 'The setting could not be saved';
 }

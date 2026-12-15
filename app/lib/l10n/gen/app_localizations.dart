@@ -304,6 +304,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No pairs match \"{query}\"'**
   String marketSearchNoResults(String query);
+
+  /// Settings section header: theme, candle colours, language.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsAppearance;
+
+  /// Setting title: dark or light theme.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get settingsTheme;
+
+  /// Theme choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get settingsThemeDark;
+
+  /// Theme choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get settingsThemeLight;
+
+  /// Setting title: colour preset of rising and falling candles.
+  ///
+  /// In en, this message translates to:
+  /// **'Candle colours'**
+  String get settingsCandles;
+
+  /// Candle colour preset: black and grey.
+  ///
+  /// In en, this message translates to:
+  /// **'Mono'**
+  String get settingsCandlesMono;
+
+  /// Candle colour preset: green and red.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic'**
+  String get settingsCandlesClassic;
+
+  /// Candle colour preset: blue and orange.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour-blind safe'**
+  String get settingsCandlesSafe;
+
+  /// Setting title: app language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguage;
+
+  /// Language choice: follow the device language.
+  ///
+  /// In en, this message translates to:
+  /// **'Device'**
+  String get settingsLanguageAuto;
+
+  /// Subtitle of the modules entry in settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Data sources and the hosts they contact'**
+  String get settingsModulesHint;
+
+  /// Snack bar when the engine refused or failed to store a setting.
+  ///
+  /// In en, this message translates to:
+  /// **'The setting could not be saved'**
+  String get settingsSaveFailed;
 }
 
 class _AppLocalizationsDelegate
