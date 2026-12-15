@@ -11,6 +11,8 @@ export 'src/chart_controller.dart'
     show ChartController, ChartCrosshair, ChartFrame, ChartType;
 export 'src/chart_style.dart';
 export 'src/drawings/coords.dart';
+export 'src/drawings/drawing_controller.dart';
+export 'src/drawings/drawing_layer.dart';
 export 'src/drawings/geometry.dart';
 export 'src/drawings/model.dart';
 export 'src/drawings/registry.dart';
