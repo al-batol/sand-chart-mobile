@@ -156,6 +156,22 @@ class ChartView extends StatelessWidget {
         actions: [
           const Center(child: ConnectionIndicator()),
           IconButton(
+            key: const ValueKey('chart-replay'),
+            tooltip: context.l10n.replayOpenFromChart,
+            icon: const Icon(Icons.history),
+            onPressed: state.id == null
+                ? null
+                : () => context.push(
+                    AppRoutes.replay(
+                      state.id!.symbol,
+                      state.timeframe.code,
+                      source: state.id!.source == InstrumentId.defaultSource
+                          ? null
+                          : state.id!.source,
+                    ),
+                  ),
+          ),
+          IconButton(
             tooltip: context.l10n.chartSearchPairs,
             icon: const Icon(Icons.search),
             onPressed: () => _search(context, state),

@@ -9,6 +9,7 @@ abstract final class AppRoutes {
   static const String settingsModules = '/settings/modules';
   static const String settingsAbout = '/settings/about';
   static const String search = '/search';
+  static const String replayPattern = '/replay/:symbol/:tf';
 
   static const String defaultSymbol = 'BTCUSDT';
   static const String defaultTimeframe = '1h';
@@ -30,5 +31,14 @@ abstract final class AppRoutes {
     return query.isEmpty
         ? path
         : Uri(path: path, queryParameters: query).toString();
+  }
+
+  /// Bar-by-bar replay of `symbol`, starting on `timeframe`.
+  static String replay(String symbol, String timeframe, {String? source}) {
+    final path =
+        '/replay/${Uri.encodeComponent(symbol)}/${Uri.encodeComponent(timeframe)}';
+    return source == null
+        ? path
+        : Uri(path: path, queryParameters: {'source': source}).toString();
   }
 }

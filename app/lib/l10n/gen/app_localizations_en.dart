@@ -391,4 +391,103 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chartSetAlert => 'Set alert here';
+
+  @override
+  String get replayOpenFromChart => 'Replay';
+
+  @override
+  String replayTitle(String name, String timeframe) {
+    return 'Replay · $name · $timeframe';
+  }
+
+  @override
+  String replayStepsOf(String base) {
+    return 'steps $base';
+  }
+
+  @override
+  String get replayNewStart => 'New start';
+
+  @override
+  String get replayLeaveTitle => 'Leave the replay?';
+
+  @override
+  String get replayLeaveBody => 'The trades of this session will be lost.';
+
+  @override
+  String get replayStay => 'Stay';
+
+  @override
+  String get replayLeave => 'Leave';
+
+  @override
+  String replayOrdersCancelled(String ids) {
+    return 'Orders $ids were cancelled by the session';
+  }
+
+  @override
+  String get replayCaughtUp =>
+      'Caught up with real time: the backtest is finished';
+
+  @override
+  String get replayAtEnd => 'No more bars to replay';
+
+  @override
+  String get replayNewerFailed =>
+      'Newer bars could not be loaded; the next step tries again';
+
+  @override
+  String get replayPickHint =>
+      'Long-press a bar to choose where the replay starts';
+
+  @override
+  String get replayStartHere => 'Start here';
+
+  @override
+  String get replayRandomStart => 'Random';
+
+  @override
+  String get replayPickDate => 'Pick a date';
+
+  @override
+  String get replayBuy => 'Buy';
+
+  @override
+  String get replaySell => 'Sell';
+
+  @override
+  String get replayClosePosition => 'Close';
+
+  @override
+  String get replayPlay => 'Play';
+
+  @override
+  String get replayPause => 'Pause';
+
+  @override
+  String get replayStep => 'Next bar';
+
+  @override
+  String replaySpeed(int speed) {
+    return '$speed×';
+  }
+
+  @override
+  String replaySpeedLabel(int speed) {
+    return 'Speed: $speed bars per second';
+  }
+
+  @override
+  String get replaySkipToExit => 'Skip to the trade\'s exit';
+
+  @override
+  String get replayLong => 'Long';
+
+  @override
+  String get replayShort => 'Short';
+
+  @override
+  String replayResultsLine(int count, int winRate, String totalR, String pnl) {
+    return '$count trades · $winRate% won · $totalR · $pnl';
+  }
 }

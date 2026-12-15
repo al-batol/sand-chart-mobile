@@ -10,11 +10,16 @@ class TimeframeBar extends StatelessWidget {
   const TimeframeBar({
     required this.selected,
     required this.onSelected,
+    this.enabled,
     super.key,
   });
 
   final Timeframe selected;
   final ValueChanged<Timeframe> onSelected;
+
+  /// Which timeframes can be picked; `null` means all (a replay offers only
+  /// those built from its step timeframe).
+  final bool Function(Timeframe)? enabled;
 
   @override
   Widget build(BuildContext context) => Semantics(
@@ -35,9 +40,11 @@ class TimeframeBar extends StatelessWidget {
                 key: ValueKey('tf-${tf.code}'),
                 label: Text(tf.code),
                 selected: tf == selected,
-                onSelected: (_) {
-                  if (tf != selected) onSelected(tf);
-                },
+                onSelected: enabled?.call(tf) ?? true
+                    ? (_) {
+                        if (tf != selected) onSelected(tf);
+                      }
+                    : null,
               ),
             ),
         ],
