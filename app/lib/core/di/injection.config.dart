@@ -100,6 +100,8 @@ import 'package:sandchart_mobile/features/replay/domain/usecases/replay_session_
     as _i840;
 import 'package:sandchart_mobile/features/replay/domain/usecases/replay_trading_usecases.dart'
     as _i946;
+import 'package:sandchart_mobile/features/replay/presentation/bloc/replay_bloc.dart'
+    as _i926;
 import 'package:sandchart_mobile/features/settings/data/datasources/app_info_engine_data_source.dart'
     as _i1024;
 import 'package:sandchart_mobile/features/settings/data/datasources/settings_engine_data_source.dart'
@@ -279,6 +281,20 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i407.WatchFiredAlerts(gh<_i94.AlertsRepository>()),
     );
     gh.factory<_i74.AboutCubit>(() => _i74.AboutCubit(gh<_i341.GetAppInfo>()));
+    gh.factory<_i926.ReplayBloc>(
+      () => _i926.ReplayBloc(
+        gh<_i840.LoadStartCandles>(),
+        gh<_i840.StartReplay>(),
+        gh<_i840.StepReplay>(),
+        gh<_i840.StepReplayUntilExit>(),
+        gh<_i840.LoadReplayState>(),
+        gh<_i946.SendReplayCommand>(),
+        gh<_i946.SetReplayAccount>(),
+        gh<_i725.ExportReplay>(),
+        gh<_i725.OpenReplayFile>(),
+        gh<_i840.ExitReplay>(),
+      ),
+    );
     gh.factory<_i122.ModulesCubit>(
       () => _i122.ModulesCubit(
         gh<_i84.GetModules>(),
