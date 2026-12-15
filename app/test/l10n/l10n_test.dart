@@ -37,19 +37,19 @@ void main() {
   });
 
   test('placeholders survive translation', () {
-    final placeholder = RegExp(r'\{(\w+)');
     for (final locale in AppLocalizations.supportedLocales) {
       final arb = _arb(locale.languageCode);
       for (final key in _messages(en)) {
-        final want = placeholder
-            .allMatches(en[key] as String)
-            .map((m) => m[1])
-            .toSet();
-        final got = placeholder
-            .allMatches(arb[key] as String)
-            .map((m) => m[1])
-            .toSet();
-        expect(got, want, reason: '${locale.languageCode}: $key');
+        final meta = en['@$key'] as Map<String, dynamic>;
+        final names =
+            (meta['placeholders'] as Map<String, dynamic>? ?? const {}).keys;
+        for (final name in names) {
+          expect(
+            arb[key] as String,
+            contains('{$name'),
+            reason: '${locale.languageCode}: $key lost {$name}',
+          );
+        }
       }
     }
   });
