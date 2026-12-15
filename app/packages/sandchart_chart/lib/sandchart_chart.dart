@@ -13,7 +13,18 @@ export 'src/chart_style.dart';
 export 'src/drawings/coords.dart';
 export 'src/drawings/geometry.dart';
 export 'src/drawings/model.dart';
+export 'src/drawings/registry.dart';
 export 'src/drawings/tool_def.dart';
+export 'src/drawings/tools/annotations.dart'
+    show
+        clampLabelText,
+        clampNoteText,
+        maxBrushPoints,
+        noteBytes,
+        noteMaxBytes,
+        textMaxChars;
+export 'src/drawings/tools/position.dart' show defaultPosition, positionStats;
+export 'src/drawings/tools/zones.dart' show fibLevelLabel, fibLevels, fibPrice;
 export 'src/engine/price_scale.dart' show PriceScale, PriceScaleMode, autoscale;
 export 'src/engine/time_axis.dart' show formatCrosshairTime, formatTimeLabel;
 export 'src/engine/viewport.dart';
