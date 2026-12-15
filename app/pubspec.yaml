@@ -38,6 +38,8 @@ dev_dependencies:
   freezed: ^4.0.3
   http_mock_adapter: ^0.6.1
   injectable_generator: ^3.1.4
+  integration_test:
+    sdk: flutter
   mocktail: ^1.0.5
   very_good_analysis: ^11.1.0
 
