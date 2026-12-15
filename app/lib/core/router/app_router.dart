@@ -1,8 +1,11 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sandchart_mobile/core/layout/adaptive_scaffold.dart';
 import 'package:sandchart_mobile/core/router/routes.dart';
+import 'package:sandchart_mobile/features/alerts/presentation/cubit/alerts_cubit.dart';
 import 'package:sandchart_mobile/features/alerts/presentation/pages/alerts_page.dart';
+import 'package:sandchart_mobile/features/alerts/presentation/widgets/create_alert_sheet.dart';
 import 'package:sandchart_mobile/features/chart/presentation/pages/chart_page.dart';
 import 'package:sandchart_mobile/features/market/presentation/pages/search_page.dart';
 import 'package:sandchart_mobile/features/market/presentation/pages/watchlist_page.dart';
@@ -78,6 +81,12 @@ GoRouter createRouter({String? initialLocation}) => GoRouter(
                 timeframe: state.pathParameters['tf']!,
                 source: state.uri.queryParameters['source'],
                 level: state.uri.queryParameters['level'],
+                onSetAlert: (context, id, price) => CreateAlertSheet.show(
+                  context,
+                  onSubmit: context.read<AlertsCubit>().create,
+                  instrument: id,
+                  price: price,
+                ).ignore(),
               ),
             ),
           ],

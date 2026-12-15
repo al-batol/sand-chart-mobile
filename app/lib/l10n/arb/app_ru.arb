@@ -96,5 +96,19 @@
   "alertsNotifyAbove": "{symbol} вырос до {price}",
   "alertsNotifyBelow": "{symbol} упал до {price}",
   "alertsNotifyCross": "{symbol} пересёк {price}",
-  "alertsNotifyBody": "Нажмите, чтобы открыть график."
+  "alertsNotifyBody": "Нажмите, чтобы открыть график.",
+
+  "chartSearchPairs": "Искать пары",
+  "chartTimeframe": "Таймфрейм",
+  "chartLoadFailed": "Не удалось загрузить график",
+  "chartErrorProvider": "Биржа не ответила. Проверьте подключение и попробуйте снова.",
+  "chartErrorStorage": "Ошибка локальной базы данных.",
+  "chartErrorUnknownPair": "Эта пара или таймфрейм неизвестны. Выберите другие.",
+  "chartErrorOther": "Произошла непредвиденная ошибка.",
+  "chartNoCandles": "Для этой пары пока нет свечей",
+  "chartCachedWarning": "Биржа недоступна: показаны сохранённые свечи",
+  "chartModuleOff": "Модуль {module} выключен: показаны сохранённые свечи",
+  "chartReconnecting": "Переподключение…",
+  "chartLoadingOlder": "Загрузка старых свечей",
+  "chartSetAlert": "Создать оповещение здесь"
 }
