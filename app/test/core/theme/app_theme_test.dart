@@ -33,4 +33,20 @@ void main() {
     expect(a.lerp(b, 0).background, a.background);
     expect(a.lerp(b, 1).background, b.background);
   });
+
+  test('series palette has eight distinct slots in both themes', () {
+    for (final b in Brightness.values) {
+      final c = ChartColors.of(b, CandlePreset.monochrome);
+      expect(c.seriesPalette, hasLength(ChartColors.seriesSlots));
+      expect(c.seriesPalette.toSet(), hasLength(ChartColors.seriesSlots));
+      expect(c.series(9), c.seriesPalette[1]);
+    }
+  });
+
+  test('ChartColors lerp blends the series palette slot by slot', () {
+    final a = ChartColors.of(Brightness.dark, CandlePreset.monochrome);
+    final b = ChartColors.of(Brightness.light, CandlePreset.monochrome);
+    expect(a.lerp(b, 1).seriesPalette, b.seriesPalette);
+    expect(a.lerp(b, 0).positionRisk, a.positionRisk);
+  });
 }
