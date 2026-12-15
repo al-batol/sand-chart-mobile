@@ -185,7 +185,10 @@ jobs:
     name: Android emulator integration test (engine + Binance)
     needs: [rust, flutter]
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 75
+    env:
+      # Debug info of the Rust core takes gigabytes; the emulator needs ~7 GB for userdata.
+      CARGO_PROFILE_DEV_DEBUG: "0"
     steps:
       # actions/checkout does not support SHA-256 repositories yet; fetch by hand.
       - name: Checkout (SHA-256 repository)
@@ -206,7 +209,12 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
       - name: Free disk space
-        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/share/boost && df -h /
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/share/boost \
+            /opt/hostedtoolcache/CodeQL /opt/hostedtoolcache/go /opt/hostedtoolcache/PyPy \
+            /usr/local/share/powershell /usr/share/swift /usr/local/lib/node_modules
+          sudo docker image prune --all --force >/dev/null || true
+          df -h /
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -234,7 +242,9 @@ jobs:
       # Gradle and cargokit outputs for the same ABI.
       - name: Pre-build the debug APK (x86_64)
         working-directory: app
-        run: flutter build apk --debug --target-platform android-x64
+        run: |
+          flutter build apk --debug --target-platform android-x64
+          df -h /
       - name: Run integration tests on an emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -244,6 +254,7 @@ jobs:
           disable-animations: true
           cores: 2
           ram-size: 3072M
+          disk-size: 6G
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           working-directory: app
           script: flutter test integration_test --timeout 15m
