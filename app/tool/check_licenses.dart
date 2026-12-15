@@ -12,6 +12,10 @@ import 'dart:io';
 
 const _reviewed = <String, String>{
   // 'package_name': 'why it is acceptable',
+  'dbus':
+      'MPL-2.0, transitive via flutter_local_notifications_linux (alerts). '
+      'Used only by the Linux desktop implementation, which this app does not '
+      'build, so it is never in an Android or iOS binary; unmodified.',
 };
 
 String? classify(String text) {

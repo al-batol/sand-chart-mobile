@@ -184,6 +184,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Licence'**
   String get aboutLicence;
+
+  /// Search page title and the chart's search button tooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Search pairs'**
+  String get marketSearchTitle;
+
+  /// Hint in the pair search field.
+  ///
+  /// In en, this message translates to:
+  /// **'Symbol, for example BTCUSDT'**
+  String get marketSearchHint;
+
+  /// Search page before anything is typed.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a symbol to find a pair'**
+  String get marketSearchPrompt;
+
+  /// Button that clears the search field.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get marketSearchClear;
+
+  /// Shown while the pair list downloads from the exchange.
+  ///
+  /// In en, this message translates to:
+  /// **'Updating the pair list…'**
+  String get marketSearchSyncing;
+
+  /// Shown when the pair list download failed.
+  ///
+  /// In en, this message translates to:
+  /// **'The pair list could not be updated. Showing saved pairs.'**
+  String get marketSearchSyncFailed;
+
+  /// Watchlist page title and pane header.
+  ///
+  /// In en, this message translates to:
+  /// **'Watchlist'**
+  String get marketWatchlistTitle;
+
+  /// Watchlist with no pairs: title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your watchlist is empty'**
+  String get marketWatchlistEmptyTitle;
+
+  /// Watchlist with no pairs: explanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Add pairs to follow their price and 24 h change.'**
+  String get marketWatchlistEmptyMessage;
+
+  /// Button that opens search to add pairs to the watchlist.
+  ///
+  /// In en, this message translates to:
+  /// **'Add pairs'**
+  String get marketAddPairs;
+
+  /// Star button on a search result that is not in the watchlist.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to watchlist'**
+  String get marketAddToWatchlist;
+
+  /// Star button or swipe action on a pair in the watchlist.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from watchlist'**
+  String get marketRemoveFromWatchlist;
+
+  /// Tooltip of the drag handle of a watchlist row.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to reorder'**
+  String get marketReorder;
+
+  /// Shown when watchlist quotes failed to load.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices could not be updated'**
+  String get marketQuotesFailed;
+
+  /// Shown when adding, removing or moving a pair failed.
+  ///
+  /// In en, this message translates to:
+  /// **'The watchlist could not be saved'**
+  String get marketEditFailed;
+
+  /// Watchlist row of a pair without a quote (screen readers).
+  ///
+  /// In en, this message translates to:
+  /// **'No price'**
+  String get marketNoPrice;
+
+  /// Error: the data provider failed.
+  ///
+  /// In en, this message translates to:
+  /// **'The exchange could not be reached. Check your connection.'**
+  String get marketErrorProvider;
+
+  /// Error: the module of the pair is off.
+  ///
+  /// In en, this message translates to:
+  /// **'This data source is turned off in Settings.'**
+  String get marketErrorModuleOff;
+
+  /// Error: the local database failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved data could not be read.'**
+  String get marketErrorStorage;
+
+  /// Search with no result.
+  ///
+  /// In en, this message translates to:
+  /// **'No pairs match \"{query}\"'**
+  String marketSearchNoResults(String query);
+
+  /// Settings section header: theme, candle colours, language.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsAppearance;
+
+  /// Setting title: dark or light theme.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get settingsTheme;
+
+  /// Theme choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get settingsThemeDark;
+
+  /// Theme choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get settingsThemeLight;
+
+  /// Setting title: colour preset of rising and falling candles.
+  ///
+  /// In en, this message translates to:
+  /// **'Candle colours'**
+  String get settingsCandles;
+
+  /// Candle colour preset: black and grey.
+  ///
+  /// In en, this message translates to:
+  /// **'Mono'**
+  String get settingsCandlesMono;
+
+  /// Candle colour preset: green and red.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic'**
+  String get settingsCandlesClassic;
+
+  /// Candle colour preset: blue and orange.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour-blind safe'**
+  String get settingsCandlesSafe;
+
+  /// Setting title: app language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguage;
+
+  /// Language choice: follow the device language.
+  ///
+  /// In en, this message translates to:
+  /// **'Device'**
+  String get settingsLanguageAuto;
+
+  /// Subtitle of the modules entry in settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Data sources and the hosts they contact'**
+  String get settingsModulesHint;
+
+  /// Snack bar when the engine refused or failed to store a setting.
+  ///
+  /// In en, this message translates to:
+  /// **'The setting could not be saved'**
+  String get settingsSaveFailed;
 }
 
 class _AppLocalizationsDelegate
