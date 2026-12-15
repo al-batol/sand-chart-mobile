@@ -3,9 +3,13 @@
 
 // ignore_for_file: unused_import, unused_element, unnecessary_import, duplicate_ignore, invalid_use_of_internal_member, annotate_overrides, non_constant_identifier_names, curly_braces_in_flow_control_structures, prefer_const_literals_to_create_immutables, unused_field
 
+import 'api/alerts.dart';
+import 'api/chart.dart';
 import 'api/dto.dart';
 import 'api/engine.dart';
+import 'api/market.dart';
 import 'api/meta.dart';
+import 'api/settings.dart';
 
 import 'dart:async';
 import 'dart:convert';
@@ -71,7 +75,7 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
   String get codegenVersion => '2.13.0';
 
   @override
-  int get rustContentHash => 1244472213;
+  int get rustContentHash => -2069578658;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -87,6 +91,24 @@ abstract class RustLibApi extends BaseApi {
     required SandchartEngine that,
   });
 
+  Future<BigInt> crateApiEngineSandchartEngineClearModuleData({
+    required SandchartEngine that,
+    required String id,
+  });
+
+  Future<void> crateApiEngineSandchartEngineDeleteAlert({
+    required SandchartEngine that,
+    required String id,
+  });
+
+  Future<LastChartDto> crateApiEngineSandchartEngineLastChart({
+    required SandchartEngine that,
+  });
+
+  Future<List<AlertDto>> crateApiEngineSandchartEngineListAlerts({
+    required SandchartEngine that,
+  });
+
   Future<ChartPageDto> crateApiEngineSandchartEngineLoadChart({
     required SandchartEngine that,
     required String source,
@@ -95,9 +117,18 @@ abstract class RustLibApi extends BaseApi {
     PlatformInt64? before,
   });
 
+  Future<List<ModuleDto>> crateApiEngineSandchartEngineModules({
+    required SandchartEngine that,
+  });
+
   Future<SandchartEngine> crateApiEngineSandchartEngineOpen({
     required String dataDir,
     String? cacheDir,
+  });
+
+  Future<AlertDto> crateApiEngineSandchartEngineRearmAlert({
+    required SandchartEngine that,
+    required String id,
   });
 
   Future<List<InstrumentDto>> crateApiEngineSandchartEngineSearch({
@@ -106,12 +137,67 @@ abstract class RustLibApi extends BaseApi {
     required int limit,
   });
 
+  Future<AlertDto> crateApiEngineSandchartEngineSetAlert({
+    required SandchartEngine that,
+    required NewAlertDto alert,
+  });
+
+  Future<void> crateApiEngineSandchartEngineSetLastChart({
+    required SandchartEngine that,
+    required String instrument,
+    required String timeframe,
+  });
+
+  Future<void> crateApiEngineSandchartEngineSetModuleEnabled({
+    required SandchartEngine that,
+    required String id,
+    required bool enabled,
+  });
+
+  Future<void> crateApiEngineSandchartEngineSetSetting({
+    required SandchartEngine that,
+    required String key,
+    required String valueJson,
+  });
+
+  Future<void> crateApiEngineSandchartEngineSetWatchlist({
+    required SandchartEngine that,
+    required List<InstrumentKeyDto> items,
+  });
+
+  Future<List<SettingDto>> crateApiEngineSandchartEngineSettings({
+    required SandchartEngine that,
+  });
+
   Future<int> crateApiEngineSandchartEngineSyncInstruments({
     required SandchartEngine that,
     required String source,
   });
 
+  Stream<AlertEventDto> crateApiEngineSandchartEngineWatchAlerts({
+    required SandchartEngine that,
+  });
+
   Stream<ConnectionDto> crateApiEngineSandchartEngineWatchConnection({
+    required SandchartEngine that,
+  });
+
+  Stream<LiveEventDto> crateApiEngineSandchartEngineWatchLive({
+    required SandchartEngine that,
+    required String source,
+    required String symbol,
+    required String timeframe,
+  });
+
+  Stream<List<SettingDto>> crateApiEngineSandchartEngineWatchSettings({
+    required SandchartEngine that,
+  });
+
+  Future<List<WatchlistItemDto>> crateApiEngineSandchartEngineWatchlist({
+    required SandchartEngine that,
+  });
+
+  Future<List<QuoteDto>> crateApiEngineSandchartEngineWatchlistQuotes({
     required SandchartEngine that,
   });
 
@@ -176,6 +262,154 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
+  Future<BigInt> crateApiEngineSandchartEngineClearModuleData({
+    required SandchartEngine that,
+    required String id,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSandchartEngine(
+            that,
+            serializer,
+          );
+          sse_encode_String(id, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 2,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_u_64,
+          decodeErrorData: sse_decode_bridge_error,
+        ),
+        constMeta: kCrateApiEngineSandchartEngineClearModuleDataConstMeta,
+        argValues: [that, id],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiEngineSandchartEngineClearModuleDataConstMeta =>
+      const TaskConstMeta(
+        debugName: "SandchartEngine_clear_module_data",
+        argNames: ["that", "id"],
+      );
+
+  @override
+  Future<void> crateApiEngineSandchartEngineDeleteAlert({
+    required SandchartEngine that,
+    required String id,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSandchartEngine(
+            that,
+            serializer,
+          );
+          sse_encode_String(id, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 3,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_bridge_error,
+        ),
+        constMeta: kCrateApiEngineSandchartEngineDeleteAlertConstMeta,
+        argValues: [that, id],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiEngineSandchartEngineDeleteAlertConstMeta =>
+      const TaskConstMeta(
+        debugName: "SandchartEngine_delete_alert",
+        argNames: ["that", "id"],
+      );
+
+  @override
+  Future<LastChartDto> crateApiEngineSandchartEngineLastChart({
+    required SandchartEngine that,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSandchartEngine(
+            that,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 4,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_last_chart_dto,
+          decodeErrorData: sse_decode_bridge_error,
+        ),
+        constMeta: kCrateApiEngineSandchartEngineLastChartConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiEngineSandchartEngineLastChartConstMeta =>
+      const TaskConstMeta(
+        debugName: "SandchartEngine_last_chart",
+        argNames: ["that"],
+      );
+
+  @override
+  Future<List<AlertDto>> crateApiEngineSandchartEngineListAlerts({
+    required SandchartEngine that,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSandchartEngine(
+            that,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 5,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_alert_dto,
+          decodeErrorData: sse_decode_bridge_error,
+        ),
+        constMeta: kCrateApiEngineSandchartEngineListAlertsConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiEngineSandchartEngineListAlertsConstMeta =>
+      const TaskConstMeta(
+        debugName: "SandchartEngine_list_alerts",
+        argNames: ["that"],
+      );
+
+  @override
   Future<ChartPageDto> crateApiEngineSandchartEngineLoadChart({
     required SandchartEngine that,
     required String source,
@@ -198,7 +432,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 2,
+            funcId: 6,
             port: port_,
           );
         },
@@ -220,6 +454,42 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
+  Future<List<ModuleDto>> crateApiEngineSandchartEngineModules({
+    required SandchartEngine that,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSandchartEngine(
+            that,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 7,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_module_dto,
+          decodeErrorData: sse_decode_bridge_error,
+        ),
+        constMeta: kCrateApiEngineSandchartEngineModulesConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiEngineSandchartEngineModulesConstMeta =>
+      const TaskConstMeta(
+        debugName: "SandchartEngine_modules",
+        argNames: ["that"],
+      );
+
+  @override
   Future<SandchartEngine> crateApiEngineSandchartEngineOpen({
     required String dataDir,
     String? cacheDir,
@@ -233,7 +503,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 3,
+            funcId: 8,
             port: port_,
           );
         },
@@ -256,6 +526,44 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
+  Future<AlertDto> crateApiEngineSandchartEngineRearmAlert({
+    required SandchartEngine that,
+    required String id,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSandchartEngine(
+            that,
+            serializer,
+          );
+          sse_encode_String(id, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 9,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_alert_dto,
+          decodeErrorData: sse_decode_bridge_error,
+        ),
+        constMeta: kCrateApiEngineSandchartEngineRearmAlertConstMeta,
+        argValues: [that, id],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiEngineSandchartEngineRearmAlertConstMeta =>
+      const TaskConstMeta(
+        debugName: "SandchartEngine_rearm_alert",
+        argNames: ["that", "id"],
+      );
+
+  @override
   Future<List<InstrumentDto>> crateApiEngineSandchartEngineSearch({
     required SandchartEngine that,
     required String query,
@@ -274,7 +582,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 4,
+            funcId: 10,
             port: port_,
           );
         },
@@ -296,6 +604,238 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
+  Future<AlertDto> crateApiEngineSandchartEngineSetAlert({
+    required SandchartEngine that,
+    required NewAlertDto alert,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSandchartEngine(
+            that,
+            serializer,
+          );
+          sse_encode_box_autoadd_new_alert_dto(alert, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 11,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_alert_dto,
+          decodeErrorData: sse_decode_bridge_error,
+        ),
+        constMeta: kCrateApiEngineSandchartEngineSetAlertConstMeta,
+        argValues: [that, alert],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiEngineSandchartEngineSetAlertConstMeta =>
+      const TaskConstMeta(
+        debugName: "SandchartEngine_set_alert",
+        argNames: ["that", "alert"],
+      );
+
+  @override
+  Future<void> crateApiEngineSandchartEngineSetLastChart({
+    required SandchartEngine that,
+    required String instrument,
+    required String timeframe,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSandchartEngine(
+            that,
+            serializer,
+          );
+          sse_encode_String(instrument, serializer);
+          sse_encode_String(timeframe, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 12,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_bridge_error,
+        ),
+        constMeta: kCrateApiEngineSandchartEngineSetLastChartConstMeta,
+        argValues: [that, instrument, timeframe],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiEngineSandchartEngineSetLastChartConstMeta =>
+      const TaskConstMeta(
+        debugName: "SandchartEngine_set_last_chart",
+        argNames: ["that", "instrument", "timeframe"],
+      );
+
+  @override
+  Future<void> crateApiEngineSandchartEngineSetModuleEnabled({
+    required SandchartEngine that,
+    required String id,
+    required bool enabled,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSandchartEngine(
+            that,
+            serializer,
+          );
+          sse_encode_String(id, serializer);
+          sse_encode_bool(enabled, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 13,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_bridge_error,
+        ),
+        constMeta: kCrateApiEngineSandchartEngineSetModuleEnabledConstMeta,
+        argValues: [that, id, enabled],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiEngineSandchartEngineSetModuleEnabledConstMeta =>
+      const TaskConstMeta(
+        debugName: "SandchartEngine_set_module_enabled",
+        argNames: ["that", "id", "enabled"],
+      );
+
+  @override
+  Future<void> crateApiEngineSandchartEngineSetSetting({
+    required SandchartEngine that,
+    required String key,
+    required String valueJson,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSandchartEngine(
+            that,
+            serializer,
+          );
+          sse_encode_String(key, serializer);
+          sse_encode_String(valueJson, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 14,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_bridge_error,
+        ),
+        constMeta: kCrateApiEngineSandchartEngineSetSettingConstMeta,
+        argValues: [that, key, valueJson],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiEngineSandchartEngineSetSettingConstMeta =>
+      const TaskConstMeta(
+        debugName: "SandchartEngine_set_setting",
+        argNames: ["that", "key", "valueJson"],
+      );
+
+  @override
+  Future<void> crateApiEngineSandchartEngineSetWatchlist({
+    required SandchartEngine that,
+    required List<InstrumentKeyDto> items,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSandchartEngine(
+            that,
+            serializer,
+          );
+          sse_encode_list_instrument_key_dto(items, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 15,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_bridge_error,
+        ),
+        constMeta: kCrateApiEngineSandchartEngineSetWatchlistConstMeta,
+        argValues: [that, items],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiEngineSandchartEngineSetWatchlistConstMeta =>
+      const TaskConstMeta(
+        debugName: "SandchartEngine_set_watchlist",
+        argNames: ["that", "items"],
+      );
+
+  @override
+  Future<List<SettingDto>> crateApiEngineSandchartEngineSettings({
+    required SandchartEngine that,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSandchartEngine(
+            that,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 16,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_setting_dto,
+          decodeErrorData: sse_decode_bridge_error,
+        ),
+        constMeta: kCrateApiEngineSandchartEngineSettingsConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiEngineSandchartEngineSettingsConstMeta =>
+      const TaskConstMeta(
+        debugName: "SandchartEngine_settings",
+        argNames: ["that"],
+      );
+
+  @override
   Future<int> crateApiEngineSandchartEngineSyncInstruments({
     required SandchartEngine that,
     required String source,
@@ -312,7 +852,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 5,
+            funcId: 17,
             port: port_,
           );
         },
@@ -334,6 +874,47 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
+  Stream<AlertEventDto> crateApiEngineSandchartEngineWatchAlerts({
+    required SandchartEngine that,
+  }) {
+    final sink = RustStreamSink<AlertEventDto>();
+    unawaited(
+      handler.executeNormal(
+        NormalTask(
+          callFfi: (port_) {
+            final serializer = SseSerializer(generalizedFrbRustBinding);
+            sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSandchartEngine(
+              that,
+              serializer,
+            );
+            sse_encode_StreamSink_alert_event_dto_Sse(sink, serializer);
+            pdeCallFfi(
+              generalizedFrbRustBinding,
+              serializer,
+              funcId: 18,
+              port: port_,
+            );
+          },
+          codec: SseCodec(
+            decodeSuccessData: sse_decode_unit,
+            decodeErrorData: null,
+          ),
+          constMeta: kCrateApiEngineSandchartEngineWatchAlertsConstMeta,
+          argValues: [that, sink],
+          apiImpl: this,
+        ),
+      ),
+    );
+    return sink.stream;
+  }
+
+  TaskConstMeta get kCrateApiEngineSandchartEngineWatchAlertsConstMeta =>
+      const TaskConstMeta(
+        debugName: "SandchartEngine_watch_alerts",
+        argNames: ["that", "sink"],
+      );
+
+  @override
   Stream<ConnectionDto> crateApiEngineSandchartEngineWatchConnection({
     required SandchartEngine that,
   }) {
@@ -351,7 +932,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
             pdeCallFfi(
               generalizedFrbRustBinding,
               serializer,
-              funcId: 6,
+              funcId: 19,
               port: port_,
             );
           },
@@ -375,12 +956,172 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
+  Stream<LiveEventDto> crateApiEngineSandchartEngineWatchLive({
+    required SandchartEngine that,
+    required String source,
+    required String symbol,
+    required String timeframe,
+  }) {
+    final sink = RustStreamSink<LiveEventDto>();
+    unawaited(
+      handler.executeNormal(
+        NormalTask(
+          callFfi: (port_) {
+            final serializer = SseSerializer(generalizedFrbRustBinding);
+            sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSandchartEngine(
+              that,
+              serializer,
+            );
+            sse_encode_String(source, serializer);
+            sse_encode_String(symbol, serializer);
+            sse_encode_String(timeframe, serializer);
+            sse_encode_StreamSink_live_event_dto_Sse(sink, serializer);
+            pdeCallFfi(
+              generalizedFrbRustBinding,
+              serializer,
+              funcId: 20,
+              port: port_,
+            );
+          },
+          codec: SseCodec(
+            decodeSuccessData: sse_decode_unit,
+            decodeErrorData: sse_decode_bridge_error,
+          ),
+          constMeta: kCrateApiEngineSandchartEngineWatchLiveConstMeta,
+          argValues: [that, source, symbol, timeframe, sink],
+          apiImpl: this,
+        ),
+      ),
+    );
+    return sink.stream;
+  }
+
+  TaskConstMeta get kCrateApiEngineSandchartEngineWatchLiveConstMeta =>
+      const TaskConstMeta(
+        debugName: "SandchartEngine_watch_live",
+        argNames: ["that", "source", "symbol", "timeframe", "sink"],
+      );
+
+  @override
+  Stream<List<SettingDto>> crateApiEngineSandchartEngineWatchSettings({
+    required SandchartEngine that,
+  }) {
+    final sink = RustStreamSink<List<SettingDto>>();
+    unawaited(
+      handler.executeNormal(
+        NormalTask(
+          callFfi: (port_) {
+            final serializer = SseSerializer(generalizedFrbRustBinding);
+            sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSandchartEngine(
+              that,
+              serializer,
+            );
+            sse_encode_StreamSink_list_setting_dto_Sse(sink, serializer);
+            pdeCallFfi(
+              generalizedFrbRustBinding,
+              serializer,
+              funcId: 21,
+              port: port_,
+            );
+          },
+          codec: SseCodec(
+            decodeSuccessData: sse_decode_unit,
+            decodeErrorData: null,
+          ),
+          constMeta: kCrateApiEngineSandchartEngineWatchSettingsConstMeta,
+          argValues: [that, sink],
+          apiImpl: this,
+        ),
+      ),
+    );
+    return sink.stream;
+  }
+
+  TaskConstMeta get kCrateApiEngineSandchartEngineWatchSettingsConstMeta =>
+      const TaskConstMeta(
+        debugName: "SandchartEngine_watch_settings",
+        argNames: ["that", "sink"],
+      );
+
+  @override
+  Future<List<WatchlistItemDto>> crateApiEngineSandchartEngineWatchlist({
+    required SandchartEngine that,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSandchartEngine(
+            that,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 22,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_watchlist_item_dto,
+          decodeErrorData: sse_decode_bridge_error,
+        ),
+        constMeta: kCrateApiEngineSandchartEngineWatchlistConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiEngineSandchartEngineWatchlistConstMeta =>
+      const TaskConstMeta(
+        debugName: "SandchartEngine_watchlist",
+        argNames: ["that"],
+      );
+
+  @override
+  Future<List<QuoteDto>> crateApiEngineSandchartEngineWatchlistQuotes({
+    required SandchartEngine that,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSandchartEngine(
+            that,
+            serializer,
+          );
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 23,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_quote_dto,
+          decodeErrorData: sse_decode_bridge_error,
+        ),
+        constMeta: kCrateApiEngineSandchartEngineWatchlistQuotesConstMeta,
+        argValues: [that],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiEngineSandchartEngineWatchlistQuotesConstMeta =>
+      const TaskConstMeta(
+        debugName: "SandchartEngine_watchlist_quotes",
+        argNames: ["that"],
+      );
+
+  @override
   String crateApiMetaBridgeVersion() {
     return handler.executeSync(
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 7)!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 24)!;
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_String,
@@ -402,7 +1143,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 8)!;
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 25)!;
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_String,
@@ -427,7 +1168,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 9,
+            funcId: 26,
             port: port_,
           );
         },
@@ -487,7 +1228,31 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  RustStreamSink<AlertEventDto> dco_decode_StreamSink_alert_event_dto_Sse(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    throw UnimplementedError();
+  }
+
+  @protected
   RustStreamSink<ConnectionDto> dco_decode_StreamSink_connection_dto_Sse(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    throw UnimplementedError();
+  }
+
+  @protected
+  RustStreamSink<List<SettingDto>> dco_decode_StreamSink_list_setting_dto_Sse(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    throw UnimplementedError();
+  }
+
+  @protected
+  RustStreamSink<LiveEventDto> dco_decode_StreamSink_live_event_dto_Sse(
     dynamic raw,
   ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
@@ -501,15 +1266,80 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  AlertDirectionDto dco_decode_alert_direction_dto(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return AlertDirectionDto.values[raw as int];
+  }
+
+  @protected
+  AlertDto dco_decode_alert_dto(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 10)
+      throw Exception('unexpected arr length: expect 10 but see ${arr.length}');
+    return AlertDto(
+      id: dco_decode_String(arr[0]),
+      source: dco_decode_String(arr[1]),
+      symbol: dco_decode_String(arr[2]),
+      priceScale: dco_decode_u_8(arr[3]),
+      kind: dco_decode_alert_kind_dto(arr[4]),
+      direction: dco_decode_alert_direction_dto(arr[5]),
+      active: dco_decode_bool(arr[6]),
+      createdAt: dco_decode_i_64(arr[7]),
+      triggeredAt: dco_decode_opt_box_autoadd_i_64(arr[8]),
+      triggeredPrice: dco_decode_opt_box_autoadd_i_64(arr[9]),
+    );
+  }
+
+  @protected
+  AlertEventDto dco_decode_alert_event_dto(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 1)
+      throw Exception('unexpected arr length: expect 1 but see ${arr.length}');
+    return AlertEventDto(fired: dco_decode_opt_box_autoadd_alert_dto(arr[0]));
+  }
+
+  @protected
+  AlertKindDto dco_decode_alert_kind_dto(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return AlertKindDto(
+      price: dco_decode_opt_box_autoadd_i_64(arr[0]),
+      drawingId: dco_decode_opt_String(arr[1]),
+    );
+  }
+
+  @protected
   bool dco_decode_bool(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw as bool;
   }
 
   @protected
+  AlertDto dco_decode_box_autoadd_alert_dto(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_alert_dto(raw);
+  }
+
+  @protected
   PlatformInt64 dco_decode_box_autoadd_i_64(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return dco_decode_i_64(raw);
+  }
+
+  @protected
+  InstrumentDto dco_decode_box_autoadd_instrument_dto(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_instrument_dto(raw);
+  }
+
+  @protected
+  NewAlertDto dco_decode_box_autoadd_new_alert_dto(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_new_alert_dto(raw);
   }
 
   @protected
@@ -568,6 +1398,27 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  HostDto dco_decode_host_dto(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    return HostDto(
+      scheme: dco_decode_String(arr[0]),
+      name: dco_decode_String(arr[1]),
+      port: dco_decode_u_16(arr[2]),
+      role: dco_decode_host_role_dto(arr[3]),
+      purpose: dco_decode_String(arr[4]),
+    );
+  }
+
+  @protected
+  HostRoleDto dco_decode_host_role_dto(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return HostRoleDto.values[raw as int];
+  }
+
+  @protected
   int dco_decode_i_32(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw as int;
@@ -596,9 +1447,40 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  InstrumentKeyDto dco_decode_instrument_key_dto(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return InstrumentKeyDto(
+      source: dco_decode_String(arr[0]),
+      symbol: dco_decode_String(arr[1]),
+    );
+  }
+
+  @protected
+  LastChartDto dco_decode_last_chart_dto(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return LastChartDto(
+      instrument: dco_decode_String(arr[0]),
+      timeframe: dco_decode_String(arr[1]),
+      restore: dco_decode_bool(arr[2]),
+    );
+  }
+
+  @protected
   List<String> dco_decode_list_String(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>).map(dco_decode_String).toList();
+  }
+
+  @protected
+  List<AlertDto> dco_decode_list_alert_dto(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_alert_dto).toList();
   }
 
   @protected
@@ -608,9 +1490,27 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<HostDto> dco_decode_list_host_dto(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_host_dto).toList();
+  }
+
+  @protected
   List<InstrumentDto> dco_decode_list_instrument_dto(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>).map(dco_decode_instrument_dto).toList();
+  }
+
+  @protected
+  List<InstrumentKeyDto> dco_decode_list_instrument_key_dto(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_instrument_key_dto).toList();
+  }
+
+  @protected
+  List<ModuleDto> dco_decode_list_module_dto(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_module_dto).toList();
   }
 
   @protected
@@ -620,9 +1520,91 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<QuoteDto> dco_decode_list_quote_dto(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_quote_dto).toList();
+  }
+
+  @protected
+  List<SettingDto> dco_decode_list_setting_dto(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_setting_dto).toList();
+  }
+
+  @protected
+  List<WatchlistItemDto> dco_decode_list_watchlist_item_dto(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_watchlist_item_dto).toList();
+  }
+
+  @protected
+  LiveEventDto dco_decode_live_event_dto(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return LiveEventDto(
+      kind: dco_decode_live_event_kind(arr[0]),
+      candles: dco_decode_list_candle_dto(arr[1]),
+      closed: dco_decode_bool(arr[2]),
+      reset: dco_decode_bool(arr[3]),
+    );
+  }
+
+  @protected
+  LiveEventKind dco_decode_live_event_kind(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return LiveEventKind.values[raw as int];
+  }
+
+  @protected
+  ModuleDto dco_decode_module_dto(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 6)
+      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
+    return ModuleDto(
+      id: dco_decode_String(arr[0]),
+      switchKind: dco_decode_module_switch_dto(arr[1]),
+      enabled: dco_decode_bool(arr[2]),
+      candles: dco_decode_u_64(arr[3]),
+      hosts: dco_decode_list_host_dto(arr[4]),
+      sources: dco_decode_list_String(arr[5]),
+    );
+  }
+
+  @protected
+  ModuleSwitchDto dco_decode_module_switch_dto(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return ModuleSwitchDto.values[raw as int];
+  }
+
+  @protected
+  NewAlertDto dco_decode_new_alert_dto(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 6)
+      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
+    return NewAlertDto(
+      id: dco_decode_String(arr[0]),
+      source: dco_decode_String(arr[1]),
+      symbol: dco_decode_String(arr[2]),
+      priceScale: dco_decode_u_8(arr[3]),
+      kind: dco_decode_alert_kind_dto(arr[4]),
+      direction: dco_decode_alert_direction_dto(arr[5]),
+    );
+  }
+
+  @protected
   String? dco_decode_opt_String(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw == null ? null : dco_decode_String(raw);
+  }
+
+  @protected
+  AlertDto? dco_decode_opt_box_autoadd_alert_dto(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_alert_dto(raw);
   }
 
   @protected
@@ -632,9 +1614,53 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  InstrumentDto? dco_decode_opt_box_autoadd_instrument_dto(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_instrument_dto(raw);
+  }
+
+  @protected
+  QuoteDto dco_decode_quote_dto(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return QuoteDto(
+      source: dco_decode_String(arr[0]),
+      symbol: dco_decode_String(arr[1]),
+      last: dco_decode_i_64(arr[2]),
+      changeBp: dco_decode_i_32(arr[3]),
+    );
+  }
+
+  @protected
+  SettingDto dco_decode_setting_dto(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return SettingDto(
+      key: dco_decode_String(arr[0]),
+      valueJson: dco_decode_String(arr[1]),
+    );
+  }
+
+  @protected
+  int dco_decode_u_16(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw as int;
+  }
+
+  @protected
   int dco_decode_u_32(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw as int;
+  }
+
+  @protected
+  BigInt dco_decode_u_64(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dcoDecodeU64(raw);
   }
 
   @protected
@@ -653,6 +1679,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   BigInt dco_decode_usize(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return dcoDecodeU64(raw);
+  }
+
+  @protected
+  WatchlistItemDto dco_decode_watchlist_item_dto(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return WatchlistItemDto(
+      source: dco_decode_String(arr[0]),
+      symbol: dco_decode_String(arr[1]),
+      instrument: dco_decode_opt_box_autoadd_instrument_dto(arr[2]),
+    );
   }
 
   @protected
@@ -699,7 +1738,31 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  RustStreamSink<AlertEventDto> sse_decode_StreamSink_alert_event_dto_Sse(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    throw UnimplementedError('Unreachable ()');
+  }
+
+  @protected
   RustStreamSink<ConnectionDto> sse_decode_StreamSink_connection_dto_Sse(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    throw UnimplementedError('Unreachable ()');
+  }
+
+  @protected
+  RustStreamSink<List<SettingDto>> sse_decode_StreamSink_list_setting_dto_Sse(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    throw UnimplementedError('Unreachable ()');
+  }
+
+  @protected
+  RustStreamSink<LiveEventDto> sse_decode_StreamSink_live_event_dto_Sse(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
@@ -714,15 +1777,88 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  AlertDirectionDto sse_decode_alert_direction_dto(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return AlertDirectionDto.values[inner];
+  }
+
+  @protected
+  AlertDto sse_decode_alert_dto(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_id = sse_decode_String(deserializer);
+    var var_source = sse_decode_String(deserializer);
+    var var_symbol = sse_decode_String(deserializer);
+    var var_priceScale = sse_decode_u_8(deserializer);
+    var var_kind = sse_decode_alert_kind_dto(deserializer);
+    var var_direction = sse_decode_alert_direction_dto(deserializer);
+    var var_active = sse_decode_bool(deserializer);
+    var var_createdAt = sse_decode_i_64(deserializer);
+    var var_triggeredAt = sse_decode_opt_box_autoadd_i_64(deserializer);
+    var var_triggeredPrice = sse_decode_opt_box_autoadd_i_64(deserializer);
+    return AlertDto(
+      id: var_id,
+      source: var_source,
+      symbol: var_symbol,
+      priceScale: var_priceScale,
+      kind: var_kind,
+      direction: var_direction,
+      active: var_active,
+      createdAt: var_createdAt,
+      triggeredAt: var_triggeredAt,
+      triggeredPrice: var_triggeredPrice,
+    );
+  }
+
+  @protected
+  AlertEventDto sse_decode_alert_event_dto(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_fired = sse_decode_opt_box_autoadd_alert_dto(deserializer);
+    return AlertEventDto(fired: var_fired);
+  }
+
+  @protected
+  AlertKindDto sse_decode_alert_kind_dto(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_price = sse_decode_opt_box_autoadd_i_64(deserializer);
+    var var_drawingId = sse_decode_opt_String(deserializer);
+    return AlertKindDto(price: var_price, drawingId: var_drawingId);
+  }
+
+  @protected
   bool sse_decode_bool(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return deserializer.buffer.getUint8() != 0;
   }
 
   @protected
+  AlertDto sse_decode_box_autoadd_alert_dto(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_alert_dto(deserializer));
+  }
+
+  @protected
   PlatformInt64 sse_decode_box_autoadd_i_64(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return (sse_decode_i_64(deserializer));
+  }
+
+  @protected
+  InstrumentDto sse_decode_box_autoadd_instrument_dto(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_instrument_dto(deserializer));
+  }
+
+  @protected
+  NewAlertDto sse_decode_box_autoadd_new_alert_dto(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_new_alert_dto(deserializer));
   }
 
   @protected
@@ -784,6 +1920,30 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  HostDto sse_decode_host_dto(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_scheme = sse_decode_String(deserializer);
+    var var_name = sse_decode_String(deserializer);
+    var var_port = sse_decode_u_16(deserializer);
+    var var_role = sse_decode_host_role_dto(deserializer);
+    var var_purpose = sse_decode_String(deserializer);
+    return HostDto(
+      scheme: var_scheme,
+      name: var_name,
+      port: var_port,
+      role: var_role,
+      purpose: var_purpose,
+    );
+  }
+
+  @protected
+  HostRoleDto sse_decode_host_role_dto(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return HostRoleDto.values[inner];
+  }
+
+  @protected
   int sse_decode_i_32(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return deserializer.buffer.getInt32();
@@ -815,6 +1975,27 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  InstrumentKeyDto sse_decode_instrument_key_dto(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_source = sse_decode_String(deserializer);
+    var var_symbol = sse_decode_String(deserializer);
+    return InstrumentKeyDto(source: var_source, symbol: var_symbol);
+  }
+
+  @protected
+  LastChartDto sse_decode_last_chart_dto(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_instrument = sse_decode_String(deserializer);
+    var var_timeframe = sse_decode_String(deserializer);
+    var var_restore = sse_decode_bool(deserializer);
+    return LastChartDto(
+      instrument: var_instrument,
+      timeframe: var_timeframe,
+      restore: var_restore,
+    );
+  }
+
+  @protected
   List<String> sse_decode_list_String(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
@@ -827,6 +2008,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<AlertDto> sse_decode_list_alert_dto(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <AlertDto>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_alert_dto(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
   List<CandleDto> sse_decode_list_candle_dto(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
@@ -834,6 +2027,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var ans_ = <CandleDto>[];
     for (var idx_ = 0; idx_ < len_; ++idx_) {
       ans_.add(sse_decode_candle_dto(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<HostDto> sse_decode_list_host_dto(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <HostDto>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_host_dto(deserializer));
     }
     return ans_;
   }
@@ -853,10 +2058,141 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<InstrumentKeyDto> sse_decode_list_instrument_key_dto(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <InstrumentKeyDto>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_instrument_key_dto(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<ModuleDto> sse_decode_list_module_dto(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <ModuleDto>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_module_dto(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
   Uint8List sse_decode_list_prim_u_8_strict(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var len_ = sse_decode_i_32(deserializer);
     return deserializer.buffer.getUint8List(len_);
+  }
+
+  @protected
+  List<QuoteDto> sse_decode_list_quote_dto(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <QuoteDto>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_quote_dto(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<SettingDto> sse_decode_list_setting_dto(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <SettingDto>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_setting_dto(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<WatchlistItemDto> sse_decode_list_watchlist_item_dto(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <WatchlistItemDto>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_watchlist_item_dto(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  LiveEventDto sse_decode_live_event_dto(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_kind = sse_decode_live_event_kind(deserializer);
+    var var_candles = sse_decode_list_candle_dto(deserializer);
+    var var_closed = sse_decode_bool(deserializer);
+    var var_reset = sse_decode_bool(deserializer);
+    return LiveEventDto(
+      kind: var_kind,
+      candles: var_candles,
+      closed: var_closed,
+      reset: var_reset,
+    );
+  }
+
+  @protected
+  LiveEventKind sse_decode_live_event_kind(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return LiveEventKind.values[inner];
+  }
+
+  @protected
+  ModuleDto sse_decode_module_dto(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_id = sse_decode_String(deserializer);
+    var var_switchKind = sse_decode_module_switch_dto(deserializer);
+    var var_enabled = sse_decode_bool(deserializer);
+    var var_candles = sse_decode_u_64(deserializer);
+    var var_hosts = sse_decode_list_host_dto(deserializer);
+    var var_sources = sse_decode_list_String(deserializer);
+    return ModuleDto(
+      id: var_id,
+      switchKind: var_switchKind,
+      enabled: var_enabled,
+      candles: var_candles,
+      hosts: var_hosts,
+      sources: var_sources,
+    );
+  }
+
+  @protected
+  ModuleSwitchDto sse_decode_module_switch_dto(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return ModuleSwitchDto.values[inner];
+  }
+
+  @protected
+  NewAlertDto sse_decode_new_alert_dto(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_id = sse_decode_String(deserializer);
+    var var_source = sse_decode_String(deserializer);
+    var var_symbol = sse_decode_String(deserializer);
+    var var_priceScale = sse_decode_u_8(deserializer);
+    var var_kind = sse_decode_alert_kind_dto(deserializer);
+    var var_direction = sse_decode_alert_direction_dto(deserializer);
+    return NewAlertDto(
+      id: var_id,
+      source: var_source,
+      symbol: var_symbol,
+      priceScale: var_priceScale,
+      kind: var_kind,
+      direction: var_direction,
+    );
   }
 
   @protected
@@ -865,6 +2201,17 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
     if (sse_decode_bool(deserializer)) {
       return (sse_decode_String(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  AlertDto? sse_decode_opt_box_autoadd_alert_dto(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_alert_dto(deserializer));
     } else {
       return null;
     }
@@ -882,9 +2229,57 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  InstrumentDto? sse_decode_opt_box_autoadd_instrument_dto(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_instrument_dto(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  QuoteDto sse_decode_quote_dto(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_source = sse_decode_String(deserializer);
+    var var_symbol = sse_decode_String(deserializer);
+    var var_last = sse_decode_i_64(deserializer);
+    var var_changeBp = sse_decode_i_32(deserializer);
+    return QuoteDto(
+      source: var_source,
+      symbol: var_symbol,
+      last: var_last,
+      changeBp: var_changeBp,
+    );
+  }
+
+  @protected
+  SettingDto sse_decode_setting_dto(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_key = sse_decode_String(deserializer);
+    var var_valueJson = sse_decode_String(deserializer);
+    return SettingDto(key: var_key, valueJson: var_valueJson);
+  }
+
+  @protected
+  int sse_decode_u_16(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return deserializer.buffer.getUint16();
+  }
+
+  @protected
   int sse_decode_u_32(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return deserializer.buffer.getUint32();
+  }
+
+  @protected
+  BigInt sse_decode_u_64(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return deserializer.buffer.getBigUint64();
   }
 
   @protected
@@ -902,6 +2297,21 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   BigInt sse_decode_usize(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return deserializer.buffer.getBigUint64();
+  }
+
+  @protected
+  WatchlistItemDto sse_decode_watchlist_item_dto(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_source = sse_decode_String(deserializer);
+    var var_symbol = sse_decode_String(deserializer);
+    var var_instrument = sse_decode_opt_box_autoadd_instrument_dto(
+      deserializer,
+    );
+    return WatchlistItemDto(
+      source: var_source,
+      symbol: var_symbol,
+      instrument: var_instrument,
+    );
   }
 
   @protected
@@ -953,6 +2363,23 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_StreamSink_alert_event_dto_Sse(
+    RustStreamSink<AlertEventDto> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(
+      self.setupAndSerialize(
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_alert_event_dto,
+          decodeErrorData: sse_decode_AnyhowException,
+        ),
+      ),
+      serializer,
+    );
+  }
+
+  @protected
   void sse_encode_StreamSink_connection_dto_Sse(
     RustStreamSink<ConnectionDto> self,
     SseSerializer serializer,
@@ -970,9 +2397,83 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_StreamSink_list_setting_dto_Sse(
+    RustStreamSink<List<SettingDto>> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(
+      self.setupAndSerialize(
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_setting_dto,
+          decodeErrorData: sse_decode_AnyhowException,
+        ),
+      ),
+      serializer,
+    );
+  }
+
+  @protected
+  void sse_encode_StreamSink_live_event_dto_Sse(
+    RustStreamSink<LiveEventDto> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(
+      self.setupAndSerialize(
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_live_event_dto,
+          decodeErrorData: sse_decode_AnyhowException,
+        ),
+      ),
+      serializer,
+    );
+  }
+
+  @protected
   void sse_encode_String(String self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_list_prim_u_8_strict(utf8.encoder.convert(self), serializer);
+  }
+
+  @protected
+  void sse_encode_alert_direction_dto(
+    AlertDirectionDto self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_alert_dto(AlertDto self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.id, serializer);
+    sse_encode_String(self.source, serializer);
+    sse_encode_String(self.symbol, serializer);
+    sse_encode_u_8(self.priceScale, serializer);
+    sse_encode_alert_kind_dto(self.kind, serializer);
+    sse_encode_alert_direction_dto(self.direction, serializer);
+    sse_encode_bool(self.active, serializer);
+    sse_encode_i_64(self.createdAt, serializer);
+    sse_encode_opt_box_autoadd_i_64(self.triggeredAt, serializer);
+    sse_encode_opt_box_autoadd_i_64(self.triggeredPrice, serializer);
+  }
+
+  @protected
+  void sse_encode_alert_event_dto(
+    AlertEventDto self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_opt_box_autoadd_alert_dto(self.fired, serializer);
+  }
+
+  @protected
+  void sse_encode_alert_kind_dto(AlertKindDto self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_opt_box_autoadd_i_64(self.price, serializer);
+    sse_encode_opt_String(self.drawingId, serializer);
   }
 
   @protected
@@ -982,12 +2483,39 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_box_autoadd_alert_dto(
+    AlertDto self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_alert_dto(self, serializer);
+  }
+
+  @protected
   void sse_encode_box_autoadd_i_64(
     PlatformInt64 self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_64(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_instrument_dto(
+    InstrumentDto self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_instrument_dto(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_new_alert_dto(
+    NewAlertDto self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_new_alert_dto(self, serializer);
   }
 
   @protected
@@ -1034,6 +2562,22 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_host_dto(HostDto self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.scheme, serializer);
+    sse_encode_String(self.name, serializer);
+    sse_encode_u_16(self.port, serializer);
+    sse_encode_host_role_dto(self.role, serializer);
+    sse_encode_String(self.purpose, serializer);
+  }
+
+  @protected
+  void sse_encode_host_role_dto(HostRoleDto self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
   void sse_encode_i_32(int self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     serializer.buffer.putInt32(self);
@@ -1057,11 +2601,41 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_instrument_key_dto(
+    InstrumentKeyDto self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.source, serializer);
+    sse_encode_String(self.symbol, serializer);
+  }
+
+  @protected
+  void sse_encode_last_chart_dto(LastChartDto self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.instrument, serializer);
+    sse_encode_String(self.timeframe, serializer);
+    sse_encode_bool(self.restore, serializer);
+  }
+
+  @protected
   void sse_encode_list_String(List<String> self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
       sse_encode_String(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_alert_dto(
+    List<AlertDto> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_alert_dto(item, serializer);
     }
   }
 
@@ -1078,6 +2652,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_list_host_dto(List<HostDto> self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_host_dto(item, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_list_instrument_dto(
     List<InstrumentDto> self,
     SseSerializer serializer,
@@ -1086,6 +2669,30 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
       sse_encode_instrument_dto(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_instrument_key_dto(
+    List<InstrumentKeyDto> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_instrument_key_dto(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_module_dto(
+    List<ModuleDto> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_module_dto(item, serializer);
     }
   }
 
@@ -1100,12 +2707,110 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_list_quote_dto(
+    List<QuoteDto> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_quote_dto(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_setting_dto(
+    List<SettingDto> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_setting_dto(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_watchlist_item_dto(
+    List<WatchlistItemDto> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_watchlist_item_dto(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_live_event_dto(LiveEventDto self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_live_event_kind(self.kind, serializer);
+    sse_encode_list_candle_dto(self.candles, serializer);
+    sse_encode_bool(self.closed, serializer);
+    sse_encode_bool(self.reset, serializer);
+  }
+
+  @protected
+  void sse_encode_live_event_kind(
+    LiveEventKind self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_module_dto(ModuleDto self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.id, serializer);
+    sse_encode_module_switch_dto(self.switchKind, serializer);
+    sse_encode_bool(self.enabled, serializer);
+    sse_encode_u_64(self.candles, serializer);
+    sse_encode_list_host_dto(self.hosts, serializer);
+    sse_encode_list_String(self.sources, serializer);
+  }
+
+  @protected
+  void sse_encode_module_switch_dto(
+    ModuleSwitchDto self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_new_alert_dto(NewAlertDto self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.id, serializer);
+    sse_encode_String(self.source, serializer);
+    sse_encode_String(self.symbol, serializer);
+    sse_encode_u_8(self.priceScale, serializer);
+    sse_encode_alert_kind_dto(self.kind, serializer);
+    sse_encode_alert_direction_dto(self.direction, serializer);
+  }
+
+  @protected
   void sse_encode_opt_String(String? self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     sse_encode_bool(self != null, serializer);
     if (self != null) {
       sse_encode_String(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_alert_dto(
+    AlertDto? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_alert_dto(self, serializer);
     }
   }
 
@@ -1123,9 +2828,50 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_opt_box_autoadd_instrument_dto(
+    InstrumentDto? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_instrument_dto(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_quote_dto(QuoteDto self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.source, serializer);
+    sse_encode_String(self.symbol, serializer);
+    sse_encode_i_64(self.last, serializer);
+    sse_encode_i_32(self.changeBp, serializer);
+  }
+
+  @protected
+  void sse_encode_setting_dto(SettingDto self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.key, serializer);
+    sse_encode_String(self.valueJson, serializer);
+  }
+
+  @protected
+  void sse_encode_u_16(int self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    serializer.buffer.putUint16(self);
+  }
+
+  @protected
   void sse_encode_u_32(int self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     serializer.buffer.putUint32(self);
+  }
+
+  @protected
+  void sse_encode_u_64(BigInt self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    serializer.buffer.putBigUint64(self);
   }
 
   @protected
@@ -1143,6 +2889,17 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   void sse_encode_usize(BigInt self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     serializer.buffer.putBigUint64(self);
+  }
+
+  @protected
+  void sse_encode_watchlist_item_dto(
+    WatchlistItemDto self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.source, serializer);
+    sse_encode_String(self.symbol, serializer);
+    sse_encode_opt_box_autoadd_instrument_dto(self.instrument, serializer);
   }
 }
 
@@ -1170,6 +2927,21 @@ class SandchartEngineImpl extends RustOpaque implements SandchartEngine {
   Future<List<String>> allowedHosts() => RustLib.instance.api
       .crateApiEngineSandchartEngineAllowedHosts(that: this);
 
+  /// Deletes the cached candles of module `id`, which must be off; returns how many went.
+  Future<BigInt> clearModuleData({required String id}) => RustLib.instance.api
+      .crateApiEngineSandchartEngineClearModuleData(that: this, id: id);
+
+  Future<void> deleteAlert({required String id}) => RustLib.instance.api
+      .crateApiEngineSandchartEngineDeleteAlert(that: this, id: id);
+
+  /// The last opened chart and whether to restore it.
+  Future<LastChartDto> lastChart() =>
+      RustLib.instance.api.crateApiEngineSandchartEngineLastChart(that: this);
+
+  /// Every alert, oldest first.
+  Future<List<AlertDto>> listAlerts() =>
+      RustLib.instance.api.crateApiEngineSandchartEngineListAlerts(that: this);
+
   /// One page of candles: the newest when `before` is `None`, otherwise the page that
   /// ends just before `before` (ms). `timeframe` is a code such as `1m`, `1h` or `1d`.
   Future<ChartPageDto> loadChart({
@@ -1185,6 +2957,14 @@ class SandchartEngineImpl extends RustOpaque implements SandchartEngine {
     before: before,
   );
 
+  /// Every module in the registry's order, with its hosts and cached candle count.
+  Future<List<ModuleDto>> modules() =>
+      RustLib.instance.api.crateApiEngineSandchartEngineModules(that: this);
+
+  /// Arms a fired alert again; it fires on the next crossing from now on.
+  Future<AlertDto> rearmAlert({required String id}) => RustLib.instance.api
+      .crateApiEngineSandchartEngineRearmAlert(that: this, id: id);
+
   /// Instruments whose symbol, base or quote matches `query`, best first.
   Future<List<InstrumentDto>> search({
     required String query,
@@ -1195,12 +2975,92 @@ class SandchartEngineImpl extends RustOpaque implements SandchartEngine {
     limit: limit,
   );
 
+  /// Validates, stores and arms an alert. Refused (`InvalidInput`) for an unknown pair,
+  /// a bad id, a line alert on a missing drawing, or past the engine's caps.
+  Future<AlertDto> setAlert({required NewAlertDto alert}) => RustLib
+      .instance
+      .api
+      .crateApiEngineSandchartEngineSetAlert(that: this, alert: alert);
+
+  /// Remembers the open chart: `instrument` as `source/symbol`, `timeframe` as a code.
+  Future<void> setLastChart({
+    required String instrument,
+    required String timeframe,
+  }) => RustLib.instance.api.crateApiEngineSandchartEngineSetLastChart(
+    that: this,
+    instrument: instrument,
+    timeframe: timeframe,
+  );
+
+  /// Turns module `id` on or off at once. A module with a fixed switch is refused.
+  Future<void> setModuleEnabled({required String id, required bool enabled}) =>
+      RustLib.instance.api.crateApiEngineSandchartEngineSetModuleEnabled(
+        that: this,
+        id: id,
+        enabled: enabled,
+      );
+
+  /// Stores one setting. `value_json` must be JSON that fits the key's kind; an unknown
+  /// key, a value that does not fit and a reserved key are refused as invalid input.
+  Future<void> setSetting({required String key, required String valueJson}) =>
+      RustLib.instance.api.crateApiEngineSandchartEngineSetSetting(
+        that: this,
+        key: key,
+        valueJson: valueJson,
+      );
+
+  /// Replaces the whole watchlist with `items`, in that order. A pair listed twice
+  /// keeps its first place.
+  Future<void> setWatchlist({required List<InstrumentKeyDto> items}) => RustLib
+      .instance
+      .api
+      .crateApiEngineSandchartEngineSetWatchlist(that: this, items: items);
+
+  /// Every setting the user can see, defaults filled in, in the engine's order.
+  Future<List<SettingDto>> settings() =>
+      RustLib.instance.api.crateApiEngineSandchartEngineSettings(that: this);
+
   /// Refreshes the instrument list of `source` (for example `binance`) from the
   /// provider. Returns how many instruments are known afterwards.
   Future<int> syncInstruments({required String source}) => RustLib.instance.api
       .crateApiEngineSandchartEngineSyncInstruments(that: this, source: source);
 
+  /// Alert events until Dart cancels. A receiver that fell behind gets one event with
+  /// no `fired` for what it missed, so the list is read again.
+  Stream<AlertEventDto> watchAlerts() =>
+      RustLib.instance.api.crateApiEngineSandchartEngineWatchAlerts(that: this);
+
   /// Connection state of the live data feeds: the current state first, then every change.
   Stream<ConnectionDto> watchConnection() => RustLib.instance.api
       .crateApiEngineSandchartEngineWatchConnection(that: this);
+
+  /// Live candles of one pair and timeframe, until Dart cancels the stream.
+  ///
+  /// Errors that stop the subscription before it starts (unknown pair, module off,
+  /// too many streams) are returned; later trouble arrives as `Disconnected` and the
+  /// engine recovers by itself.
+  Stream<LiveEventDto> watchLive({
+    required String source,
+    required String symbol,
+    required String timeframe,
+  }) => RustLib.instance.api.crateApiEngineSandchartEngineWatchLive(
+    that: this,
+    source: source,
+    symbol: symbol,
+    timeframe: timeframe,
+  );
+
+  /// The settings that change, as they are written (by this app or another reader of
+  /// the database). When the reader falls behind it gets every setting again.
+  Stream<List<SettingDto>> watchSettings() => RustLib.instance.api
+      .crateApiEngineSandchartEngineWatchSettings(that: this);
+
+  /// The watchlist in its saved order.
+  Future<List<WatchlistItemDto>> watchlist() =>
+      RustLib.instance.api.crateApiEngineSandchartEngineWatchlist(that: this);
+
+  /// 24 h quotes for the watchlist: one provider call per source. Pairs without a
+  /// provider (CSV imports, a module that is off, unknown pairs) are left out.
+  Future<List<QuoteDto>> watchlistQuotes() => RustLib.instance.api
+      .crateApiEngineSandchartEngineWatchlistQuotes(that: this);
 }
