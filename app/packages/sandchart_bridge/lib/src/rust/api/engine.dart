@@ -4,9 +4,14 @@
 // ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import
 
 import '../frb_generated.dart';
+import 'alerts.dart';
+import 'chart.dart';
 import 'dto.dart';
+import 'market.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
+
+import 'settings.dart';
 
 // These functions are ignored because they are not marked as `pub`: `core`
 
@@ -16,6 +21,17 @@ abstract class SandchartEngine implements RustOpaqueInterface {
   /// host (Sandchart's "no request to an undeclared host" promise).
   Future<List<String>> allowedHosts();
 
+  /// Deletes the cached candles of module `id`, which must be off; returns how many went.
+  Future<BigInt> clearModuleData({required String id});
+
+  Future<void> deleteAlert({required String id});
+
+  /// The last opened chart and whether to restore it.
+  Future<LastChartDto> lastChart();
+
+  /// Every alert, oldest first.
+  Future<List<AlertDto>> listAlerts();
+
   /// One page of candles: the newest when `before` is `None`, otherwise the page that
   /// ends just before `before` (ms). `timeframe` is a code such as `1m`, `1h` or `1d`.
   Future<ChartPageDto> loadChart({
@@ -24,6 +40,9 @@ abstract class SandchartEngine implements RustOpaqueInterface {
     required String timeframe,
     PlatformInt64? before,
   });
+
+  /// Every module in the registry's order, with its hosts and cached candle count.
+  Future<List<ModuleDto>> modules();
 
   /// Opens (or creates) the database in `data_dir`; compiled indicators are cached in
   /// `cache_dir`. Starts the module watcher and the alert service, like the desktop shell does.
@@ -35,16 +54,69 @@ abstract class SandchartEngine implements RustOpaqueInterface {
     cacheDir: cacheDir,
   );
 
+  /// Arms a fired alert again; it fires on the next crossing from now on.
+  Future<AlertDto> rearmAlert({required String id});
+
   /// Instruments whose symbol, base or quote matches `query`, best first.
   Future<List<InstrumentDto>> search({
     required String query,
     required int limit,
   });
 
+  /// Validates, stores and arms an alert. Refused (`InvalidInput`) for an unknown pair,
+  /// a bad id, a line alert on a missing drawing, or past the engine's caps.
+  Future<AlertDto> setAlert({required NewAlertDto alert});
+
+  /// Remembers the open chart: `instrument` as `source/symbol`, `timeframe` as a code.
+  Future<void> setLastChart({
+    required String instrument,
+    required String timeframe,
+  });
+
+  /// Turns module `id` on or off at once. A module with a fixed switch is refused.
+  Future<void> setModuleEnabled({required String id, required bool enabled});
+
+  /// Stores one setting. `value_json` must be JSON that fits the key's kind; an unknown
+  /// key, a value that does not fit and a reserved key are refused as invalid input.
+  Future<void> setSetting({required String key, required String valueJson});
+
+  /// Replaces the whole watchlist with `items`, in that order. A pair listed twice
+  /// keeps its first place.
+  Future<void> setWatchlist({required List<InstrumentKeyDto> items});
+
+  /// Every setting the user can see, defaults filled in, in the engine's order.
+  Future<List<SettingDto>> settings();
+
   /// Refreshes the instrument list of `source` (for example `binance`) from the
   /// provider. Returns how many instruments are known afterwards.
   Future<int> syncInstruments({required String source});
 
+  /// Alert events until Dart cancels. A receiver that fell behind gets one event with
+  /// no `fired` for what it missed, so the list is read again.
+  Stream<AlertEventDto> watchAlerts();
+
   /// Connection state of the live data feeds: the current state first, then every change.
   Stream<ConnectionDto> watchConnection();
+
+  /// Live candles of one pair and timeframe, until Dart cancels the stream.
+  ///
+  /// Errors that stop the subscription before it starts (unknown pair, module off,
+  /// too many streams) are returned; later trouble arrives as `Disconnected` and the
+  /// engine recovers by itself.
+  Stream<LiveEventDto> watchLive({
+    required String source,
+    required String symbol,
+    required String timeframe,
+  });
+
+  /// The settings that change, as they are written (by this app or another reader of
+  /// the database). When the reader falls behind it gets every setting again.
+  Stream<List<SettingDto>> watchSettings();
+
+  /// The watchlist in its saved order.
+  Future<List<WatchlistItemDto>> watchlist();
+
+  /// 24 h quotes for the watchlist: one provider call per source. Pairs without a
+  /// provider (CSV imports, a module that is off, unknown pairs) are left out.
+  Future<List<QuoteDto>> watchlistQuotes();
 }
