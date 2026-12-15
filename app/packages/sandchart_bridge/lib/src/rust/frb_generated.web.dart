@@ -6,6 +6,7 @@
 // Static analysis wrongly picks the IO variant, thus ignore this
 // ignore_for_file: argument_type_not_assignable
 
+import 'api/chart.dart';
 import 'api/dto.dart';
 import 'api/engine.dart';
 import 'api/market.dart';
@@ -57,6 +58,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  RustStreamSink<LiveEventDto> dco_decode_StreamSink_live_event_dto_Sse(
+    dynamic raw,
+  );
+
+  @protected
   String dco_decode_String(dynamic raw);
 
   @protected
@@ -96,6 +102,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   InstrumentKeyDto dco_decode_instrument_key_dto(dynamic raw);
 
   @protected
+  LastChartDto dco_decode_last_chart_dto(dynamic raw);
+
+  @protected
   List<String> dco_decode_list_String(dynamic raw);
 
   @protected
@@ -115,6 +124,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<WatchlistItemDto> dco_decode_list_watchlist_item_dto(dynamic raw);
+
+  @protected
+  LiveEventDto dco_decode_live_event_dto(dynamic raw);
+
+  @protected
+  LiveEventKind dco_decode_live_event_kind(dynamic raw);
 
   @protected
   String? dco_decode_opt_String(dynamic raw);
@@ -170,6 +185,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  RustStreamSink<LiveEventDto> sse_decode_StreamSink_live_event_dto_Sse(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   String sse_decode_String(SseDeserializer deserializer);
 
   @protected
@@ -211,6 +231,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   InstrumentKeyDto sse_decode_instrument_key_dto(SseDeserializer deserializer);
 
   @protected
+  LastChartDto sse_decode_last_chart_dto(SseDeserializer deserializer);
+
+  @protected
   List<String> sse_decode_list_String(SseDeserializer deserializer);
 
   @protected
@@ -236,6 +259,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<WatchlistItemDto> sse_decode_list_watchlist_item_dto(
     SseDeserializer deserializer,
   );
+
+  @protected
+  LiveEventDto sse_decode_live_event_dto(SseDeserializer deserializer);
+
+  @protected
+  LiveEventKind sse_decode_live_event_kind(SseDeserializer deserializer);
 
   @protected
   String? sse_decode_opt_String(SseDeserializer deserializer);
@@ -300,6 +329,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_StreamSink_live_event_dto_Sse(
+    RustStreamSink<LiveEventDto> self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_String(String self, SseSerializer serializer);
 
   @protected
@@ -351,6 +386,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_last_chart_dto(LastChartDto self, SseSerializer serializer);
+
+  @protected
   void sse_encode_list_String(List<String> self, SseSerializer serializer);
 
   @protected
@@ -385,6 +423,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
     List<WatchlistItemDto> self,
     SseSerializer serializer,
   );
+
+  @protected
+  void sse_encode_live_event_dto(LiveEventDto self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_live_event_kind(LiveEventKind self, SseSerializer serializer);
 
   @protected
   void sse_encode_opt_String(String? self, SseSerializer serializer);
