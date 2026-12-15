@@ -1,40 +1,358 @@
 {
   "@@locale": "en",
   "appTitle": "Sandchart",
-  "@appTitle": {"description": "App name, shown by the OS task switcher."},
-
+  "@appTitle": {
+    "description": "App name, shown by the OS task switcher."
+  },
   "navChart": "Chart",
-  "@navChart": {"description": "Bottom bar / rail destination: the chart tab."},
+  "@navChart": {
+    "description": "Bottom bar / rail destination: the chart tab."
+  },
   "navWatchlist": "Watchlist",
-  "@navWatchlist": {"description": "Bottom bar / rail destination: the watchlist tab."},
+  "@navWatchlist": {
+    "description": "Bottom bar / rail destination: the watchlist tab."
+  },
   "navAlerts": "Alerts",
-  "@navAlerts": {"description": "Bottom bar / rail destination: the alerts tab."},
+  "@navAlerts": {
+    "description": "Bottom bar / rail destination: the alerts tab."
+  },
   "navSettings": "Settings",
-  "@navSettings": {"description": "Bottom bar / rail destination: the settings tab."},
-
+  "@navSettings": {
+    "description": "Bottom bar / rail destination: the settings tab."
+  },
   "commonErrorTitle": "Something went wrong",
-  "@commonErrorTitle": {"description": "Title of the shared error view."},
+  "@commonErrorTitle": {
+    "description": "Title of the shared error view."
+  },
   "commonRetry": "Try again",
-  "@commonRetry": {"description": "Button that repeats a failed action."},
+  "@commonRetry": {
+    "description": "Button that repeats a failed action."
+  },
   "commonComingSoon": "Arrives in {milestone}",
   "@commonComingSoon": {
     "description": "Placeholder for a screen a later milestone builds.",
-    "placeholders": {"milestone": {"type": "String", "example": "M8"}}
+    "placeholders": {
+      "milestone": {
+        "type": "String",
+        "example": "M8"
+      }
+    }
+  },
+  "settingsTitle": "Settings",
+  "@settingsTitle": {
+    "description": "Settings page title."
+  },
+  "settingsModules": "Modules and hosts",
+  "@settingsModules": {
+    "description": "Settings entry and page title: data modules and the hosts they contact."
+  },
+  "settingsAbout": "About",
+  "@settingsAbout": {
+    "description": "Settings entry and page title: versions and licence."
+  },
+  "aboutAppName": "Sandchart mobile",
+  "@aboutAppName": {
+    "description": "First row of the About page."
+  },
+  "aboutBridge": "Bridge",
+  "@aboutBridge": {
+    "description": "About row: version of the Rust bridge."
+  },
+  "aboutCore": "Sandchart core",
+  "@aboutCore": {
+    "description": "About row: commit of the Sandchart core."
+  },
+  "aboutLicence": "Licence",
+  "@aboutLicence": {
+    "description": "About row: the licence of the app."
+  },
+  "marketSearchTitle": "Search pairs",
+  "@marketSearchTitle": {
+    "description": "Search page title and the chart's search button tooltip."
+  },
+  "marketSearchHint": "Symbol, for example BTCUSDT",
+  "@marketSearchHint": {
+    "description": "Hint in the pair search field."
+  },
+  "marketSearchPrompt": "Type a symbol to find a pair",
+  "@marketSearchPrompt": {
+    "description": "Search page before anything is typed."
+  },
+  "marketSearchClear": "Clear",
+  "@marketSearchClear": {
+    "description": "Button that clears the search field."
+  },
+  "marketSearchSyncing": "Updating the pair list…",
+  "@marketSearchSyncing": {
+    "description": "Shown while the pair list downloads from the exchange."
+  },
+  "marketSearchSyncFailed": "The pair list could not be updated. Showing saved pairs.",
+  "@marketSearchSyncFailed": {
+    "description": "Shown when the pair list download failed."
+  },
+  "marketWatchlistTitle": "Watchlist",
+  "@marketWatchlistTitle": {
+    "description": "Watchlist page title and pane header."
+  },
+  "marketWatchlistEmptyTitle": "Your watchlist is empty",
+  "@marketWatchlistEmptyTitle": {
+    "description": "Watchlist with no pairs: title."
+  },
+  "marketWatchlistEmptyMessage": "Add pairs to follow their price and 24 h change.",
+  "@marketWatchlistEmptyMessage": {
+    "description": "Watchlist with no pairs: explanation."
+  },
+  "marketAddPairs": "Add pairs",
+  "@marketAddPairs": {
+    "description": "Button that opens search to add pairs to the watchlist."
+  },
+  "marketAddToWatchlist": "Add to watchlist",
+  "@marketAddToWatchlist": {
+    "description": "Star button on a search result that is not in the watchlist."
+  },
+  "marketRemoveFromWatchlist": "Remove from watchlist",
+  "@marketRemoveFromWatchlist": {
+    "description": "Star button or swipe action on a pair in the watchlist."
+  },
+  "marketReorder": "Drag to reorder",
+  "@marketReorder": {
+    "description": "Tooltip of the drag handle of a watchlist row."
+  },
+  "marketQuotesFailed": "Prices could not be updated",
+  "@marketQuotesFailed": {
+    "description": "Shown when watchlist quotes failed to load."
+  },
+  "marketEditFailed": "The watchlist could not be saved",
+  "@marketEditFailed": {
+    "description": "Shown when adding, removing or moving a pair failed."
+  },
+  "marketNoPrice": "No price",
+  "@marketNoPrice": {
+    "description": "Watchlist row of a pair without a quote (screen readers)."
+  },
+  "marketErrorProvider": "The exchange could not be reached. Check your connection.",
+  "@marketErrorProvider": {
+    "description": "Error: the data provider failed."
+  },
+  "marketErrorModuleOff": "This data source is turned off in Settings.",
+  "@marketErrorModuleOff": {
+    "description": "Error: the module of the pair is off."
+  },
+  "marketErrorStorage": "Saved data could not be read.",
+  "@marketErrorStorage": {
+    "description": "Error: the local database failed."
+  },
+  "marketSearchNoResults": "No pairs match \"{query}\"",
+  "@marketSearchNoResults": {
+    "description": "Search with no result.",
+    "placeholders": {
+      "query": {
+        "type": "String",
+        "example": "XYZ"
+      }
+    }
+  },
+  "settingsAppearance": "Appearance",
+  "@settingsAppearance": {
+    "description": "Settings section header: theme, candle colours, language."
+  },
+  "settingsTheme": "Theme",
+  "@settingsTheme": {
+    "description": "Setting title: dark or light theme."
+  },
+  "settingsThemeDark": "Dark",
+  "@settingsThemeDark": {
+    "description": "Theme choice."
+  },
+  "settingsThemeLight": "Light",
+  "@settingsThemeLight": {
+    "description": "Theme choice."
+  },
+  "settingsCandles": "Candle colours",
+  "@settingsCandles": {
+    "description": "Setting title: colour preset of rising and falling candles."
+  },
+  "settingsCandlesMono": "Mono",
+  "@settingsCandlesMono": {
+    "description": "Candle colour preset: black and grey."
+  },
+  "settingsCandlesClassic": "Classic",
+  "@settingsCandlesClassic": {
+    "description": "Candle colour preset: green and red."
+  },
+  "settingsCandlesSafe": "Colour-blind safe",
+  "@settingsCandlesSafe": {
+    "description": "Candle colour preset: blue and orange."
+  },
+  "settingsLanguage": "Language",
+  "@settingsLanguage": {
+    "description": "Setting title: app language."
+  },
+  "settingsLanguageAuto": "Device",
+  "@settingsLanguageAuto": {
+    "description": "Language choice: follow the device language."
+  },
+  "settingsModulesHint": "Data sources and the hosts they contact",
+  "@settingsModulesHint": {
+    "description": "Subtitle of the modules entry in settings."
+  },
+  "settingsSaveFailed": "The setting could not be saved",
+  "@settingsSaveFailed": {
+    "description": "Snack bar when the engine refused or failed to store a setting."
+  },
+  "commonCancel": "Cancel",
+  "@commonCancel": {
+    "description": "Dialog button that closes without doing anything."
+  },
+  "modulesIntro": "Each module is a data source. A module that is off contacts none of its hosts; its cached data stays until you clear it.",
+  "@modulesIntro": {
+    "description": "Explanation at the top of the modules page."
+  },
+  "modulesAlwaysOn": "Always on",
+  "@modulesAlwaysOn": {
+    "description": "Subtitle of a module the user cannot turn off."
+  },
+  "modulesCachedCandles": "{count, plural, =0{No cached candles} =1{1 cached candle} other{{count} cached candles}}",
+  "@modulesCachedCandles": {
+    "description": "Subtitle of a module: how many candles it keeps offline.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "modulesClearData": "Clear cached data",
+  "@modulesClearData": {
+    "description": "Button that deletes a module's cached candles."
+  },
+  "modulesClearNeedsOff": "Turn the module off to clear its data.",
+  "@modulesClearNeedsOff": {
+    "description": "Hint under the disabled clear button."
+  },
+  "modulesClearTitle": "Clear {module} data?",
+  "@modulesClearTitle": {
+    "description": "Confirmation dialog title.",
+    "placeholders": {
+      "module": {
+        "type": "String",
+        "example": "Binance"
+      }
+    }
+  },
+  "modulesClearBody": "Cached candles are deleted. Pairs, watchlist, drawings and alerts stay.",
+  "@modulesClearBody": {
+    "description": "Confirmation dialog body."
+  },
+  "modulesCleared": "{count, plural, =0{Nothing to clear} =1{1 candle deleted} other{{count} candles deleted}}",
+  "@modulesCleared": {
+    "description": "Snack bar after clearing a module's data.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "modulesActionFailed": "The module could not be changed",
+  "@modulesActionFailed": {
+    "description": "Snack bar when switching or clearing a module failed."
+  },
+  "moduleBinance": "Binance spot",
+  "@moduleBinance": {
+    "description": "Name of the Binance module."
+  },
+  "moduleUpdates": "App updates",
+  "@moduleUpdates": {
+    "description": "Name of the update-check module."
+  },
+  "hostPurposeMarketData": "Market data",
+  "@hostPurposeMarketData": {
+    "description": "What a host is contacted for."
+  },
+  "hostPurposeLiveCandles": "Live candles",
+  "@hostPurposeLiveCandles": {
+    "description": "What a host is contacted for."
+  },
+  "hostPurposeUpdateCheck": "Update check",
+  "@hostPurposeUpdateCheck": {
+    "description": "What a host is contacted for."
+  },
+  "hostPurposeUpdateFile": "Update download",
+  "@hostPurposeUpdateFile": {
+    "description": "What a host is contacted for."
+  },
+  "hostRolePrimary": "primary",
+  "@hostRolePrimary": {
+    "description": "When a host is contacted: whenever the module is on."
+  },
+  "hostRoleFallback": "fallback",
+  "@hostRoleFallback": {
+    "description": "When a host is contacted: when the primary does not work."
+  },
+  "hostRoleOnDemand": "on request",
+  "@hostRoleOnDemand": {
+    "description": "When a host is contacted: only when the user asks."
   },
 
-  "settingsTitle": "Settings",
-  "@settingsTitle": {"description": "Settings page title."},
-  "settingsModules": "Modules and hosts",
-  "@settingsModules": {"description": "Settings entry and page title: data modules and the hosts they contact."},
-  "settingsAbout": "About",
-  "@settingsAbout": {"description": "Settings entry and page title: versions and licence."},
-
-  "aboutAppName": "Sandchart mobile",
-  "@aboutAppName": {"description": "First row of the About page."},
-  "aboutBridge": "Bridge",
-  "@aboutBridge": {"description": "About row: version of the Rust bridge."},
-  "aboutCore": "Sandchart core",
-  "@aboutCore": {"description": "About row: commit of the Sandchart core."},
-  "aboutLicence": "Licence",
-  "@aboutLicence": {"description": "About row: the licence of the app."}
+  "alertsNew": "New alert",
+  "@alertsNew": {"description": "Button and sheet title: create an alert."},
+  "alertsEmptyTitle": "No alerts yet",
+  "@alertsEmptyTitle": {"description": "Alerts page when there are none."},
+  "alertsEmptyMessage": "Get a notification when a pair reaches a price.",
+  "@alertsEmptyMessage": {"description": "Alerts page when there are none, under the title."},
+  "alertsActive": "Active",
+  "@alertsActive": {"description": "Section of alerts that have not fired."},
+  "alertsTriggered": "Triggered",
+  "@alertsTriggered": {"description": "Section of alerts that fired."},
+  "alertsDirectionAbove": "Above",
+  "@alertsDirectionAbove": {"description": "Direction: fires when the price rises to the level."},
+  "alertsDirectionBelow": "Below",
+  "@alertsDirectionBelow": {"description": "Direction: fires when the price falls to the level."},
+  "alertsDirectionCross": "Either way",
+  "@alertsDirectionCross": {"description": "Direction: fires when the price crosses the level either way."},
+  "alertsLine": "Line alert",
+  "@alertsLine": {"description": "An alert that follows a line drawing instead of a fixed price."},
+  "alertsPair": "Pair",
+  "@alertsPair": {"description": "Create sheet: the pair field label."},
+  "alertsPrice": "Price",
+  "@alertsPrice": {"description": "Create sheet: the price field label."},
+  "alertsDirection": "Direction",
+  "@alertsDirection": {"description": "Create sheet: label of the direction choice."},
+  "alertsCreate": "Create",
+  "@alertsCreate": {"description": "Create sheet: confirm button."},
+  "alertsCancel": "Cancel",
+  "@alertsCancel": {"description": "Create sheet: cancel button."},
+  "alertsOpenChart": "Open chart",
+  "@alertsOpenChart": {"description": "Alert menu: open the chart at the alert's level."},
+  "alertsRearm": "Re-arm",
+  "@alertsRearm": {"description": "Alert menu: arm a fired alert again."},
+  "alertsDelete": "Delete",
+  "@alertsDelete": {"description": "Alert menu: delete the alert."},
+  "alertsDeleted": "Alert deleted",
+  "@alertsDeleted": {"description": "Snack bar after deleting an alert."},
+  "alertsMenu": "Alert actions",
+  "@alertsMenu": {"description": "Accessibility label of the alert's menu button."},
+  "alertsInvalidPair": "Enter a pair such as BTCUSDT",
+  "@alertsInvalidPair": {"description": "Create sheet: the pair is empty or malformed."},
+  "alertsInvalidPrice": "Enter a price above zero, such as 42000.5",
+  "@alertsInvalidPrice": {"description": "Create sheet: the price is not a positive number."},
+  "alertsErrorRefused": "The alert was refused. Check the pair and the price.",
+  "@alertsErrorRefused": {"description": "The engine refused an alert (unknown pair, too many alerts)."},
+  "alertsErrorModuleOff": "This pair's data source is turned off in Settings.",
+  "@alertsErrorModuleOff": {"description": "The data module of the pair is off."},
+  "alertsErrorGeneric": "Something went wrong with the alert. Try again.",
+  "@alertsErrorGeneric": {"description": "Any other alert error."},
+  "alertsBackgroundNote": "Alerts are checked while Sandchart runs, also in the background until the system closes the app.",
+  "@alertsBackgroundNote": {"description": "Note on the alerts page about when alerts can fire."},
+  "alertsFiredAt": "Fired at {price} · {time}",
+  "@alertsFiredAt": {"description": "Subtitle of a triggered alert.", "placeholders": {"price": {"type": "String", "example": "42000.12"}, "time": {"type": "String", "example": "Dec 15, 10:42"}}},
+  "alertsNotifyAbove": "{symbol} rose to {price}",
+  "@alertsNotifyAbove": {"description": "Notification title: the price rose to the alert level.", "placeholders": {"symbol": {"type": "String", "example": "BTCUSDT"}, "price": {"type": "String", "example": "42000.12"}}},
+  "alertsNotifyBelow": "{symbol} fell to {price}",
+  "@alertsNotifyBelow": {"description": "Notification title: the price fell to the alert level.", "placeholders": {"symbol": {"type": "String", "example": "BTCUSDT"}, "price": {"type": "String", "example": "42000.12"}}},
+  "alertsNotifyCross": "{symbol} crossed {price}",
+  "@alertsNotifyCross": {"description": "Notification title: the price crossed the alert level.", "placeholders": {"symbol": {"type": "String", "example": "BTCUSDT"}, "price": {"type": "String", "example": "42000.12"}}},
+  "alertsNotifyBody": "Tap to open the chart.",
+  "@alertsNotifyBody": {"description": "Notification body of a fired alert."}
 }

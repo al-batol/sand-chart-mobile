@@ -184,6 +184,492 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Licence'**
   String get aboutLicence;
+
+  /// Search page title and the chart's search button tooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Search pairs'**
+  String get marketSearchTitle;
+
+  /// Hint in the pair search field.
+  ///
+  /// In en, this message translates to:
+  /// **'Symbol, for example BTCUSDT'**
+  String get marketSearchHint;
+
+  /// Search page before anything is typed.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a symbol to find a pair'**
+  String get marketSearchPrompt;
+
+  /// Button that clears the search field.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get marketSearchClear;
+
+  /// Shown while the pair list downloads from the exchange.
+  ///
+  /// In en, this message translates to:
+  /// **'Updating the pair list…'**
+  String get marketSearchSyncing;
+
+  /// Shown when the pair list download failed.
+  ///
+  /// In en, this message translates to:
+  /// **'The pair list could not be updated. Showing saved pairs.'**
+  String get marketSearchSyncFailed;
+
+  /// Watchlist page title and pane header.
+  ///
+  /// In en, this message translates to:
+  /// **'Watchlist'**
+  String get marketWatchlistTitle;
+
+  /// Watchlist with no pairs: title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your watchlist is empty'**
+  String get marketWatchlistEmptyTitle;
+
+  /// Watchlist with no pairs: explanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Add pairs to follow their price and 24 h change.'**
+  String get marketWatchlistEmptyMessage;
+
+  /// Button that opens search to add pairs to the watchlist.
+  ///
+  /// In en, this message translates to:
+  /// **'Add pairs'**
+  String get marketAddPairs;
+
+  /// Star button on a search result that is not in the watchlist.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to watchlist'**
+  String get marketAddToWatchlist;
+
+  /// Star button or swipe action on a pair in the watchlist.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from watchlist'**
+  String get marketRemoveFromWatchlist;
+
+  /// Tooltip of the drag handle of a watchlist row.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to reorder'**
+  String get marketReorder;
+
+  /// Shown when watchlist quotes failed to load.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices could not be updated'**
+  String get marketQuotesFailed;
+
+  /// Shown when adding, removing or moving a pair failed.
+  ///
+  /// In en, this message translates to:
+  /// **'The watchlist could not be saved'**
+  String get marketEditFailed;
+
+  /// Watchlist row of a pair without a quote (screen readers).
+  ///
+  /// In en, this message translates to:
+  /// **'No price'**
+  String get marketNoPrice;
+
+  /// Error: the data provider failed.
+  ///
+  /// In en, this message translates to:
+  /// **'The exchange could not be reached. Check your connection.'**
+  String get marketErrorProvider;
+
+  /// Error: the module of the pair is off.
+  ///
+  /// In en, this message translates to:
+  /// **'This data source is turned off in Settings.'**
+  String get marketErrorModuleOff;
+
+  /// Error: the local database failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved data could not be read.'**
+  String get marketErrorStorage;
+
+  /// Search with no result.
+  ///
+  /// In en, this message translates to:
+  /// **'No pairs match \"{query}\"'**
+  String marketSearchNoResults(String query);
+
+  /// Settings section header: theme, candle colours, language.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsAppearance;
+
+  /// Setting title: dark or light theme.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get settingsTheme;
+
+  /// Theme choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get settingsThemeDark;
+
+  /// Theme choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get settingsThemeLight;
+
+  /// Setting title: colour preset of rising and falling candles.
+  ///
+  /// In en, this message translates to:
+  /// **'Candle colours'**
+  String get settingsCandles;
+
+  /// Candle colour preset: black and grey.
+  ///
+  /// In en, this message translates to:
+  /// **'Mono'**
+  String get settingsCandlesMono;
+
+  /// Candle colour preset: green and red.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic'**
+  String get settingsCandlesClassic;
+
+  /// Candle colour preset: blue and orange.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour-blind safe'**
+  String get settingsCandlesSafe;
+
+  /// Setting title: app language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguage;
+
+  /// Language choice: follow the device language.
+  ///
+  /// In en, this message translates to:
+  /// **'Device'**
+  String get settingsLanguageAuto;
+
+  /// Subtitle of the modules entry in settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Data sources and the hosts they contact'**
+  String get settingsModulesHint;
+
+  /// Snack bar when the engine refused or failed to store a setting.
+  ///
+  /// In en, this message translates to:
+  /// **'The setting could not be saved'**
+  String get settingsSaveFailed;
+
+  /// Dialog button that closes without doing anything.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get commonCancel;
+
+  /// Explanation at the top of the modules page.
+  ///
+  /// In en, this message translates to:
+  /// **'Each module is a data source. A module that is off contacts none of its hosts; its cached data stays until you clear it.'**
+  String get modulesIntro;
+
+  /// Subtitle of a module the user cannot turn off.
+  ///
+  /// In en, this message translates to:
+  /// **'Always on'**
+  String get modulesAlwaysOn;
+
+  /// Subtitle of a module: how many candles it keeps offline.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No cached candles} =1{1 cached candle} other{{count} cached candles}}'**
+  String modulesCachedCandles(int count);
+
+  /// Button that deletes a module's cached candles.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear cached data'**
+  String get modulesClearData;
+
+  /// Hint under the disabled clear button.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the module off to clear its data.'**
+  String get modulesClearNeedsOff;
+
+  /// Confirmation dialog title.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear {module} data?'**
+  String modulesClearTitle(String module);
+
+  /// Confirmation dialog body.
+  ///
+  /// In en, this message translates to:
+  /// **'Cached candles are deleted. Pairs, watchlist, drawings and alerts stay.'**
+  String get modulesClearBody;
+
+  /// Snack bar after clearing a module's data.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing to clear} =1{1 candle deleted} other{{count} candles deleted}}'**
+  String modulesCleared(int count);
+
+  /// Snack bar when switching or clearing a module failed.
+  ///
+  /// In en, this message translates to:
+  /// **'The module could not be changed'**
+  String get modulesActionFailed;
+
+  /// Name of the Binance module.
+  ///
+  /// In en, this message translates to:
+  /// **'Binance spot'**
+  String get moduleBinance;
+
+  /// Name of the update-check module.
+  ///
+  /// In en, this message translates to:
+  /// **'App updates'**
+  String get moduleUpdates;
+
+  /// What a host is contacted for.
+  ///
+  /// In en, this message translates to:
+  /// **'Market data'**
+  String get hostPurposeMarketData;
+
+  /// What a host is contacted for.
+  ///
+  /// In en, this message translates to:
+  /// **'Live candles'**
+  String get hostPurposeLiveCandles;
+
+  /// What a host is contacted for.
+  ///
+  /// In en, this message translates to:
+  /// **'Update check'**
+  String get hostPurposeUpdateCheck;
+
+  /// What a host is contacted for.
+  ///
+  /// In en, this message translates to:
+  /// **'Update download'**
+  String get hostPurposeUpdateFile;
+
+  /// When a host is contacted: whenever the module is on.
+  ///
+  /// In en, this message translates to:
+  /// **'primary'**
+  String get hostRolePrimary;
+
+  /// When a host is contacted: when the primary does not work.
+  ///
+  /// In en, this message translates to:
+  /// **'fallback'**
+  String get hostRoleFallback;
+
+  /// When a host is contacted: only when the user asks.
+  ///
+  /// In en, this message translates to:
+  /// **'on request'**
+  String get hostRoleOnDemand;
+
+  /// Button and sheet title: create an alert.
+  ///
+  /// In en, this message translates to:
+  /// **'New alert'**
+  String get alertsNew;
+
+  /// Alerts page when there are none.
+  ///
+  /// In en, this message translates to:
+  /// **'No alerts yet'**
+  String get alertsEmptyTitle;
+
+  /// Alerts page when there are none, under the title.
+  ///
+  /// In en, this message translates to:
+  /// **'Get a notification when a pair reaches a price.'**
+  String get alertsEmptyMessage;
+
+  /// Section of alerts that have not fired.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get alertsActive;
+
+  /// Section of alerts that fired.
+  ///
+  /// In en, this message translates to:
+  /// **'Triggered'**
+  String get alertsTriggered;
+
+  /// Direction: fires when the price rises to the level.
+  ///
+  /// In en, this message translates to:
+  /// **'Above'**
+  String get alertsDirectionAbove;
+
+  /// Direction: fires when the price falls to the level.
+  ///
+  /// In en, this message translates to:
+  /// **'Below'**
+  String get alertsDirectionBelow;
+
+  /// Direction: fires when the price crosses the level either way.
+  ///
+  /// In en, this message translates to:
+  /// **'Either way'**
+  String get alertsDirectionCross;
+
+  /// An alert that follows a line drawing instead of a fixed price.
+  ///
+  /// In en, this message translates to:
+  /// **'Line alert'**
+  String get alertsLine;
+
+  /// Create sheet: the pair field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Pair'**
+  String get alertsPair;
+
+  /// Create sheet: the price field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get alertsPrice;
+
+  /// Create sheet: label of the direction choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Direction'**
+  String get alertsDirection;
+
+  /// Create sheet: confirm button.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get alertsCreate;
+
+  /// Create sheet: cancel button.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get alertsCancel;
+
+  /// Alert menu: open the chart at the alert's level.
+  ///
+  /// In en, this message translates to:
+  /// **'Open chart'**
+  String get alertsOpenChart;
+
+  /// Alert menu: arm a fired alert again.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-arm'**
+  String get alertsRearm;
+
+  /// Alert menu: delete the alert.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get alertsDelete;
+
+  /// Snack bar after deleting an alert.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert deleted'**
+  String get alertsDeleted;
+
+  /// Accessibility label of the alert's menu button.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert actions'**
+  String get alertsMenu;
+
+  /// Create sheet: the pair is empty or malformed.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a pair such as BTCUSDT'**
+  String get alertsInvalidPair;
+
+  /// Create sheet: the price is not a positive number.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a price above zero, such as 42000.5'**
+  String get alertsInvalidPrice;
+
+  /// The engine refused an alert (unknown pair, too many alerts).
+  ///
+  /// In en, this message translates to:
+  /// **'The alert was refused. Check the pair and the price.'**
+  String get alertsErrorRefused;
+
+  /// The data module of the pair is off.
+  ///
+  /// In en, this message translates to:
+  /// **'This pair\'s data source is turned off in Settings.'**
+  String get alertsErrorModuleOff;
+
+  /// Any other alert error.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong with the alert. Try again.'**
+  String get alertsErrorGeneric;
+
+  /// Note on the alerts page about when alerts can fire.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts are checked while Sandchart runs, also in the background until the system closes the app.'**
+  String get alertsBackgroundNote;
+
+  /// Subtitle of a triggered alert.
+  ///
+  /// In en, this message translates to:
+  /// **'Fired at {price} · {time}'**
+  String alertsFiredAt(String price, String time);
+
+  /// Notification title: the price rose to the alert level.
+  ///
+  /// In en, this message translates to:
+  /// **'{symbol} rose to {price}'**
+  String alertsNotifyAbove(String symbol, String price);
+
+  /// Notification title: the price fell to the alert level.
+  ///
+  /// In en, this message translates to:
+  /// **'{symbol} fell to {price}'**
+  String alertsNotifyBelow(String symbol, String price);
+
+  /// Notification title: the price crossed the alert level.
+  ///
+  /// In en, this message translates to:
+  /// **'{symbol} crossed {price}'**
+  String alertsNotifyCross(String symbol, String price);
+
+  /// Notification body of a fired alert.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to open the chart.'**
+  String get alertsNotifyBody;
 }
 
 class _AppLocalizationsDelegate

@@ -1,4 +1,5 @@
 import 'package:bloc_test/bloc_test.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
@@ -6,18 +7,39 @@ import 'package:mocktail/mocktail.dart';
 import 'package:sandchart_mobile/app/app.dart';
 import 'package:sandchart_mobile/core/router/app_router.dart';
 import 'package:sandchart_mobile/core/router/routes.dart';
+import 'package:sandchart_mobile/features/alerts/presentation/cubit/alerts_cubit.dart';
 import 'package:sandchart_mobile/features/connection/domain/entities/connection_status.dart';
 import 'package:sandchart_mobile/features/connection/presentation/cubit/connection_cubit.dart';
+import 'package:sandchart_mobile/features/market/presentation/cubit/watchlist_cubit.dart';
+import 'package:sandchart_mobile/features/settings/presentation/cubit/settings_cubit.dart';
 
 class _MockConnectionCubit extends MockCubit<ConnectionStatus>
     implements ConnectionCubit;
 
+class _MockWatchlistCubit extends MockCubit<WatchlistState>
+    implements WatchlistCubit;
+
+class _MockSettingsCubit extends MockCubit<SettingsState>
+    implements SettingsCubit;
+
+class _MockAlertsCubit extends MockCubit<AlertsState> implements AlertsCubit;
+
 void main() {
+  late _MockAlertsCubit alerts;
   late _MockConnectionCubit connection;
+  late _MockWatchlistCubit watchlist;
+  late _MockSettingsCubit settings;
 
   setUp(() {
     connection = _MockConnectionCubit();
     when(() => connection.state).thenReturn(ConnectionStatus.live);
+    alerts = _MockAlertsCubit();
+    when(() => alerts.state).thenReturn(const AlertsState());
+    settings = _MockSettingsCubit();
+    when(() => settings.state).thenReturn(const SettingsState());
+    watchlist = _MockWatchlistCubit();
+    when(() => watchlist.state)
+        .thenReturn(const WatchlistState(status: WatchlistStatus.ready));
   });
 
   Future<void> pumpApp(
@@ -30,9 +52,14 @@ void main() {
       ..devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
-      SandchartApp(
-        connectionCubit: connection,
-        router: createRouter(initialLocation: at),
+      BlocProvider<WatchlistCubit>.value(
+        value: watchlist,
+        child: SandchartApp(
+          connectionCubit: connection,
+          settingsCubit: settings,
+          alertsCubit: alerts,
+          router: createRouter(initialLocation: at),
+        ),
       ),
     );
     await tester.pumpAndSettle();
@@ -64,7 +91,7 @@ void main() {
     expect(find.text('Modules and hosts'), findsOneWidget);
     await tester.tap(find.text('Watchlist').last);
     await tester.pumpAndSettle();
-    expect(find.text('Arrives in M3'), findsOneWidget);
+    expect(find.text('Your watchlist is empty'), findsOneWidget);
   });
 
   testWidgets('tablet landscape shows the rail', (tester) async {

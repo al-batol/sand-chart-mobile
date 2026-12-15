@@ -130,7 +130,9 @@ impl From<EngineError> for BridgeError {
             EngineError::Store(_) | EngineError::Io(_) => BridgeErrorKind::Storage,
             EngineError::UnknownSource(_)
             | EngineError::UnknownInstrument(_)
-            | EngineError::Decimal(_) => BridgeErrorKind::InvalidInput,
+            | EngineError::Decimal(_)
+            | EngineError::Setting(_)
+            | EngineError::Module(_) => BridgeErrorKind::InvalidInput,
             EngineError::ModuleOff { .. } => BridgeErrorKind::ModuleOff,
             _ => BridgeErrorKind::Other,
         };

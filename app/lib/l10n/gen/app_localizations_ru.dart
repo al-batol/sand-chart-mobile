@@ -55,4 +55,300 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get aboutLicence => 'Лицензия';
+
+  @override
+  String get marketSearchTitle => 'Поиск пар';
+
+  @override
+  String get marketSearchHint => 'Символ, например BTCUSDT';
+
+  @override
+  String get marketSearchPrompt => 'Введите символ, чтобы найти пару';
+
+  @override
+  String get marketSearchClear => 'Очистить';
+
+  @override
+  String get marketSearchSyncing => 'Обновление списка пар…';
+
+  @override
+  String get marketSearchSyncFailed =>
+      'Не удалось обновить список пар. Показаны сохранённые пары.';
+
+  @override
+  String get marketWatchlistTitle => 'Список наблюдения';
+
+  @override
+  String get marketWatchlistEmptyTitle => 'Список наблюдения пуст';
+
+  @override
+  String get marketWatchlistEmptyMessage =>
+      'Добавьте пары, чтобы следить за ценой и изменением за 24 ч.';
+
+  @override
+  String get marketAddPairs => 'Добавить пары';
+
+  @override
+  String get marketAddToWatchlist => 'Добавить в список наблюдения';
+
+  @override
+  String get marketRemoveFromWatchlist => 'Удалить из списка наблюдения';
+
+  @override
+  String get marketReorder => 'Перетащите, чтобы изменить порядок';
+
+  @override
+  String get marketQuotesFailed => 'Не удалось обновить цены';
+
+  @override
+  String get marketEditFailed => 'Не удалось сохранить список наблюдения';
+
+  @override
+  String get marketNoPrice => 'Нет цены';
+
+  @override
+  String get marketErrorProvider => 'Биржа недоступна. Проверьте подключение.';
+
+  @override
+  String get marketErrorModuleOff =>
+      'Этот источник данных отключён в настройках.';
+
+  @override
+  String get marketErrorStorage => 'Не удалось прочитать сохранённые данные.';
+
+  @override
+  String marketSearchNoResults(String query) {
+    return 'Нет пар по запросу «$query»';
+  }
+
+  @override
+  String get settingsAppearance => 'Оформление';
+
+  @override
+  String get settingsTheme => 'Тема';
+
+  @override
+  String get settingsThemeDark => 'Тёмная';
+
+  @override
+  String get settingsThemeLight => 'Светлая';
+
+  @override
+  String get settingsCandles => 'Цвета свечей';
+
+  @override
+  String get settingsCandlesMono => 'Монохром';
+
+  @override
+  String get settingsCandlesClassic => 'Классика';
+
+  @override
+  String get settingsCandlesSafe => 'Для дальтоников';
+
+  @override
+  String get settingsLanguage => 'Язык';
+
+  @override
+  String get settingsLanguageAuto => 'Как на устройстве';
+
+  @override
+  String get settingsModulesHint =>
+      'Источники данных и хосты, к которым они обращаются';
+
+  @override
+  String get settingsSaveFailed => 'Не удалось сохранить настройку';
+
+  @override
+  String get commonCancel => 'Отмена';
+
+  @override
+  String get modulesIntro =>
+      'Каждый модуль — источник данных. Выключенный модуль не обращается ни к одному из своих хостов; его кэш остаётся, пока вы его не очистите.';
+
+  @override
+  String get modulesAlwaysOn => 'Всегда включён';
+
+  @override
+  String modulesCachedCandles(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString свечи в кэше',
+      many: '$countString свечей в кэше',
+      few: '$countString свечи в кэше',
+      one: '$countString свеча в кэше',
+      zero: 'Нет свечей в кэше',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get modulesClearData => 'Очистить кэш';
+
+  @override
+  String get modulesClearNeedsOff =>
+      'Выключите модуль, чтобы очистить его данные.';
+
+  @override
+  String modulesClearTitle(String module) {
+    return 'Очистить данные $module?';
+  }
+
+  @override
+  String get modulesClearBody =>
+      'Свечи из кэша будут удалены. Пары, избранное, рисунки и алерты останутся.';
+
+  @override
+  String modulesCleared(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Удалено $countString свечи',
+      many: 'Удалено $countString свечей',
+      few: 'Удалено $countString свечи',
+      one: 'Удалена $countString свеча',
+      zero: 'Нечего очищать',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get modulesActionFailed => 'Не удалось изменить модуль';
+
+  @override
+  String get moduleBinance => 'Binance спот';
+
+  @override
+  String get moduleUpdates => 'Обновления приложения';
+
+  @override
+  String get hostPurposeMarketData => 'Рыночные данные';
+
+  @override
+  String get hostPurposeLiveCandles => 'Свечи в реальном времени';
+
+  @override
+  String get hostPurposeUpdateCheck => 'Проверка обновлений';
+
+  @override
+  String get hostPurposeUpdateFile => 'Загрузка обновления';
+
+  @override
+  String get hostRolePrimary => 'основной';
+
+  @override
+  String get hostRoleFallback => 'запасной';
+
+  @override
+  String get hostRoleOnDemand => 'по запросу';
+
+  @override
+  String get alertsNew => 'Новый алерт';
+
+  @override
+  String get alertsEmptyTitle => 'Алертов пока нет';
+
+  @override
+  String get alertsEmptyMessage =>
+      'Получите уведомление, когда пара достигнет цены.';
+
+  @override
+  String get alertsActive => 'Активные';
+
+  @override
+  String get alertsTriggered => 'Сработавшие';
+
+  @override
+  String get alertsDirectionAbove => 'Выше';
+
+  @override
+  String get alertsDirectionBelow => 'Ниже';
+
+  @override
+  String get alertsDirectionCross => 'В любую сторону';
+
+  @override
+  String get alertsLine => 'Алерт по линии';
+
+  @override
+  String get alertsPair => 'Пара';
+
+  @override
+  String get alertsPrice => 'Цена';
+
+  @override
+  String get alertsDirection => 'Направление';
+
+  @override
+  String get alertsCreate => 'Создать';
+
+  @override
+  String get alertsCancel => 'Отмена';
+
+  @override
+  String get alertsOpenChart => 'Открыть график';
+
+  @override
+  String get alertsRearm => 'Включить снова';
+
+  @override
+  String get alertsDelete => 'Удалить';
+
+  @override
+  String get alertsDeleted => 'Алерт удалён';
+
+  @override
+  String get alertsMenu => 'Действия с алертом';
+
+  @override
+  String get alertsInvalidPair => 'Введите пару, например BTCUSDT';
+
+  @override
+  String get alertsInvalidPrice => 'Введите цену больше нуля, например 42000.5';
+
+  @override
+  String get alertsErrorRefused => 'Алерт отклонён. Проверьте пару и цену.';
+
+  @override
+  String get alertsErrorModuleOff =>
+      'Источник данных этой пары выключен в настройках.';
+
+  @override
+  String get alertsErrorGeneric =>
+      'Не удалось обработать алерт. Попробуйте ещё раз.';
+
+  @override
+  String get alertsBackgroundNote =>
+      'Алерты проверяются, пока Sandchart работает, в том числе в фоне, пока система не закроет приложение.';
+
+  @override
+  String alertsFiredAt(String price, String time) {
+    return 'Сработал на $price · $time';
+  }
+
+  @override
+  String alertsNotifyAbove(String symbol, String price) {
+    return '$symbol вырос до $price';
+  }
+
+  @override
+  String alertsNotifyBelow(String symbol, String price) {
+    return '$symbol упал до $price';
+  }
+
+  @override
+  String alertsNotifyCross(String symbol, String price) {
+    return '$symbol пересёк $price';
+  }
+
+  @override
+  String get alertsNotifyBody => 'Нажмите, чтобы открыть график.';
 }
