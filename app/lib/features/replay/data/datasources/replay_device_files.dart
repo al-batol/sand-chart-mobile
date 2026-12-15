@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'dart:ui' show Rect;
 
-import 'package:file_picker/file_picker.dart';
+import 'package:file_selector/file_selector.dart';
 import 'package:injectable/injectable.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
@@ -27,11 +27,12 @@ abstract interface class ReplayDeviceFiles {
 class ReplayDeviceFilesImpl implements ReplayDeviceFiles {
   @override
   Future<List<int>?> pick({required int maxBytes}) async {
-    // Any type: `.replay` has no MIME type the pickers know.
-    final file = await FilePicker.pickFile();
+    // No type groups: any file, since `.replay` has no MIME type or UTI
+    // the platform pickers know.
+    final file = await openFile();
     if (file == null) return null;
     final length = await file.length();
-    if (length != null && length > maxBytes) {
+    if (length > maxBytes) {
       throw FileSystemException(
         'the replay file is $length bytes, above the $maxBytes byte limit',
         file.name,
