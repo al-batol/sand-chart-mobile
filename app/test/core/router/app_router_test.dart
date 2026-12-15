@@ -44,6 +44,14 @@ void main() {
     expect(find.text('Live'), findsOneWidget);
   });
 
+  test('chart paths carry optional source and level', () {
+    expect(AppRoutes.chart('BTCUSDT', '1h'), '/chart/BTCUSDT/1h');
+    expect(
+      AppRoutes.chart('MY/DATA', '1M', source: 'csv', level: '42000.5'),
+      '/chart/MY%2FDATA/1M?source=csv&level=42000.5',
+    );
+  });
+
   testWidgets('chart path parameters reach the page', (tester) async {
     await pumpApp(tester, at: AppRoutes.chart('ETHUSDT', '4h'));
     expect(find.text('ETHUSDT · 4h'), findsOneWidget);

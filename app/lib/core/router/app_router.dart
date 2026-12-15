@@ -71,6 +71,8 @@ GoRouter createRouter({String? initialLocation}) => GoRouter(
               builder: (context, state) => ChartPage(
                 symbol: state.pathParameters['symbol']!,
                 timeframe: state.pathParameters['tf']!,
+                source: state.uri.queryParameters['source'],
+                level: state.uri.queryParameters['level'],
               ),
             ),
           ],
