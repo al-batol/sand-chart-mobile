@@ -108,7 +108,9 @@ void main() {
   });
 
   test('seriesById', () {
-    final p = _plot([_line([1], id: 'x')]);
+    final p = _plot([
+      _line([1], id: 'x'),
+    ]);
     expect(p.seriesById('x')?.id, 'x');
     expect(p.seriesById('y'), isNull);
   });
