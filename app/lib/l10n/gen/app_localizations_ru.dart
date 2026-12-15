@@ -351,4 +351,48 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get alertsNotifyBody => 'Нажмите, чтобы открыть график.';
+
+  @override
+  String get chartSearchPairs => 'Искать пары';
+
+  @override
+  String get chartTimeframe => 'Таймфрейм';
+
+  @override
+  String get chartLoadFailed => 'Не удалось загрузить график';
+
+  @override
+  String get chartErrorProvider =>
+      'Биржа не ответила. Проверьте подключение и попробуйте снова.';
+
+  @override
+  String get chartErrorStorage => 'Ошибка локальной базы данных.';
+
+  @override
+  String get chartErrorUnknownPair =>
+      'Эта пара или таймфрейм неизвестны. Выберите другие.';
+
+  @override
+  String get chartErrorOther => 'Произошла непредвиденная ошибка.';
+
+  @override
+  String get chartNoCandles => 'Для этой пары пока нет свечей';
+
+  @override
+  String get chartCachedWarning =>
+      'Биржа недоступна: показаны сохранённые свечи';
+
+  @override
+  String chartModuleOff(String module) {
+    return 'Модуль $module выключен: показаны сохранённые свечи';
+  }
+
+  @override
+  String get chartReconnecting => 'Переподключение…';
+
+  @override
+  String get chartLoadingOlder => 'Загрузка старых свечей';
+
+  @override
+  String get chartSetAlert => 'Создать оповещение здесь';
 }

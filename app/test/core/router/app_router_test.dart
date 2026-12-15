@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 
 import 'package:sandchart_mobile/app/app.dart';
+import 'package:sandchart_mobile/core/di/injection.dart';
 import 'package:sandchart_mobile/core/router/app_router.dart';
 import 'package:sandchart_mobile/core/router/routes.dart';
 import 'package:sandchart_mobile/features/alerts/presentation/cubit/alerts_cubit.dart';
@@ -12,6 +13,8 @@ import 'package:sandchart_mobile/features/connection/domain/entities/connection_
 import 'package:sandchart_mobile/features/connection/presentation/cubit/connection_cubit.dart';
 import 'package:sandchart_mobile/features/market/presentation/cubit/watchlist_cubit.dart';
 import 'package:sandchart_mobile/features/settings/presentation/cubit/settings_cubit.dart';
+
+import '../../features/chart/fake_chart_repository.dart';
 
 class _MockConnectionCubit extends MockCubit<ConnectionStatus>
     implements ConnectionCubit;
@@ -30,7 +33,10 @@ void main() {
   late _MockWatchlistCubit watchlist;
   late _MockSettingsCubit settings;
 
+  tearDown(getIt.reset);
+
   setUp(() {
+    registerFakeChartBloc();
     connection = _MockConnectionCubit();
     when(() => connection.state).thenReturn(ConnectionStatus.live);
     alerts = _MockAlertsCubit();
@@ -67,7 +73,7 @@ void main() {
 
   testWidgets('/ opens the default chart', (tester) async {
     await pumpApp(tester);
-    expect(find.text('BTCUSDT · 1h'), findsOneWidget);
+    expect(find.text('BTC/USDT · 1h'), findsOneWidget);
     expect(find.text('Live'), findsOneWidget);
   });
 
@@ -81,7 +87,7 @@ void main() {
 
   testWidgets('chart path parameters reach the page', (tester) async {
     await pumpApp(tester, at: AppRoutes.chart('ETHUSDT', '4h'));
-    expect(find.text('ETHUSDT · 4h'), findsOneWidget);
+    expect(find.text('ETH/USDT · 4h'), findsOneWidget);
   });
 
   testWidgets('tabs switch branches', (tester) async {

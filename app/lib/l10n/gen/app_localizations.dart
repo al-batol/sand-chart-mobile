@@ -670,6 +670,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tap to open the chart.'**
   String get alertsNotifyBody;
+
+  /// App bar button that opens pair search from the chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Search pairs'**
+  String get chartSearchPairs;
+
+  /// Label of the timeframe picker on the chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Timeframe'**
+  String get chartTimeframe;
+
+  /// Title when the chart's candles failed to load.
+  ///
+  /// In en, this message translates to:
+  /// **'The chart could not be loaded'**
+  String get chartLoadFailed;
+
+  /// The exchange failed or refused the request.
+  ///
+  /// In en, this message translates to:
+  /// **'The exchange did not answer. Check the connection and try again.'**
+  String get chartErrorProvider;
+
+  /// The on-device database failed.
+  ///
+  /// In en, this message translates to:
+  /// **'The local database failed.'**
+  String get chartErrorStorage;
+
+  /// The engine refused the pair or timeframe.
+  ///
+  /// In en, this message translates to:
+  /// **'This pair or timeframe is not known. Pick another one.'**
+  String get chartErrorUnknownPair;
+
+  /// Any other chart failure.
+  ///
+  /// In en, this message translates to:
+  /// **'Something unexpected happened.'**
+  String get chartErrorOther;
+
+  /// Shown when a pair has no candles at all.
+  ///
+  /// In en, this message translates to:
+  /// **'No candles for this pair yet'**
+  String get chartNoCandles;
+
+  /// Banner when the exchange failed and cached candles are shown.
+  ///
+  /// In en, this message translates to:
+  /// **'Exchange unavailable: showing saved candles'**
+  String get chartCachedWarning;
+
+  /// Banner when the pair's data module is turned off.
+  ///
+  /// In en, this message translates to:
+  /// **'The {module} module is off: showing saved candles'**
+  String chartModuleOff(String module);
+
+  /// Banner while the live stream reconnects.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconnecting…'**
+  String get chartReconnecting;
+
+  /// Accessibility label of the spinner while an older page loads.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading older candles'**
+  String get chartLoadingOlder;
+
+  /// Button over the chart crosshair that creates a price alert at the crosshair price.
+  ///
+  /// In en, this message translates to:
+  /// **'Set alert here'**
+  String get chartSetAlert;
 }
 
 class _AppLocalizationsDelegate

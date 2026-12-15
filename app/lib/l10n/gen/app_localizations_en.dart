@@ -347,4 +347,48 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get alertsNotifyBody => 'Tap to open the chart.';
+
+  @override
+  String get chartSearchPairs => 'Search pairs';
+
+  @override
+  String get chartTimeframe => 'Timeframe';
+
+  @override
+  String get chartLoadFailed => 'The chart could not be loaded';
+
+  @override
+  String get chartErrorProvider =>
+      'The exchange did not answer. Check the connection and try again.';
+
+  @override
+  String get chartErrorStorage => 'The local database failed.';
+
+  @override
+  String get chartErrorUnknownPair =>
+      'This pair or timeframe is not known. Pick another one.';
+
+  @override
+  String get chartErrorOther => 'Something unexpected happened.';
+
+  @override
+  String get chartNoCandles => 'No candles for this pair yet';
+
+  @override
+  String get chartCachedWarning =>
+      'Exchange unavailable: showing saved candles';
+
+  @override
+  String chartModuleOff(String module) {
+    return 'The $module module is off: showing saved candles';
+  }
+
+  @override
+  String get chartReconnecting => 'Reconnecting…';
+
+  @override
+  String get chartLoadingOlder => 'Loading older candles';
+
+  @override
+  String get chartSetAlert => 'Set alert here';
 }
