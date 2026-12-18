@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:fpdart/fpdart.dart';
 import 'package:injectable/injectable.dart';
 
@@ -6,17 +8,20 @@ import 'package:sandchart_mobile/core/error/failures.dart';
 import 'package:sandchart_mobile/features/chart/domain/entities/candle_page.dart';
 import 'package:sandchart_mobile/features/chart/domain/entities/instrument.dart';
 import 'package:sandchart_mobile/features/chart/domain/entities/timeframe.dart';
+import 'package:sandchart_mobile/features/replay/data/datasources/replay_device_files.dart';
 import 'package:sandchart_mobile/features/replay/data/datasources/replay_engine_data_source.dart';
 import 'package:sandchart_mobile/features/replay/data/models/replay_mappers.dart';
 import 'package:sandchart_mobile/features/replay/domain/entities/replay_command.dart';
 import 'package:sandchart_mobile/features/replay/domain/entities/replay_snapshot.dart';
 import 'package:sandchart_mobile/features/replay/domain/repositories/replay_repository.dart';
+import 'package:sandchart_mobile/features/replay/domain/usecases/replay_file_usecases.dart';
 
 @LazySingleton(as: ReplayRepository)
 class ReplayRepositoryImpl implements ReplayRepository {
-  const ReplayRepositoryImpl(this._source);
+  const ReplayRepositoryImpl(this._source, this._files);
 
   final ReplayDataSource _source;
+  final ReplayDeviceFiles _files;
 
   /// Runs [call]; any throw (bridge error, unknown code) becomes a Failure.
   Future<Either<Failure, T>> _guard<T>(Future<T> Function() call) async {
@@ -24,6 +29,8 @@ class ReplayRepositoryImpl implements ReplayRepository {
       return Right(await call());
     } on FormatException catch (e) {
       return Left(UnexpectedFailure('bad replay state: ${e.message}'));
+    } on FileSystemException catch (e) {
+      return Left(InvalidInputFailure(e.message));
     } on Object catch (e) {
       return Left(failureFromError(e));
     }
@@ -166,4 +173,14 @@ class ReplayRepositoryImpl implements ReplayRepository {
     await _source.exit();
     return unit;
   });
+
+  @override
+  Future<Either<Failure, List<int>?>> pickFile() =>
+      _guard(() => _files.pick(maxBytes: OpenReplayFile.maxBytes));
+
+  @override
+  Future<Either<Failure, bool>> shareFile(
+    ReplayFileData file, {
+    (double, double, double, double)? origin,
+  }) => _guard(() => _files.share(file.name, file.bytes, origin: origin));
 }

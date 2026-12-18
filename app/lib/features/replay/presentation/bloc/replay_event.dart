@@ -91,17 +91,17 @@ final class ReplayAccountChanged extends ReplayEvent {
   final int feePpm;
 }
 
-/// Write the session as a `.replay` file; it arrives in the state.
-final class ReplayExportRequested extends ReplayEvent {
-  const ReplayExportRequested();
+/// Share the session as a `.replay` file (save it, send it to desktop).
+final class ReplayShareRequested extends ReplayEvent {
+  const ReplayShareRequested({this.origin});
+
+  /// Where the share sheet is anchored on tablets: left, top, width, height.
+  final (double, double, double, double)? origin;
 }
 
-/// The exported file was handed on (shared or saved).
-final class ReplayExportHandled extends ReplayEvent {
-  const ReplayExportHandled({required this.saved});
-
-  /// The user shared or saved it: leaving drops nothing.
-  final bool saved;
+/// Pick a `.replay` file on the device and open it.
+final class ReplayOpenFileRequested extends ReplayEvent {
+  const ReplayOpenFileRequested();
 }
 
 /// End the session and pick a new start.

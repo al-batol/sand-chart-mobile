@@ -24,8 +24,8 @@ mixin _$ReplayState {
  bool get busy;/// The session changed since it was opened, saved or shared.
  bool get unsaved;/// The last refusal or error, shown once; bumped [noticeId] each time.
  Failure? get failure;/// Orders the session cancelled by itself at the last step or command.
- List<ReplayCancelled> get newlyCancelled; int get noticeId;/// A file to share, set by an export until handled.
- ReplayFileData? get export;
+ List<ReplayCancelled> get newlyCancelled; int get noticeId;/// The share sheet or the file picker is open.
+ bool get filing;
 /// Create a copy of ReplayState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -37,20 +37,20 @@ $ReplayStateCopyWith<ReplayState> get copyWith => _$ReplayStateCopyWithImpl<Repl
 @override
 bool operator ==(Object other) {
   final _this = this as ReplayState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ReplayState&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.timeframe, _this.timeframe) || other.timeframe == _this.timeframe)&&(identical(other.instrument, _this.instrument) || other.instrument == _this.instrument)&&const DeepCollectionEquality().equals(other.bars, _this.bars)&&(identical(other.seriesId, _this.seriesId) || other.seriesId == _this.seriesId)&&(identical(other.atHistoryStart, _this.atHistoryStart) || other.atHistoryStart == _this.atHistoryStart)&&(identical(other.loadingOlder, _this.loadingOlder) || other.loadingOlder == _this.loadingOlder)&&(identical(other.session, _this.session) || other.session == _this.session)&&const DeepCollectionEquality().equals(other.trades, _this.trades)&&(identical(other.playing, _this.playing) || other.playing == _this.playing)&&(identical(other.speed, _this.speed) || other.speed == _this.speed)&&(identical(other.busy, _this.busy) || other.busy == _this.busy)&&(identical(other.unsaved, _this.unsaved) || other.unsaved == _this.unsaved)&&(identical(other.failure, _this.failure) || other.failure == _this.failure)&&const DeepCollectionEquality().equals(other.newlyCancelled, _this.newlyCancelled)&&(identical(other.noticeId, _this.noticeId) || other.noticeId == _this.noticeId)&&(identical(other.export, _this.export) || other.export == _this.export));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ReplayState&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.timeframe, _this.timeframe) || other.timeframe == _this.timeframe)&&(identical(other.instrument, _this.instrument) || other.instrument == _this.instrument)&&const DeepCollectionEquality().equals(other.bars, _this.bars)&&(identical(other.seriesId, _this.seriesId) || other.seriesId == _this.seriesId)&&(identical(other.atHistoryStart, _this.atHistoryStart) || other.atHistoryStart == _this.atHistoryStart)&&(identical(other.loadingOlder, _this.loadingOlder) || other.loadingOlder == _this.loadingOlder)&&(identical(other.session, _this.session) || other.session == _this.session)&&const DeepCollectionEquality().equals(other.trades, _this.trades)&&(identical(other.playing, _this.playing) || other.playing == _this.playing)&&(identical(other.speed, _this.speed) || other.speed == _this.speed)&&(identical(other.busy, _this.busy) || other.busy == _this.busy)&&(identical(other.unsaved, _this.unsaved) || other.unsaved == _this.unsaved)&&(identical(other.failure, _this.failure) || other.failure == _this.failure)&&const DeepCollectionEquality().equals(other.newlyCancelled, _this.newlyCancelled)&&(identical(other.noticeId, _this.noticeId) || other.noticeId == _this.noticeId)&&(identical(other.filing, _this.filing) || other.filing == _this.filing));
 }
 
 
 @override
 int get hashCode {
   final _this = this as ReplayState;
-  return Object.hash(runtimeType,_this.status,_this.id,_this.timeframe,_this.instrument,const DeepCollectionEquality().hash(_this.bars),_this.seriesId,_this.atHistoryStart,_this.loadingOlder,_this.session,const DeepCollectionEquality().hash(_this.trades),_this.playing,_this.speed,_this.busy,_this.unsaved,_this.failure,const DeepCollectionEquality().hash(_this.newlyCancelled),_this.noticeId,_this.export);
+  return Object.hash(runtimeType,_this.status,_this.id,_this.timeframe,_this.instrument,const DeepCollectionEquality().hash(_this.bars),_this.seriesId,_this.atHistoryStart,_this.loadingOlder,_this.session,const DeepCollectionEquality().hash(_this.trades),_this.playing,_this.speed,_this.busy,_this.unsaved,_this.failure,const DeepCollectionEquality().hash(_this.newlyCancelled),_this.noticeId,_this.filing);
 }
 
 @override
 String toString() {
   final _this = this as ReplayState;
-  return 'ReplayState(status: ${_this.status}, id: ${_this.id}, timeframe: ${_this.timeframe}, instrument: ${_this.instrument}, bars: ${_this.bars}, seriesId: ${_this.seriesId}, atHistoryStart: ${_this.atHistoryStart}, loadingOlder: ${_this.loadingOlder}, session: ${_this.session}, trades: ${_this.trades}, playing: ${_this.playing}, speed: ${_this.speed}, busy: ${_this.busy}, unsaved: ${_this.unsaved}, failure: ${_this.failure}, newlyCancelled: ${_this.newlyCancelled}, noticeId: ${_this.noticeId}, export: ${_this.export})';
+  return 'ReplayState(status: ${_this.status}, id: ${_this.id}, timeframe: ${_this.timeframe}, instrument: ${_this.instrument}, bars: ${_this.bars}, seriesId: ${_this.seriesId}, atHistoryStart: ${_this.atHistoryStart}, loadingOlder: ${_this.loadingOlder}, session: ${_this.session}, trades: ${_this.trades}, playing: ${_this.playing}, speed: ${_this.speed}, busy: ${_this.busy}, unsaved: ${_this.unsaved}, failure: ${_this.failure}, newlyCancelled: ${_this.newlyCancelled}, noticeId: ${_this.noticeId}, filing: ${_this.filing})';
 }
 
 
@@ -61,7 +61,7 @@ abstract mixin class $ReplayStateCopyWith<$Res>  {
   factory $ReplayStateCopyWith(ReplayState value, $Res Function(ReplayState) _then) = _$ReplayStateCopyWithImpl;
 @useResult
 $Res call({
- ReplayStatus status, InstrumentId? id, Timeframe timeframe, Instrument? instrument, List<Candle> bars, int seriesId, bool atHistoryStart, bool loadingOlder, ReplaySnapshot? session, List<ReplayTrade> trades, bool playing, int speed, bool busy, bool unsaved, Failure? failure, List<ReplayCancelled> newlyCancelled, int noticeId, ReplayFileData? export
+ ReplayStatus status, InstrumentId? id, Timeframe timeframe, Instrument? instrument, List<Candle> bars, int seriesId, bool atHistoryStart, bool loadingOlder, ReplaySnapshot? session, List<ReplayTrade> trades, bool playing, int speed, bool busy, bool unsaved, Failure? failure, List<ReplayCancelled> newlyCancelled, int noticeId, bool filing
 });
 
 
@@ -78,7 +78,7 @@ class _$ReplayStateCopyWithImpl<$Res>
 
 /// Create a copy of ReplayState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? id = freezed,Object? timeframe = null,Object? instrument = freezed,Object? bars = null,Object? seriesId = null,Object? atHistoryStart = null,Object? loadingOlder = null,Object? session = freezed,Object? trades = null,Object? playing = null,Object? speed = null,Object? busy = null,Object? unsaved = null,Object? failure = freezed,Object? newlyCancelled = null,Object? noticeId = null,Object? export = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? id = freezed,Object? timeframe = null,Object? instrument = freezed,Object? bars = null,Object? seriesId = null,Object? atHistoryStart = null,Object? loadingOlder = null,Object? session = freezed,Object? trades = null,Object? playing = null,Object? speed = null,Object? busy = null,Object? unsaved = null,Object? failure = freezed,Object? newlyCancelled = null,Object? noticeId = null,Object? filing = null,}) {
   return _then(ReplayState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as ReplayStatus,id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
@@ -97,8 +97,8 @@ as bool,unsaved: null == unsaved ? _self.unsaved : unsaved // ignore: cast_nulla
 as bool,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
 as Failure?,newlyCancelled: null == newlyCancelled ? _self.newlyCancelled : newlyCancelled // ignore: cast_nullable_to_non_nullable
 as List<ReplayCancelled>,noticeId: null == noticeId ? _self.noticeId : noticeId // ignore: cast_nullable_to_non_nullable
-as int,export: freezed == export ? _self.export : export // ignore: cast_nullable_to_non_nullable
-as ReplayFileData?,
+as int,filing: null == filing ? _self.filing : filing // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -183,10 +183,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ReplayStatus status,  InstrumentId? id,  Timeframe timeframe,  Instrument? instrument,  List<Candle> bars,  int seriesId,  bool atHistoryStart,  bool loadingOlder,  ReplaySnapshot? session,  List<ReplayTrade> trades,  bool playing,  int speed,  bool busy,  bool unsaved,  Failure? failure,  List<ReplayCancelled> newlyCancelled,  int noticeId,  ReplayFileData? export)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ReplayStatus status,  InstrumentId? id,  Timeframe timeframe,  Instrument? instrument,  List<Candle> bars,  int seriesId,  bool atHistoryStart,  bool loadingOlder,  ReplaySnapshot? session,  List<ReplayTrade> trades,  bool playing,  int speed,  bool busy,  bool unsaved,  Failure? failure,  List<ReplayCancelled> newlyCancelled,  int noticeId,  bool filing)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ReplayState() when $default != null:
-return $default(_that.status,_that.id,_that.timeframe,_that.instrument,_that.bars,_that.seriesId,_that.atHistoryStart,_that.loadingOlder,_that.session,_that.trades,_that.playing,_that.speed,_that.busy,_that.unsaved,_that.failure,_that.newlyCancelled,_that.noticeId,_that.export);case _:
+return $default(_that.status,_that.id,_that.timeframe,_that.instrument,_that.bars,_that.seriesId,_that.atHistoryStart,_that.loadingOlder,_that.session,_that.trades,_that.playing,_that.speed,_that.busy,_that.unsaved,_that.failure,_that.newlyCancelled,_that.noticeId,_that.filing);case _:
   return orElse();
 
 }
@@ -204,10 +204,10 @@ return $default(_that.status,_that.id,_that.timeframe,_that.instrument,_that.bar
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ReplayStatus status,  InstrumentId? id,  Timeframe timeframe,  Instrument? instrument,  List<Candle> bars,  int seriesId,  bool atHistoryStart,  bool loadingOlder,  ReplaySnapshot? session,  List<ReplayTrade> trades,  bool playing,  int speed,  bool busy,  bool unsaved,  Failure? failure,  List<ReplayCancelled> newlyCancelled,  int noticeId,  ReplayFileData? export)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ReplayStatus status,  InstrumentId? id,  Timeframe timeframe,  Instrument? instrument,  List<Candle> bars,  int seriesId,  bool atHistoryStart,  bool loadingOlder,  ReplaySnapshot? session,  List<ReplayTrade> trades,  bool playing,  int speed,  bool busy,  bool unsaved,  Failure? failure,  List<ReplayCancelled> newlyCancelled,  int noticeId,  bool filing)  $default,) {final _that = this;
 switch (_that) {
 case _ReplayState():
-return $default(_that.status,_that.id,_that.timeframe,_that.instrument,_that.bars,_that.seriesId,_that.atHistoryStart,_that.loadingOlder,_that.session,_that.trades,_that.playing,_that.speed,_that.busy,_that.unsaved,_that.failure,_that.newlyCancelled,_that.noticeId,_that.export);case _:
+return $default(_that.status,_that.id,_that.timeframe,_that.instrument,_that.bars,_that.seriesId,_that.atHistoryStart,_that.loadingOlder,_that.session,_that.trades,_that.playing,_that.speed,_that.busy,_that.unsaved,_that.failure,_that.newlyCancelled,_that.noticeId,_that.filing);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -224,10 +224,10 @@ return $default(_that.status,_that.id,_that.timeframe,_that.instrument,_that.bar
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ReplayStatus status,  InstrumentId? id,  Timeframe timeframe,  Instrument? instrument,  List<Candle> bars,  int seriesId,  bool atHistoryStart,  bool loadingOlder,  ReplaySnapshot? session,  List<ReplayTrade> trades,  bool playing,  int speed,  bool busy,  bool unsaved,  Failure? failure,  List<ReplayCancelled> newlyCancelled,  int noticeId,  ReplayFileData? export)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ReplayStatus status,  InstrumentId? id,  Timeframe timeframe,  Instrument? instrument,  List<Candle> bars,  int seriesId,  bool atHistoryStart,  bool loadingOlder,  ReplaySnapshot? session,  List<ReplayTrade> trades,  bool playing,  int speed,  bool busy,  bool unsaved,  Failure? failure,  List<ReplayCancelled> newlyCancelled,  int noticeId,  bool filing)?  $default,) {final _that = this;
 switch (_that) {
 case _ReplayState() when $default != null:
-return $default(_that.status,_that.id,_that.timeframe,_that.instrument,_that.bars,_that.seriesId,_that.atHistoryStart,_that.loadingOlder,_that.session,_that.trades,_that.playing,_that.speed,_that.busy,_that.unsaved,_that.failure,_that.newlyCancelled,_that.noticeId,_that.export);case _:
+return $default(_that.status,_that.id,_that.timeframe,_that.instrument,_that.bars,_that.seriesId,_that.atHistoryStart,_that.loadingOlder,_that.session,_that.trades,_that.playing,_that.speed,_that.busy,_that.unsaved,_that.failure,_that.newlyCancelled,_that.noticeId,_that.filing);case _:
   return null;
 
 }
@@ -239,7 +239,7 @@ return $default(_that.status,_that.id,_that.timeframe,_that.instrument,_that.bar
 
 
 class _ReplayState extends ReplayState {
-  const _ReplayState({this.status = ReplayStatus.initial, this.id, this.timeframe = Timeframe.fallback, this.instrument,  List<Candle> bars = const <Candle>[], this.seriesId = 0, this.atHistoryStart = false, this.loadingOlder = false, this.session,  List<ReplayTrade> trades = const <ReplayTrade>[], this.playing = false, this.speed = 1, this.busy = false, this.unsaved = false, this.failure,  List<ReplayCancelled> newlyCancelled = const <ReplayCancelled>[], this.noticeId = 0, this.export}): _bars = bars,_trades = trades,_newlyCancelled = newlyCancelled,super._();
+  const _ReplayState({this.status = ReplayStatus.initial, this.id, this.timeframe = Timeframe.fallback, this.instrument,  List<Candle> bars = const <Candle>[], this.seriesId = 0, this.atHistoryStart = false, this.loadingOlder = false, this.session,  List<ReplayTrade> trades = const <ReplayTrade>[], this.playing = false, this.speed = 1, this.busy = false, this.unsaved = false, this.failure,  List<ReplayCancelled> newlyCancelled = const <ReplayCancelled>[], this.noticeId = 0, this.filing = false}): _bars = bars,_trades = trades,_newlyCancelled = newlyCancelled,super._();
   
 
 @override@JsonKey() final  ReplayStatus status;
@@ -289,8 +289,8 @@ class _ReplayState extends ReplayState {
 }
 
 @override@JsonKey() final  int noticeId;
-/// A file to share, set by an export until handled.
-@override final  ReplayFileData? export;
+/// The share sheet or the file picker is open.
+@override@JsonKey() final  bool filing;
 
 /// Create a copy of ReplayState
 /// with the given fields replaced by the non-null parameter values.
@@ -302,18 +302,18 @@ _$ReplayStateCopyWith<_ReplayState> get copyWith => __$ReplayStateCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ReplayState&&(identical(other.status, status) || other.status == status)&&(identical(other.id, id) || other.id == id)&&(identical(other.timeframe, timeframe) || other.timeframe == timeframe)&&(identical(other.instrument, instrument) || other.instrument == instrument)&&const DeepCollectionEquality().equals(other.bars, _bars)&&(identical(other.seriesId, seriesId) || other.seriesId == seriesId)&&(identical(other.atHistoryStart, atHistoryStart) || other.atHistoryStart == atHistoryStart)&&(identical(other.loadingOlder, loadingOlder) || other.loadingOlder == loadingOlder)&&(identical(other.session, session) || other.session == session)&&const DeepCollectionEquality().equals(other.trades, _trades)&&(identical(other.playing, playing) || other.playing == playing)&&(identical(other.speed, speed) || other.speed == speed)&&(identical(other.busy, busy) || other.busy == busy)&&(identical(other.unsaved, unsaved) || other.unsaved == unsaved)&&(identical(other.failure, failure) || other.failure == failure)&&const DeepCollectionEquality().equals(other.newlyCancelled, _newlyCancelled)&&(identical(other.noticeId, noticeId) || other.noticeId == noticeId)&&(identical(other.export, export) || other.export == export));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ReplayState&&(identical(other.status, status) || other.status == status)&&(identical(other.id, id) || other.id == id)&&(identical(other.timeframe, timeframe) || other.timeframe == timeframe)&&(identical(other.instrument, instrument) || other.instrument == instrument)&&const DeepCollectionEquality().equals(other.bars, _bars)&&(identical(other.seriesId, seriesId) || other.seriesId == seriesId)&&(identical(other.atHistoryStart, atHistoryStart) || other.atHistoryStart == atHistoryStart)&&(identical(other.loadingOlder, loadingOlder) || other.loadingOlder == loadingOlder)&&(identical(other.session, session) || other.session == session)&&const DeepCollectionEquality().equals(other.trades, _trades)&&(identical(other.playing, playing) || other.playing == playing)&&(identical(other.speed, speed) || other.speed == speed)&&(identical(other.busy, busy) || other.busy == busy)&&(identical(other.unsaved, unsaved) || other.unsaved == unsaved)&&(identical(other.failure, failure) || other.failure == failure)&&const DeepCollectionEquality().equals(other.newlyCancelled, _newlyCancelled)&&(identical(other.noticeId, noticeId) || other.noticeId == noticeId)&&(identical(other.filing, filing) || other.filing == filing));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,status,id,timeframe,instrument,const DeepCollectionEquality().hash(_bars),seriesId,atHistoryStart,loadingOlder,session,const DeepCollectionEquality().hash(_trades),playing,speed,busy,unsaved,failure,const DeepCollectionEquality().hash(_newlyCancelled),noticeId,export);
+    return Object.hash(runtimeType,status,id,timeframe,instrument,const DeepCollectionEquality().hash(_bars),seriesId,atHistoryStart,loadingOlder,session,const DeepCollectionEquality().hash(_trades),playing,speed,busy,unsaved,failure,const DeepCollectionEquality().hash(_newlyCancelled),noticeId,filing);
 }
 
 @override
 String toString() {
-    return 'ReplayState(status: $status, id: $id, timeframe: $timeframe, instrument: $instrument, bars: $bars, seriesId: $seriesId, atHistoryStart: $atHistoryStart, loadingOlder: $loadingOlder, session: $session, trades: $trades, playing: $playing, speed: $speed, busy: $busy, unsaved: $unsaved, failure: $failure, newlyCancelled: $newlyCancelled, noticeId: $noticeId, export: $export)';
+    return 'ReplayState(status: $status, id: $id, timeframe: $timeframe, instrument: $instrument, bars: $bars, seriesId: $seriesId, atHistoryStart: $atHistoryStart, loadingOlder: $loadingOlder, session: $session, trades: $trades, playing: $playing, speed: $speed, busy: $busy, unsaved: $unsaved, failure: $failure, newlyCancelled: $newlyCancelled, noticeId: $noticeId, filing: $filing)';
 }
 
 
@@ -324,7 +324,7 @@ abstract mixin class _$ReplayStateCopyWith<$Res> implements $ReplayStateCopyWith
   factory _$ReplayStateCopyWith(_ReplayState value, $Res Function(_ReplayState) _then) = __$ReplayStateCopyWithImpl;
 @override @useResult
 $Res call({
- ReplayStatus status, InstrumentId? id, Timeframe timeframe, Instrument? instrument, List<Candle> bars, int seriesId, bool atHistoryStart, bool loadingOlder, ReplaySnapshot? session, List<ReplayTrade> trades, bool playing, int speed, bool busy, bool unsaved, Failure? failure, List<ReplayCancelled> newlyCancelled, int noticeId, ReplayFileData? export
+ ReplayStatus status, InstrumentId? id, Timeframe timeframe, Instrument? instrument, List<Candle> bars, int seriesId, bool atHistoryStart, bool loadingOlder, ReplaySnapshot? session, List<ReplayTrade> trades, bool playing, int speed, bool busy, bool unsaved, Failure? failure, List<ReplayCancelled> newlyCancelled, int noticeId, bool filing
 });
 
 
@@ -341,7 +341,7 @@ class __$ReplayStateCopyWithImpl<$Res>
 
 /// Create a copy of ReplayState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? id = freezed,Object? timeframe = null,Object? instrument = freezed,Object? bars = null,Object? seriesId = null,Object? atHistoryStart = null,Object? loadingOlder = null,Object? session = freezed,Object? trades = null,Object? playing = null,Object? speed = null,Object? busy = null,Object? unsaved = null,Object? failure = freezed,Object? newlyCancelled = null,Object? noticeId = null,Object? export = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? id = freezed,Object? timeframe = null,Object? instrument = freezed,Object? bars = null,Object? seriesId = null,Object? atHistoryStart = null,Object? loadingOlder = null,Object? session = freezed,Object? trades = null,Object? playing = null,Object? speed = null,Object? busy = null,Object? unsaved = null,Object? failure = freezed,Object? newlyCancelled = null,Object? noticeId = null,Object? filing = null,}) {
   return _then(_ReplayState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as ReplayStatus,id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
@@ -360,8 +360,8 @@ as bool,unsaved: null == unsaved ? _self.unsaved : unsaved // ignore: cast_nulla
 as bool,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
 as Failure?,newlyCancelled: null == newlyCancelled ? _self._newlyCancelled : newlyCancelled // ignore: cast_nullable_to_non_nullable
 as List<ReplayCancelled>,noticeId: null == noticeId ? _self.noticeId : noticeId // ignore: cast_nullable_to_non_nullable
-as int,export: freezed == export ? _self.export : export // ignore: cast_nullable_to_non_nullable
-as ReplayFileData?,
+as int,filing: null == filing ? _self.filing : filing // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

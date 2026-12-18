@@ -61,4 +61,14 @@ abstract interface class ReplayRepository {
   Future<Either<Failure, ReplaySnapshot>> open(List<int> bytes);
 
   Future<Either<Failure, Unit>> exit();
+
+  /// A `.replay` file picked on the device; `null` when cancelled.
+  Future<Either<Failure, List<int>?>> pickFile();
+
+  /// Hands [file] to the share sheet; true when the user shared it.
+  /// [origin] anchors the sheet on tablets (left, top, width, height).
+  Future<Either<Failure, bool>> shareFile(
+    ReplayFileData file, {
+    (double, double, double, double)? origin,
+  });
 }

@@ -247,5 +247,8 @@
   "drawingsTake": "Тейк",
   "drawingsStop": "Стоп",
   "drawingsRr": "RR",
-  "drawingsOpen": "Открыта"
+  "drawingsOpen": "Открыта",
+  "replayOpenFile": "Открыть файл .replay",
+  "replayShare": "Поделиться сессией",
+  "replayShareFirst": "Сначала поделиться"
 }

@@ -849,4 +849,13 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get drawingsOpen => 'Открыта';
+
+  @override
+  String get replayOpenFile => 'Открыть файл .replay';
+
+  @override
+  String get replayShare => 'Поделиться сессией';
+
+  @override
+  String get replayShareFirst => 'Сначала поделиться';
 }

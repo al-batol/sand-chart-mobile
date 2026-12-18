@@ -667,5 +667,11 @@
   "drawingsRr": "RR",
   "@drawingsRr": {"description": "Label on a position drawing: reward to risk."},
   "drawingsOpen": "Open",
-  "@drawingsOpen": {"description": "Badge of a position not yet stopped or taken."}
+  "@drawingsOpen": {"description": "Badge of a position not yet stopped or taken."},
+  "replayOpenFile": "Open a .replay file",
+  "@replayOpenFile": {"description": "Tooltip: pick a .replay file (from this app or the desktop app) and open it."},
+  "replayShare": "Share the session",
+  "@replayShare": {"description": "Tooltip: save or send the session as a .replay file."},
+  "replayShareFirst": "Share first",
+  "@replayShareFirst": {"description": "Leave dialog button: keep the session by sharing it as a .replay file."}
 }
