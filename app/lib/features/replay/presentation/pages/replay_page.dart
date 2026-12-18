@@ -85,7 +85,8 @@ class _ReplayViewState extends State<ReplayView> {
   int? _picked;
 
   Future<bool> _confirmLeave(BuildContext context) async {
-    final state = context.read<ReplayBloc>().state;
+    final bloc = context.read<ReplayBloc>();
+    final state = bloc.state;
     if (!state.unsaved || state.trades.isEmpty) return true;
     final l10n = context.l10n;
     final leave = await showDialog<bool>(
@@ -99,6 +100,14 @@ class _ReplayViewState extends State<ReplayView> {
             child: Text(l10n.replayStay),
           ),
           TextButton(
+            key: const ValueKey('replay-leave-share'),
+            onPressed: () {
+              Navigator.pop(context, false);
+              bloc.add(const ReplayShareRequested());
+            },
+            child: Text(l10n.replayShareFirst),
+          ),
+          TextButton(
             key: const ValueKey('replay-leave'),
             onPressed: () => Navigator.pop(context, true),
             child: Text(l10n.replayLeave),
@@ -107,6 +116,14 @@ class _ReplayViewState extends State<ReplayView> {
       ),
     );
     return leave ?? false;
+  }
+
+  /// The button's box, where the share sheet points on tablets.
+  static (double, double, double, double)? _origin(BuildContext context) {
+    final box = context.findRenderObject();
+    if (box is! RenderBox || !box.hasSize) return null;
+    final at = box.localToGlobal(Offset.zero);
+    return (at.dx, at.dy, box.size.width, box.size.height);
   }
 
   void _notify(BuildContext context, ReplayState state) {
@@ -149,7 +166,8 @@ class _ReplayViewState extends State<ReplayView> {
         a.session?.finished != b.session?.finished ||
         a.session?.atEnd != b.session?.atEnd ||
         a.session?.newerError != b.session?.newerError ||
-        a.loadingOlder != b.loadingOlder,
+        a.loadingOlder != b.loadingOlder ||
+        a.filing != b.filing,
     builder: (context, state) => PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) async {
@@ -164,6 +182,33 @@ class _ReplayViewState extends State<ReplayView> {
             overflow: TextOverflow.ellipsis,
           ),
           actions: [
+            if (state.status != ReplayStatus.starting)
+              IconButton(
+                key: const ValueKey('replay-open-file'),
+                tooltip: context.l10n.replayOpenFile,
+                icon: const Icon(Icons.folder_open),
+                onPressed: state.filing
+                    ? null
+                    : () async {
+                        final bloc = context.read<ReplayBloc>();
+                        if (await _confirmLeave(context)) {
+                          bloc.add(const ReplayOpenFileRequested());
+                        }
+                      },
+              ),
+            if (state.status == ReplayStatus.ready)
+              Builder(
+                builder: (context) => IconButton(
+                  key: const ValueKey('replay-share'),
+                  tooltip: context.l10n.replayShare,
+                  icon: const Icon(Icons.ios_share),
+                  onPressed: state.filing
+                      ? null
+                      : () => context.read<ReplayBloc>().add(
+                          ReplayShareRequested(origin: _origin(context)),
+                        ),
+                ),
+              ),
             if (state.status == ReplayStatus.ready)
               IconButton(
                 key: const ValueKey('replay-restart'),

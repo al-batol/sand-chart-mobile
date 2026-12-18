@@ -40,3 +40,43 @@ class OpenReplayFile implements UseCase<ReplaySnapshot, List<int>> {
         )
       : _repository.open(bytes);
 }
+
+/// Picks a `.replay` file on the device; `null` when cancelled.
+@injectable
+class PickReplayFile implements UseCase<List<int>?, NoParams> {
+  const PickReplayFile(this._repository);
+
+  final ReplayRepository _repository;
+
+  @override
+  Future<Either<Failure, List<int>?>> call(NoParams _) =>
+      _repository.pickFile();
+}
+
+/// Writes the session as a `.replay` file and opens the share sheet with
+/// it; true when the user shared it.
+@injectable
+class ShareReplay implements UseCase<bool, ShareReplayParams> {
+  const ShareReplay(this._repository);
+
+  final ReplayRepository _repository;
+
+  @override
+  Future<Either<Failure, bool>> call(ShareReplayParams p) async {
+    final file = await _repository.export();
+    return switch (file) {
+      Left(:final value) => Left(value),
+      Right(:final value) => await _repository.shareFile(
+        value,
+        origin: p.origin,
+      ),
+    };
+  }
+}
+
+/// Where the share sheet is anchored on tablets: left, top, width, height.
+final class ShareReplayParams {
+  const ShareReplayParams({this.origin});
+
+  final (double, double, double, double)? origin;
+}

@@ -667,6 +667,199 @@ class AppLocalizationsRu extends AppLocalizations {
   String get replayExitUnfinished => 'не завершена';
 
   @override
+  String get drawingsTools => 'Инструменты рисования';
+
+  @override
+  String get drawingsGroupLines => 'Линии';
+
+  @override
+  String get drawingsGroupFib => 'Фибоначчи';
+
+  @override
+  String get drawingsGroupZones => 'Зоны';
+
+  @override
+  String get drawingsGroupPositions => 'Позиции';
+
+  @override
+  String get drawingsGroupNotes => 'Пометки';
+
+  @override
+  String get drawingsToolTrend => 'Линия тренда';
+
+  @override
+  String get drawingsToolRay => 'Луч';
+
+  @override
+  String get drawingsToolExtended => 'Продлённая линия';
+
+  @override
+  String get drawingsToolHline => 'Горизонтальная линия';
+
+  @override
+  String get drawingsToolHray => 'Горизонтальный луч';
+
+  @override
+  String get drawingsToolVline => 'Вертикальная линия';
+
+  @override
+  String get drawingsToolChannel => 'Параллельный канал';
+
+  @override
+  String get drawingsToolFib => 'Коррекция Фибоначчи';
+
+  @override
+  String get drawingsToolRect => 'Прямоугольник';
+
+  @override
+  String get drawingsToolLong => 'Длинная позиция';
+
+  @override
+  String get drawingsToolShort => 'Короткая позиция';
+
+  @override
+  String get drawingsToolText => 'Текст';
+
+  @override
+  String get drawingsToolArrow => 'Стрелка';
+
+  @override
+  String get drawingsToolNote => 'Заметка';
+
+  @override
+  String get drawingsToolBrush => 'Кисть';
+
+  @override
+  String get drawingsMagnet => 'Магнит';
+
+  @override
+  String get drawingsUndo => 'Отменить';
+
+  @override
+  String get drawingsRedo => 'Повторить';
+
+  @override
+  String get drawingsStopDrawing => 'Закончить рисование';
+
+  @override
+  String drawingsPlaceHint(String tool) {
+    return 'Нажмите на график или проведите, чтобы поставить: $tool';
+  }
+
+  @override
+  String get drawingsStyle => 'Стиль';
+
+  @override
+  String get drawingsLock => 'Закрепить';
+
+  @override
+  String get drawingsUnlock => 'Открепить';
+
+  @override
+  String get drawingsHide => 'Скрыть';
+
+  @override
+  String get drawingsDelete => 'Удалить';
+
+  @override
+  String get drawingsEditText => 'Изменить текст';
+
+  @override
+  String get drawingsColor => 'Цвет';
+
+  @override
+  String drawingsColorSlot(int n) {
+    return 'Цвет $n';
+  }
+
+  @override
+  String get drawingsWidth => 'Толщина';
+
+  @override
+  String get drawingsDashed => 'Пунктир';
+
+  @override
+  String get drawingsExtendLeft => 'Продлить влево';
+
+  @override
+  String get drawingsExtendRight => 'Продлить вправо';
+
+  @override
+  String get drawingsMiddleLine => 'Средняя линия';
+
+  @override
+  String get drawingsLogLine => 'Прямая на логарифмической шкале';
+
+  @override
+  String get drawingsTextSize => 'Размер';
+
+  @override
+  String get drawingsTextSmall => 'Мелкий';
+
+  @override
+  String get drawingsTextMedium => 'Средний';
+
+  @override
+  String get drawingsTextLarge => 'Крупный';
+
+  @override
+  String get drawingsFibLevels => 'Уровни';
+
+  @override
+  String get drawingsTextTitle => 'Текстовая метка';
+
+  @override
+  String get drawingsNoteTitle => 'Заметка к свече';
+
+  @override
+  String get drawingsTextHint => 'Введите текст метки';
+
+  @override
+  String get drawingsNoteHint => 'Введите заметку';
+
+  @override
+  String get drawingsSave => 'Сохранить';
+
+  @override
+  String get drawingsHideAll => 'Скрыть все рисунки';
+
+  @override
+  String get drawingsShowAll => 'Показать все рисунки';
+
+  @override
+  String drawingsShowHidden(int count) {
+    return 'Показать скрытые рисунки ($count)';
+  }
+
+  @override
+  String get drawingsSaveFailed =>
+      'Не удалось сохранить рисунок: показано сохранённое';
+
+  @override
+  String get drawingsLoadFailed => 'Не удалось загрузить рисунки';
+
+  @override
+  String get drawingsTake => 'Тейк';
+
+  @override
+  String get drawingsStop => 'Стоп';
+
+  @override
+  String get drawingsRr => 'RR';
+
+  @override
+  String get drawingsOpen => 'Открыта';
+
+  @override
+  String get replayOpenFile => 'Открыть файл .replay';
+
+  @override
+  String get replayShare => 'Поделиться сессией';
+
+  @override
+  String get replayShareFirst => 'Сначала поделиться';
+
+  @override
   String get indicatorsTitle => 'Индикаторы';
 
   @override

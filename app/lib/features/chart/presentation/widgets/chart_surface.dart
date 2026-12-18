@@ -6,6 +6,7 @@ import 'package:sandchart_mobile/core/theme/chart_style.dart';
 import 'package:sandchart_mobile/core/theme/tokens.dart';
 import 'package:sandchart_mobile/features/chart/presentation/bloc/chart_bloc.dart';
 import 'package:sandchart_mobile/features/chart/presentation/widgets/chart_feed.dart';
+import 'package:sandchart_mobile/features/drawings/presentation/widgets/drawings_overlay.dart';
 import 'package:sandchart_mobile/features/indicators/presentation/widgets/indicators_layer.dart';
 
 /// The renderer, fed from [ChartBloc]. Owns the [ChartController] so the
@@ -44,6 +45,39 @@ class _ChartSurfaceState extends State<ChartSurface> {
     super.dispose();
   }
 
+  /// The renderer with the drawings on top; both share [_controller].
+  Widget _chart(BuildContext context) {
+    final chart = Stack(
+      children: [
+        Positioned.fill(
+          child: SandchartChart(
+            controller: _controller,
+            style: context.chartStyle,
+            priceLevels: widget.priceLevels,
+            onNeedOlder: () =>
+                context.read<ChartBloc>().add(const ChartOlderRequested()),
+          ),
+        ),
+        Positioned.fill(
+          child: BlocBuilder<ChartBloc, ChartState>(
+            buildWhen: (a, b) =>
+                a.instrument != b.instrument ||
+                a.timeframe != b.timeframe ||
+                a.seriesId != b.seriesId ||
+                a.candles.length != b.candles.length,
+            builder: (context, s) => DrawingsOverlay(
+              chart: _controller,
+              instrument: s.instrument,
+              timeframe: s.timeframe,
+              bars: (s.seriesId, s.candles.length),
+            ),
+          ),
+        ),
+      ],
+    );
+    return chart;
+  }
+
   @override
   Widget build(BuildContext context) => BlocListener<ChartBloc, ChartState>(
     listener: (context, state) {}, // fed in listenWhen, which sees both states
@@ -52,18 +86,9 @@ class _ChartSurfaceState extends State<ChartSurface> {
       return false;
     },
     child: _withIndicators(
-      context,
       Stack(
         children: [
-          Positioned.fill(
-            child: SandchartChart(
-              controller: _controller,
-              style: context.chartStyle,
-              priceLevels: widget.priceLevels,
-              onNeedOlder: () =>
-                  context.read<ChartBloc>().add(const ChartOlderRequested()),
-            ),
-          ),
+          Positioned.fill(child: _chart(context)),
           if (widget.onSetAlert case final onSetAlert?)
             Positioned(
               left: Spacing.sm,
@@ -86,16 +111,17 @@ class _ChartSurfaceState extends State<ChartSurface> {
   );
 
   /// Indicators draw over the price area and add their own panes under it,
-  /// so they wrap the chart and its price-area buttons.
-  Widget _withIndicators(BuildContext context, Widget chart) {
-    final state = context.read<ChartBloc>().state;
-    final id = state.id;
-    if (id == null) return chart;
-    return IndicatorsLayer(
-      controller: _controller,
-      instrument: id,
-      timeframe: state.timeframe,
-      chart: chart,
-    );
-  }
+  /// so they wrap the chart, its drawings and its price-area buttons.
+  Widget _withIndicators(Widget chart) => BlocBuilder<ChartBloc, ChartState>(
+    buildWhen: (a, b) => a.id != b.id || a.timeframe != b.timeframe,
+    builder: (context, s) => switch (s.id) {
+      null => chart,
+      final id => IndicatorsLayer(
+        controller: _controller,
+        instrument: id,
+        timeframe: s.timeframe,
+        chart: chart,
+      ),
+    },
+  );
 }

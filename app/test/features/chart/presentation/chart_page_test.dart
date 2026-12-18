@@ -16,6 +16,7 @@ import 'package:sandchart_mobile/features/market/presentation/cubit/watchlist_cu
 import 'package:sandchart_mobile/features/market/presentation/widgets/watchlist_pane.dart';
 
 import '../../../helpers/pump_app.dart';
+import '../../drawings/fake_drawings_repository.dart';
 import '../../indicators/fake_indicators_repository.dart';
 import '../helpers.dart';
 
@@ -53,6 +54,7 @@ void main() {
   tearDown(getIt.reset);
 
   setUp(() {
+    registerFakeDrawingsBloc();
     registerFakeIndicatorsCubit();
     bloc = _MockChartBloc();
     connection = _MockConnectionCubit();
