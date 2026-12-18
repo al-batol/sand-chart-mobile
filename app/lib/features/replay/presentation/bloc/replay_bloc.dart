@@ -42,7 +42,8 @@ class ReplayBloc extends Bloc<ReplayEvent, ReplayState> {
     this._loadState,
     this._send,
     this._setAccount,
-    this._export,
+    this._share,
+    this._pick,
     this._open,
     this._exit, {
     @ignoreParam Random? random,
@@ -60,7 +61,8 @@ class ReplayBloc extends Bloc<ReplayEvent, ReplayState> {
   final LoadReplayState _loadState;
   final SendReplayCommand _send;
   final SetReplayAccount _setAccount;
-  final ExportReplay _export;
+  final ShareReplay _share;
+  final PickReplayFile _pick;
   final OpenReplayFile _open;
   final ExitReplay _exit;
   final Random _random;
@@ -121,10 +123,10 @@ class ReplayBloc extends Bloc<ReplayEvent, ReplayState> {
         await _command(command, emit);
       case ReplayAccountChanged(:final balance, :final feePpm):
         await _account(balance, feePpm, emit);
-      case ReplayExportRequested():
-        await _exportFile(emit);
-      case ReplayExportHandled(:final saved):
-        emit(state.copyWith(export: null, unsaved: state.unsaved && !saved));
+      case ReplayShareRequested(:final origin):
+        await _shareFile(origin, emit);
+      case ReplayOpenFileRequested():
+        await _pickFile(emit);
       case ReplayRestarted():
         await _restart(emit);
       case ReplayNoticeDismissed():
@@ -430,14 +432,35 @@ class ReplayBloc extends Bloc<ReplayEvent, ReplayState> {
     );
   }
 
-  Future<void> _exportFile(Emitter<ReplayState> emit) async {
+  Future<void> _shareFile(
+    (double, double, double, double)? origin,
+    Emitter<ReplayState> emit,
+  ) async {
     if (state.session == null) return;
     _stopPlaying(emit);
-    final result = await _export(const NoParams());
+    emit(state.copyWith(filing: true));
+    final result = await _share(ShareReplayParams(origin: origin));
+    emit(state.copyWith(filing: false));
     result.match(
       (failure) => _fail(failure, emit),
-      (file) => emit(state.copyWith(export: file)),
+      // Shared: the session is kept outside the app, leaving drops nothing.
+      (shared) => shared ? emit(state.copyWith(unsaved: false)) : null,
     );
+  }
+
+  Future<void> _pickFile(Emitter<ReplayState> emit) async {
+    _stopPlaying(emit);
+    emit(state.copyWith(filing: true));
+    final result = await _pick(const NoParams());
+    emit(state.copyWith(filing: false));
+    switch (result) {
+      case Left(value: final failure):
+        _fail(failure, emit);
+      case Right(value: final bytes?):
+        await _openFile(bytes, emit);
+      case Right(value: null):
+        break; // cancelled
+    }
   }
 
   Future<void> _restart(Emitter<ReplayState> emit) async {

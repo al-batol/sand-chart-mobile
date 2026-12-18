@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:sandchart_chart/sandchart_chart.dart';
 
+import 'package:sandchart_mobile/core/di/injection.dart';
 import 'package:sandchart_mobile/core/error/failures.dart';
 import 'package:sandchart_mobile/features/chart/domain/entities/timeframe.dart';
 import 'package:sandchart_mobile/features/chart/presentation/bloc/chart_bloc.dart';
@@ -15,6 +16,7 @@ import 'package:sandchart_mobile/features/market/presentation/cubit/watchlist_cu
 import 'package:sandchart_mobile/features/market/presentation/widgets/watchlist_pane.dart';
 
 import '../../../helpers/pump_app.dart';
+import '../../drawings/fake_drawings_repository.dart';
 import '../helpers.dart';
 
 class _MockChartBloc extends MockBloc<ChartEvent, ChartState>
@@ -48,7 +50,10 @@ void main() {
 
   setUpAll(() => registerFallbackValue(const ChartRetried()));
 
+  tearDown(getIt.reset);
+
   setUp(() {
+    registerFakeDrawingsBloc();
     bloc = _MockChartBloc();
     connection = _MockConnectionCubit();
     when(() => connection.state).thenReturn(ConnectionStatus.live);

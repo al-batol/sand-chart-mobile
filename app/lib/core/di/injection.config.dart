@@ -108,6 +108,8 @@ import 'package:sandchart_mobile/features/market/presentation/bloc/search_bloc.d
     as _i547;
 import 'package:sandchart_mobile/features/market/presentation/cubit/watchlist_cubit.dart'
     as _i386;
+import 'package:sandchart_mobile/features/replay/data/datasources/replay_device_files.dart'
+    as _i696;
 import 'package:sandchart_mobile/features/replay/data/datasources/replay_engine_data_source.dart'
     as _i417;
 import 'package:sandchart_mobile/features/replay/data/repositories/replay_repository_impl.dart'
@@ -167,6 +169,9 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i1024.AppInfoEngineDataSource(),
     );
     gh.lazySingleton<_i68.AlertNotifier>(() => _i492.LocalAlertNotifier());
+    gh.lazySingleton<_i696.ReplayDeviceFiles>(
+      () => _i696.ReplayDeviceFilesImpl(),
+    );
     gh.factory<_i24.NotifyFiredAlert>(
       () => _i24.NotifyFiredAlert(gh<_i68.AlertNotifier>()),
     );
@@ -192,6 +197,12 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i224.MarketEngineDataSource(gh<_i527.EngineHandle>()),
     );
     gh.lazySingleton<_i361.Dio>(() => coreModule.dio(gh<_i317.HostPolicy>()));
+    gh.lazySingleton<_i351.ReplayRepository>(
+      () => _i214.ReplayRepositoryImpl(
+        gh<_i417.ReplayDataSource>(),
+        gh<_i696.ReplayDeviceFiles>(),
+      ),
+    );
     gh.lazySingleton<_i776.ChartDataSource>(
       () => _i776.ChartEngineDataSource(gh<_i527.EngineHandle>()),
     );
@@ -207,9 +218,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i341.GetAppInfo>(
       () => _i341.GetAppInfo(gh<_i1002.AppInfoRepository>()),
     );
-    gh.lazySingleton<_i351.ReplayRepository>(
-      () => _i214.ReplayRepositoryImpl(gh<_i417.ReplayDataSource>()),
-    );
     gh.lazySingleton<_i211.ConnectionRepository>(
       () => _i72.ConnectionRepositoryImpl(gh<_i807.ConnectionDataSource>()),
     );
@@ -224,6 +232,12 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i725.OpenReplayFile>(
       () => _i725.OpenReplayFile(gh<_i351.ReplayRepository>()),
+    );
+    gh.factory<_i725.PickReplayFile>(
+      () => _i725.PickReplayFile(gh<_i351.ReplayRepository>()),
+    );
+    gh.factory<_i725.ShareReplay>(
+      () => _i725.ShareReplay(gh<_i351.ReplayRepository>()),
     );
     gh.factory<_i840.LoadStartCandles>(
       () => _i840.LoadStartCandles(gh<_i351.ReplayRepository>()),
@@ -322,20 +336,6 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i407.WatchFiredAlerts(gh<_i94.AlertsRepository>()),
     );
     gh.factory<_i74.AboutCubit>(() => _i74.AboutCubit(gh<_i341.GetAppInfo>()));
-    gh.factory<_i926.ReplayBloc>(
-      () => _i926.ReplayBloc(
-        gh<_i840.LoadStartCandles>(),
-        gh<_i840.StartReplay>(),
-        gh<_i840.StepReplay>(),
-        gh<_i840.StepReplayUntilExit>(),
-        gh<_i840.LoadReplayState>(),
-        gh<_i946.SendReplayCommand>(),
-        gh<_i946.SetReplayAccount>(),
-        gh<_i725.ExportReplay>(),
-        gh<_i725.OpenReplayFile>(),
-        gh<_i840.ExitReplay>(),
-      ),
-    );
     gh.factory<_i1023.DrawingsBloc>(
       () => _i1023.DrawingsBloc(
         gh<_i337.LoadDrawings>(),
@@ -396,6 +396,21 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i1046.PickIndicatorFile(
         gh<_i448.IndicatorFilePicker>(),
         gh<_i448.IndicatorsRepository>(),
+      ),
+    );
+    gh.factory<_i926.ReplayBloc>(
+      () => _i926.ReplayBloc(
+        gh<_i840.LoadStartCandles>(),
+        gh<_i840.StartReplay>(),
+        gh<_i840.StepReplay>(),
+        gh<_i840.StepReplayUntilExit>(),
+        gh<_i840.LoadReplayState>(),
+        gh<_i946.SendReplayCommand>(),
+        gh<_i946.SetReplayAccount>(),
+        gh<_i725.ShareReplay>(),
+        gh<_i725.PickReplayFile>(),
+        gh<_i725.OpenReplayFile>(),
+        gh<_i840.ExitReplay>(),
       ),
     );
     gh.factory<_i280.GetLastChart>(

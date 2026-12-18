@@ -146,4 +146,32 @@ void main() {
       verifyNever(() => repo.open(any()));
     });
   });
+
+  group('ShareReplay', () {
+    const file = ReplayFileData(name: 'a.replay', bytes: [1]);
+
+    test('exports, then shares with the origin', () async {
+      when(() => repo.export()).thenAnswer((_) async => const Right(file));
+      when(() => repo.shareFile(file, origin: (1, 2, 3, 4)))
+          .thenAnswer((_) async => const Right(true));
+      expect(
+        await ShareReplay(repo)(const ShareReplayParams(origin: (1, 2, 3, 4))),
+        const Right<Failure, bool>(true),
+      );
+    });
+
+    test('a failed export shares nothing', () async {
+      when(() => repo.export())
+          .thenAnswer((_) async => const Left(UnexpectedFailure('no session')));
+      final r = await ShareReplay(repo)(const ShareReplayParams());
+      expect(r.getLeft().toNullable(), isA<UnexpectedFailure>());
+      verifyNever(() => repo.shareFile(file));
+    });
+  });
+
+  test('PickReplayFile calls through', () async {
+    when(() => repo.pickFile()).thenAnswer((_) async => const Right([7]));
+    final r = await PickReplayFile(repo)(const NoParams());
+    expect(r.getRight().toNullable(), [7]);
+  });
 }

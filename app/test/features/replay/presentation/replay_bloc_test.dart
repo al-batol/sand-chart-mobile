@@ -149,6 +149,22 @@ class _FakeRepository implements ReplayRepository {
     return r;
   }
 
+  List<int>? picked = const [1, 2];
+  bool shareResult = true;
+  final List<(String, (double, double, double, double)?)> shares = [];
+
+  @override
+  Future<Either<Failure, List<int>?>> pickFile() async => _or(picked);
+
+  @override
+  Future<Either<Failure, bool>> shareFile(
+    ReplayFileData file, {
+    (double, double, double, double)? origin,
+  }) async {
+    shares.add((file.name, origin));
+    return _or(shareResult);
+  }
+
   @override
   Future<Either<Failure, Unit>> exit() async {
     exits++;
@@ -168,7 +184,8 @@ void main() {
     LoadReplayState(repo),
     SendReplayCommand(repo),
     SetReplayAccount(repo),
-    ExportReplay(repo),
+    ShareReplay(repo),
+    PickReplayFile(repo),
     OpenReplayFile(repo),
     ExitReplay(repo),
     random: random,
@@ -473,18 +490,64 @@ void main() {
   });
 
   group('files', () {
-    test('export hands a file over, and sharing marks it saved', () async {
+    test('sharing hands the file over and marks it saved', () async {
       final bloc = await running();
       bloc.add(const ReplayStepped());
       await bloc.stream.firstWhere((s) => s.unsaved);
-      bloc.add(const ReplayExportRequested());
-      final s = await bloc.stream.firstWhere((s) => s.export != null);
-      expect(s.export!.name, 'BTCUSDT-1h.replay');
-      bloc.add(const ReplayExportHandled(saved: true));
-      final done = await bloc.stream.firstWhere((s) => s.export == null);
-      expect(done.unsaved, isFalse);
+      bloc.add(const ReplayShareRequested(origin: (1, 2, 3, 4)));
+      final done = await bloc.stream.firstWhere((s) => !s.unsaved);
+      expect(done.filing, isFalse);
+      expect(repo.shares, [('BTCUSDT-1h.replay', (1.0, 2.0, 3.0, 4.0))]);
       await bloc.close();
     });
+
+    test('a dismissed share sheet keeps the session unsaved', () async {
+      final bloc = await running();
+      repo.shareResult = false;
+      bloc.add(const ReplayStepped());
+      await bloc.stream.firstWhere((s) => s.unsaved);
+      bloc.add(const ReplayShareRequested());
+      await bloc.stream.firstWhere((s) => s.filing);
+      final s = await bloc.stream.firstWhere((s) => !s.filing);
+      expect(s.unsaved, isTrue);
+      expect(repo.shares, hasLength(1));
+      await bloc.close();
+    });
+
+    blocTest<ReplayBloc, ReplayState>(
+      'a picked file opens as the session',
+      build: build,
+      act: (b) => b.add(const ReplayOpenFileRequested()),
+      verify: (b) {
+        expect(b.state.status, ReplayStatus.ready);
+        expect(b.state.filing, isFalse);
+        // Opened, then exited when the bloc closed.
+        expect(repo.exits, 1);
+      },
+    );
+
+    blocTest<ReplayBloc, ReplayState>(
+      'a cancelled pick changes nothing',
+      build: build,
+      setUp: () => repo.picked = null,
+      act: (b) => b.add(const ReplayOpenFileRequested()),
+      verify: (b) {
+        expect(b.state.status, ReplayStatus.initial);
+        expect(b.state.failure, isNull);
+        expect(repo.isOpen, isFalse);
+      },
+    );
+
+    blocTest<ReplayBloc, ReplayState>(
+      'a failed pick shows a notice',
+      build: build,
+      setUp: () => repo.failNext = const InvalidInputFailure('too big'),
+      act: (b) => b.add(const ReplayOpenFileRequested()),
+      verify: (b) {
+        expect(b.state.failure, isA<InvalidInputFailure>());
+        expect(repo.isOpen, isFalse);
+      },
+    );
 
     blocTest<ReplayBloc, ReplayState>(
       'a file opens as the session, also without picking',
