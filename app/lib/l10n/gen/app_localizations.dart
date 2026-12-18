@@ -1217,6 +1217,360 @@ abstract class AppLocalizations {
   /// **'unfinished'**
   String get replayExitUnfinished;
 
+  /// Button and sheet title that opens the drawing tools.
+  ///
+  /// In en, this message translates to:
+  /// **'Drawing tools'**
+  String get drawingsTools;
+
+  /// Tool group: trend lines, levels, channels.
+  ///
+  /// In en, this message translates to:
+  /// **'Lines'**
+  String get drawingsGroupLines;
+
+  /// Tool group: Fibonacci tools.
+  ///
+  /// In en, this message translates to:
+  /// **'Fibonacci'**
+  String get drawingsGroupFib;
+
+  /// Tool group: rectangles.
+  ///
+  /// In en, this message translates to:
+  /// **'Zones'**
+  String get drawingsGroupZones;
+
+  /// Tool group: long and short positions.
+  ///
+  /// In en, this message translates to:
+  /// **'Positions'**
+  String get drawingsGroupPositions;
+
+  /// Tool group: text, arrows, notes, brush.
+  ///
+  /// In en, this message translates to:
+  /// **'Annotations'**
+  String get drawingsGroupNotes;
+
+  /// Tool name.
+  ///
+  /// In en, this message translates to:
+  /// **'Trend line'**
+  String get drawingsToolTrend;
+
+  /// Tool name: a trend line running on past its second point.
+  ///
+  /// In en, this message translates to:
+  /// **'Ray'**
+  String get drawingsToolRay;
+
+  /// Tool name: a trend line running past both points.
+  ///
+  /// In en, this message translates to:
+  /// **'Extended line'**
+  String get drawingsToolExtended;
+
+  /// Tool name.
+  ///
+  /// In en, this message translates to:
+  /// **'Horizontal line'**
+  String get drawingsToolHline;
+
+  /// Tool name.
+  ///
+  /// In en, this message translates to:
+  /// **'Horizontal ray'**
+  String get drawingsToolHray;
+
+  /// Tool name.
+  ///
+  /// In en, this message translates to:
+  /// **'Vertical line'**
+  String get drawingsToolVline;
+
+  /// Tool name.
+  ///
+  /// In en, this message translates to:
+  /// **'Parallel channel'**
+  String get drawingsToolChannel;
+
+  /// Tool name.
+  ///
+  /// In en, this message translates to:
+  /// **'Fibonacci retracement'**
+  String get drawingsToolFib;
+
+  /// Tool name.
+  ///
+  /// In en, this message translates to:
+  /// **'Rectangle'**
+  String get drawingsToolRect;
+
+  /// Tool name.
+  ///
+  /// In en, this message translates to:
+  /// **'Long position'**
+  String get drawingsToolLong;
+
+  /// Tool name.
+  ///
+  /// In en, this message translates to:
+  /// **'Short position'**
+  String get drawingsToolShort;
+
+  /// Tool name: a text label.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get drawingsToolText;
+
+  /// Tool name.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrow'**
+  String get drawingsToolArrow;
+
+  /// Tool name: a note on a bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get drawingsToolNote;
+
+  /// Tool name: free-hand drawing.
+  ///
+  /// In en, this message translates to:
+  /// **'Brush'**
+  String get drawingsToolBrush;
+
+  /// Toggle: snap points to the open, high, low or close of the bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Magnet'**
+  String get drawingsMagnet;
+
+  /// Undo the last drawing change.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get drawingsUndo;
+
+  /// Redo the last undone drawing change.
+  ///
+  /// In en, this message translates to:
+  /// **'Redo'**
+  String get drawingsRedo;
+
+  /// Puts the picked drawing tool down.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop drawing'**
+  String get drawingsStopDrawing;
+
+  /// Hint while a tool is picked.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the chart or drag to place: {tool}'**
+  String drawingsPlaceHint(String tool);
+
+  /// Opens the style sheet of the selected drawing.
+  ///
+  /// In en, this message translates to:
+  /// **'Style'**
+  String get drawingsStyle;
+
+  /// Locks the selected drawing so it cannot move.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock'**
+  String get drawingsLock;
+
+  /// Unlocks the selected drawing.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock'**
+  String get drawingsUnlock;
+
+  /// Hides the selected drawing.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get drawingsHide;
+
+  /// Deletes the selected drawing.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get drawingsDelete;
+
+  /// Opens the editor of a text label or note.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit text'**
+  String get drawingsEditText;
+
+  /// Style sheet section.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour'**
+  String get drawingsColor;
+
+  /// Accessibility label of a palette swatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour {n}'**
+  String drawingsColorSlot(int n);
+
+  /// Style sheet section: line width.
+  ///
+  /// In en, this message translates to:
+  /// **'Width'**
+  String get drawingsWidth;
+
+  /// Style option.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashed'**
+  String get drawingsDashed;
+
+  /// Style option of lines and channels.
+  ///
+  /// In en, this message translates to:
+  /// **'Extend left'**
+  String get drawingsExtendLeft;
+
+  /// Style option of lines, channels, rectangles.
+  ///
+  /// In en, this message translates to:
+  /// **'Extend right'**
+  String get drawingsExtendRight;
+
+  /// Style option of a channel.
+  ///
+  /// In en, this message translates to:
+  /// **'Middle line'**
+  String get drawingsMiddleLine;
+
+  /// Style option of trend lines and channels.
+  ///
+  /// In en, this message translates to:
+  /// **'Straight on the log scale'**
+  String get drawingsLogLine;
+
+  /// Style option of a text label.
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get drawingsTextSize;
+
+  /// Text label size.
+  ///
+  /// In en, this message translates to:
+  /// **'Small'**
+  String get drawingsTextSmall;
+
+  /// Text label size.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get drawingsTextMedium;
+
+  /// Text label size.
+  ///
+  /// In en, this message translates to:
+  /// **'Large'**
+  String get drawingsTextLarge;
+
+  /// Style section of a Fibonacci retracement.
+  ///
+  /// In en, this message translates to:
+  /// **'Levels'**
+  String get drawingsFibLevels;
+
+  /// Title of the text label editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Text label'**
+  String get drawingsTextTitle;
+
+  /// Title of the note editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Note on the bar'**
+  String get drawingsNoteTitle;
+
+  /// Placeholder of the text label editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the label'**
+  String get drawingsTextHint;
+
+  /// Placeholder of the note editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a note'**
+  String get drawingsNoteHint;
+
+  /// Saves the text of a label or note.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get drawingsSave;
+
+  /// Menu item.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide all drawings'**
+  String get drawingsHideAll;
+
+  /// Menu item.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all drawings'**
+  String get drawingsShowAll;
+
+  /// Menu item; count of drawings hidden one by one.
+  ///
+  /// In en, this message translates to:
+  /// **'Show hidden drawings ({count})'**
+  String drawingsShowHidden(int count);
+
+  /// Banner when saving a drawing failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save the drawing: showing what is saved'**
+  String get drawingsSaveFailed;
+
+  /// Banner when the drawings could not be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the drawings'**
+  String get drawingsLoadFailed;
+
+  /// Label on a position drawing: take profit.
+  ///
+  /// In en, this message translates to:
+  /// **'Take'**
+  String get drawingsTake;
+
+  /// Label on a position drawing: stop loss.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get drawingsStop;
+
+  /// Label on a position drawing: reward to risk.
+  ///
+  /// In en, this message translates to:
+  /// **'RR'**
+  String get drawingsRr;
+
+  /// Badge of a position not yet stopped or taken.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get drawingsOpen;
+
   /// Tooltip: pick a .replay file (from this app or the desktop app) and open it.
   ///
   /// In en, this message translates to:

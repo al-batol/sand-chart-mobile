@@ -664,6 +664,190 @@ class AppLocalizationsEn extends AppLocalizations {
   String get replayExitUnfinished => 'unfinished';
 
   @override
+  String get drawingsTools => 'Drawing tools';
+
+  @override
+  String get drawingsGroupLines => 'Lines';
+
+  @override
+  String get drawingsGroupFib => 'Fibonacci';
+
+  @override
+  String get drawingsGroupZones => 'Zones';
+
+  @override
+  String get drawingsGroupPositions => 'Positions';
+
+  @override
+  String get drawingsGroupNotes => 'Annotations';
+
+  @override
+  String get drawingsToolTrend => 'Trend line';
+
+  @override
+  String get drawingsToolRay => 'Ray';
+
+  @override
+  String get drawingsToolExtended => 'Extended line';
+
+  @override
+  String get drawingsToolHline => 'Horizontal line';
+
+  @override
+  String get drawingsToolHray => 'Horizontal ray';
+
+  @override
+  String get drawingsToolVline => 'Vertical line';
+
+  @override
+  String get drawingsToolChannel => 'Parallel channel';
+
+  @override
+  String get drawingsToolFib => 'Fibonacci retracement';
+
+  @override
+  String get drawingsToolRect => 'Rectangle';
+
+  @override
+  String get drawingsToolLong => 'Long position';
+
+  @override
+  String get drawingsToolShort => 'Short position';
+
+  @override
+  String get drawingsToolText => 'Text';
+
+  @override
+  String get drawingsToolArrow => 'Arrow';
+
+  @override
+  String get drawingsToolNote => 'Note';
+
+  @override
+  String get drawingsToolBrush => 'Brush';
+
+  @override
+  String get drawingsMagnet => 'Magnet';
+
+  @override
+  String get drawingsUndo => 'Undo';
+
+  @override
+  String get drawingsRedo => 'Redo';
+
+  @override
+  String get drawingsStopDrawing => 'Stop drawing';
+
+  @override
+  String drawingsPlaceHint(String tool) {
+    return 'Tap the chart or drag to place: $tool';
+  }
+
+  @override
+  String get drawingsStyle => 'Style';
+
+  @override
+  String get drawingsLock => 'Lock';
+
+  @override
+  String get drawingsUnlock => 'Unlock';
+
+  @override
+  String get drawingsHide => 'Hide';
+
+  @override
+  String get drawingsDelete => 'Delete';
+
+  @override
+  String get drawingsEditText => 'Edit text';
+
+  @override
+  String get drawingsColor => 'Colour';
+
+  @override
+  String drawingsColorSlot(int n) {
+    return 'Colour $n';
+  }
+
+  @override
+  String get drawingsWidth => 'Width';
+
+  @override
+  String get drawingsDashed => 'Dashed';
+
+  @override
+  String get drawingsExtendLeft => 'Extend left';
+
+  @override
+  String get drawingsExtendRight => 'Extend right';
+
+  @override
+  String get drawingsMiddleLine => 'Middle line';
+
+  @override
+  String get drawingsLogLine => 'Straight on the log scale';
+
+  @override
+  String get drawingsTextSize => 'Size';
+
+  @override
+  String get drawingsTextSmall => 'Small';
+
+  @override
+  String get drawingsTextMedium => 'Medium';
+
+  @override
+  String get drawingsTextLarge => 'Large';
+
+  @override
+  String get drawingsFibLevels => 'Levels';
+
+  @override
+  String get drawingsTextTitle => 'Text label';
+
+  @override
+  String get drawingsNoteTitle => 'Note on the bar';
+
+  @override
+  String get drawingsTextHint => 'Write the label';
+
+  @override
+  String get drawingsNoteHint => 'Write a note';
+
+  @override
+  String get drawingsSave => 'Save';
+
+  @override
+  String get drawingsHideAll => 'Hide all drawings';
+
+  @override
+  String get drawingsShowAll => 'Show all drawings';
+
+  @override
+  String drawingsShowHidden(int count) {
+    return 'Show hidden drawings ($count)';
+  }
+
+  @override
+  String get drawingsSaveFailed =>
+      'Couldn\'t save the drawing: showing what is saved';
+
+  @override
+  String get drawingsLoadFailed => 'Couldn\'t load the drawings';
+
+  @override
+  String get drawingsTake => 'Take';
+
+  @override
+  String get drawingsStop => 'Stop';
+
+  @override
+  String get drawingsRr => 'RR';
+
+  @override
+  String get drawingsOpen => 'Open';
+
+  @override
   String get replayOpenFile => 'Open a .replay file';
 
   @override

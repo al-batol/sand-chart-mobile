@@ -40,7 +40,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.13.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 1186168960;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 800314640;
 
 // Section: executor
 
@@ -98,6 +98,56 @@ fn wire__crate__api__engine__SandchartEngine_allowed_hosts_impl(
         },
     )
 }
+fn wire__crate__api__engine__SandchartEngine_chart_indicators_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "SandchartEngine_chart_indicators",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SandchartEngine>,
+            >>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, crate::api::dto::BridgeError>((move || {
+                    let mut api_that_guard = None;
+                    let decode_indices_ =
+                        flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                            flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                &api_that, 0, false,
+                            ),
+                        ]);
+                    for i in decode_indices_ {
+                        match i {
+                            0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                            _ => unreachable!(),
+                        }
+                    }
+                    let api_that_guard = api_that_guard.unwrap();
+                    let output_ok =
+                        crate::api::engine::SandchartEngine::chart_indicators(&*api_that_guard)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
 fn wire__crate__api__engine__SandchartEngine_clear_module_data_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -144,6 +194,65 @@ fn wire__crate__api__engine__SandchartEngine_clear_module_data_impl(
                     let output_ok = crate::api::engine::SandchartEngine::clear_module_data(
                         &*api_that_guard,
                         api_id,
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__engine__SandchartEngine_compute_indicators_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "SandchartEngine_compute_indicators",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SandchartEngine>,
+            >>::sse_decode(&mut deserializer);
+            let api_source = <String>::sse_decode(&mut deserializer);
+            let api_symbol = <String>::sse_decode(&mut deserializer);
+            let api_timeframe = <String>::sse_decode(&mut deserializer);
+            let api_from_time = <i64>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, crate::api::dto::BridgeError>((move || {
+                    let mut api_that_guard = None;
+                    let decode_indices_ =
+                        flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                            flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                &api_that, 0, false,
+                            ),
+                        ]);
+                    for i in decode_indices_ {
+                        match i {
+                            0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                            _ => unreachable!(),
+                        }
+                    }
+                    let api_that_guard = api_that_guard.unwrap();
+                    let output_ok = crate::api::engine::SandchartEngine::compute_indicators(
+                        &*api_that_guard,
+                        api_source,
+                        api_symbol,
+                        api_timeframe,
+                        api_from_time,
                     )?;
                     std::result::Result::Ok(output_ok)
                 })())
@@ -250,6 +359,163 @@ fn wire__crate__api__engine__SandchartEngine_delete_drawings_impl(
                     let output_ok = crate::api::engine::SandchartEngine::delete_drawings(
                         &*api_that_guard,
                         api_ids,
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__engine__SandchartEngine_indicators_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "SandchartEngine_indicators",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SandchartEngine>,
+            >>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let mut api_that_guard = None;
+                    let decode_indices_ =
+                        flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                            flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                &api_that, 0, false,
+                            ),
+                        ]);
+                    for i in decode_indices_ {
+                        match i {
+                            0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                            _ => unreachable!(),
+                        }
+                    }
+                    let api_that_guard = api_that_guard.unwrap();
+                    let output_ok = Ok::<_, ()>(crate::api::engine::SandchartEngine::indicators(
+                        &*api_that_guard,
+                    ))?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__engine__SandchartEngine_inspect_indicator_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "SandchartEngine_inspect_indicator",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SandchartEngine>,
+            >>::sse_decode(&mut deserializer);
+            let api_bytes = <Vec<u8>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, crate::api::dto::BridgeError>((move || {
+                    let mut api_that_guard = None;
+                    let decode_indices_ =
+                        flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                            flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                &api_that, 0, false,
+                            ),
+                        ]);
+                    for i in decode_indices_ {
+                        match i {
+                            0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                            _ => unreachable!(),
+                        }
+                    }
+                    let api_that_guard = api_that_guard.unwrap();
+                    let output_ok = crate::api::engine::SandchartEngine::inspect_indicator(
+                        &*api_that_guard,
+                        api_bytes,
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__engine__SandchartEngine_install_indicator_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "SandchartEngine_install_indicator",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SandchartEngine>,
+            >>::sse_decode(&mut deserializer);
+            let api_bytes = <Vec<u8>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, crate::api::dto::BridgeError>((move || {
+                    let mut api_that_guard = None;
+                    let decode_indices_ =
+                        flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                            flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                &api_that, 0, false,
+                            ),
+                        ]);
+                    for i in decode_indices_ {
+                        match i {
+                            0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                            _ => unreachable!(),
+                        }
+                    }
+                    let api_that_guard = api_that_guard.unwrap();
+                    let output_ok = crate::api::engine::SandchartEngine::install_indicator(
+                        &*api_that_guard,
+                        api_bytes,
                     )?;
                     std::result::Result::Ok(output_ok)
                 })())
@@ -471,6 +737,54 @@ fn wire__crate__api__engine__SandchartEngine_load_chart_impl(
         },
     )
 }
+fn wire__crate__api__engine__SandchartEngine_max_indicator_bars_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "SandchartEngine_max_indicator_bars",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SandchartEngine>,
+            >>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let mut api_that_guard = None;
+                let decode_indices_ =
+                    flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                        flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                            &api_that, 0, false,
+                        ),
+                    ]);
+                for i in decode_indices_ {
+                    match i {
+                        0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                        _ => unreachable!(),
+                    }
+                }
+                let api_that_guard = api_that_guard.unwrap();
+                let output_ok = Ok::<_, ()>(
+                    crate::api::engine::SandchartEngine::max_indicator_bars(&*api_that_guard),
+                )?;
+                std::result::Result::Ok(output_ok)
+            })())
+        },
+    )
+}
 fn wire__crate__api__engine__SandchartEngine_modules_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -660,6 +974,59 @@ fn wire__crate__api__engine__SandchartEngine_rearm_alert_impl(
                     let api_that_guard = api_that_guard.unwrap();
                     let output_ok =
                         crate::api::engine::SandchartEngine::rearm_alert(&*api_that_guard, api_id)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__engine__SandchartEngine_remove_indicator_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "SandchartEngine_remove_indicator",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SandchartEngine>,
+            >>::sse_decode(&mut deserializer);
+            let api_id = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, crate::api::dto::BridgeError>((move || {
+                    let mut api_that_guard = None;
+                    let decode_indices_ =
+                        flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                            flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                &api_that, 0, false,
+                            ),
+                        ]);
+                    for i in decode_indices_ {
+                        match i {
+                            0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                            _ => unreachable!(),
+                        }
+                    }
+                    let api_that_guard = api_that_guard.unwrap();
+                    let output_ok = crate::api::engine::SandchartEngine::remove_indicator(
+                        &*api_that_guard,
+                        api_id,
+                    )?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -1651,6 +2018,60 @@ fn wire__crate__api__engine__SandchartEngine_set_alert_impl(
                     let output_ok = crate::api::engine::SandchartEngine::set_alert(
                         &*api_that_guard,
                         api_alert,
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__engine__SandchartEngine_set_chart_indicators_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "SandchartEngine_set_chart_indicators",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SandchartEngine>,
+            >>::sse_decode(&mut deserializer);
+            let api_items =
+                <Vec<crate::api::indicators::IndicatorInstanceDto>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, crate::api::dto::BridgeError>((move || {
+                    let mut api_that_guard = None;
+                    let decode_indices_ =
+                        flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                            flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                                &api_that, 0, false,
+                            ),
+                        ]);
+                    for i in decode_indices_ {
+                        match i {
+                            0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                            _ => unreachable!(),
+                        }
+                    }
+                    let api_that_guard = api_that_guard.unwrap();
+                    let output_ok = crate::api::engine::SandchartEngine::set_chart_indicators(
+                        &*api_that_guard,
+                        api_items,
                     )?;
                     std::result::Result::Ok(output_ok)
                 })())
@@ -2682,6 +3103,20 @@ impl SseDecode for f64 {
     }
 }
 
+impl SseDecode for crate::api::indicators::FailedIndicatorDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_id = <String>::sse_decode(deserializer);
+        let mut var_builtin = <bool>::sse_decode(deserializer);
+        let mut var_error = <String>::sse_decode(deserializer);
+        return crate::api::indicators::FailedIndicatorDto {
+            id: var_id,
+            builtin: var_builtin,
+            error: var_error,
+        };
+    }
+}
+
 impl SseDecode for crate::api::settings::HostDto {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -2724,6 +3159,107 @@ impl SseDecode for i64 {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         deserializer.cursor.read_i64::<NativeEndian>().unwrap()
+    }
+}
+
+impl SseDecode for crate::api::indicators::IndicatorInfoDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_meta = <crate::api::indicators::IndicatorMetaDto>::sse_decode(deserializer);
+        let mut var_builtin = <bool>::sse_decode(deserializer);
+        let mut var_repaints = <bool>::sse_decode(deserializer);
+        return crate::api::indicators::IndicatorInfoDto {
+            meta: var_meta,
+            builtin: var_builtin,
+            repaints: var_repaints,
+        };
+    }
+}
+
+impl SseDecode for crate::api::indicators::IndicatorInstanceDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_instance = <String>::sse_decode(deserializer);
+        let mut var_moduleId = <String>::sse_decode(deserializer);
+        let mut var_params = <Vec<crate::api::indicators::NamedParamDto>>::sse_decode(deserializer);
+        let mut var_colors =
+            <Vec<crate::api::indicators::SeriesColorDto>>::sse_decode(deserializer);
+        let mut var_hidden = <bool>::sse_decode(deserializer);
+        return crate::api::indicators::IndicatorInstanceDto {
+            instance: var_instance,
+            module_id: var_moduleId,
+            params: var_params,
+            colors: var_colors,
+            hidden: var_hidden,
+        };
+    }
+}
+
+impl SseDecode for crate::api::indicators::IndicatorListDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_indicators =
+            <Vec<crate::api::indicators::IndicatorInfoDto>>::sse_decode(deserializer);
+        let mut var_failed =
+            <Vec<crate::api::indicators::FailedIndicatorDto>>::sse_decode(deserializer);
+        let mut var_error = <Option<String>>::sse_decode(deserializer);
+        return crate::api::indicators::IndicatorListDto {
+            indicators: var_indicators,
+            failed: var_failed,
+            error: var_error,
+        };
+    }
+}
+
+impl SseDecode for crate::api::indicators::IndicatorMetaDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_id = <String>::sse_decode(deserializer);
+        let mut var_name = <String>::sse_decode(deserializer);
+        let mut var_version = <String>::sse_decode(deserializer);
+        let mut var_description = <String>::sse_decode(deserializer);
+        let mut var_params = <Vec<crate::api::indicators::ParamSpecDto>>::sse_decode(deserializer);
+        let mut var_series = <Vec<crate::api::indicators::SeriesSpecDto>>::sse_decode(deserializer);
+        return crate::api::indicators::IndicatorMetaDto {
+            id: var_id,
+            name: var_name,
+            version: var_version,
+            description: var_description,
+            params: var_params,
+            series: var_series,
+        };
+    }
+}
+
+impl SseDecode for crate::api::indicators::IndicatorResultDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_instance = <String>::sse_decode(deserializer);
+        let mut var_error = <Option<String>>::sse_decode(deserializer);
+        let mut var_firstTime = <i64>::sse_decode(deserializer);
+        let mut var_lastTime = <i64>::sse_decode(deserializer);
+        let mut var_series = <Vec<crate::api::indicators::SeriesOutDto>>::sse_decode(deserializer);
+        let mut var_log = <String>::sse_decode(deserializer);
+        return crate::api::indicators::IndicatorResultDto {
+            instance: var_instance,
+            error: var_error,
+            first_time: var_firstTime,
+            last_time: var_lastTime,
+            series: var_series,
+            log: var_log,
+        };
+    }
+}
+
+impl SseDecode for crate::api::indicators::InspectionDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_meta = <crate::api::indicators::IndicatorMetaDto>::sse_decode(deserializer);
+        let mut var_replaces = <Option<String>>::sse_decode(deserializer);
+        return crate::api::indicators::InspectionDto {
+            meta: var_meta,
+            replaces: var_replaces,
+        };
     }
 }
 
@@ -2821,6 +3357,20 @@ impl SseDecode for Vec<crate::api::drawings::DrawingDto> {
     }
 }
 
+impl SseDecode for Vec<crate::api::indicators::FailedIndicatorDto> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::indicators::FailedIndicatorDto>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
 impl SseDecode for Vec<crate::api::settings::HostDto> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -2828,6 +3378,48 @@ impl SseDecode for Vec<crate::api::settings::HostDto> {
         let mut ans_ = Vec::with_capacity(len_ as usize);
         for idx_ in 0..len_ {
             ans_.push(<crate::api::settings::HostDto>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::indicators::IndicatorInfoDto> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::indicators::IndicatorInfoDto>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::indicators::IndicatorInstanceDto> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::indicators::IndicatorInstanceDto>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::indicators::IndicatorResultDto> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::indicators::IndicatorResultDto>::sse_decode(
+                deserializer,
+            ));
         }
         return ans_;
     }
@@ -2859,6 +3451,20 @@ impl SseDecode for Vec<crate::api::market::InstrumentKeyDto> {
     }
 }
 
+impl SseDecode for Vec<crate::api::indicators::MarkerDto> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::indicators::MarkerDto>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
 impl SseDecode for Vec<crate::api::settings::ModuleDto> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -2866,6 +3472,34 @@ impl SseDecode for Vec<crate::api::settings::ModuleDto> {
         let mut ans_ = Vec::with_capacity(len_ as usize);
         for idx_ in 0..len_ {
             ans_.push(<crate::api::settings::ModuleDto>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::indicators::NamedParamDto> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::indicators::NamedParamDto>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::indicators::ParamSpecDto> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::indicators::ParamSpecDto>::sse_decode(
+                deserializer,
+            ));
         }
         return ans_;
     }
@@ -2894,6 +3528,18 @@ impl SseDecode for Vec<crate::api::drawings::PositionOutcomeDto> {
             ans_.push(<crate::api::drawings::PositionOutcomeDto>::sse_decode(
                 deserializer,
             ));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<f64> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<f64>::sse_decode(deserializer));
         }
         return ans_;
     }
@@ -2944,6 +3590,48 @@ impl SseDecode for Vec<crate::api::replay::ReplayOrderDto> {
         let mut ans_ = Vec::with_capacity(len_ as usize);
         for idx_ in 0..len_ {
             ans_.push(<crate::api::replay::ReplayOrderDto>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::indicators::SeriesColorDto> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::indicators::SeriesColorDto>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::indicators::SeriesOutDto> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::indicators::SeriesOutDto>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::indicators::SeriesSpecDto> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::indicators::SeriesSpecDto>::sse_decode(
                 deserializer,
             ));
         }
@@ -3018,6 +3706,33 @@ impl SseDecode for crate::api::chart::LiveEventKind {
     }
 }
 
+impl SseDecode for crate::api::indicators::MarkerDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_index = <u32>::sse_decode(deserializer);
+        let mut var_shape = <crate::api::indicators::MarkerShapeDto>::sse_decode(deserializer);
+        let mut var_text = <Option<String>>::sse_decode(deserializer);
+        return crate::api::indicators::MarkerDto {
+            index: var_index,
+            shape: var_shape,
+            text: var_text,
+        };
+    }
+}
+
+impl SseDecode for crate::api::indicators::MarkerShapeDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::indicators::MarkerShapeDto::Up,
+            1 => crate::api::indicators::MarkerShapeDto::Down,
+            2 => crate::api::indicators::MarkerShapeDto::Dot,
+            _ => unreachable!("Invalid variant for MarkerShapeDto: {}", inner),
+        };
+    }
+}
+
 impl SseDecode for crate::api::settings::ModuleDto {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -3047,6 +3762,18 @@ impl SseDecode for crate::api::settings::ModuleSwitchDto {
             1 => crate::api::settings::ModuleSwitchDto::DefaultOn,
             2 => crate::api::settings::ModuleSwitchDto::OptIn,
             _ => unreachable!("Invalid variant for ModuleSwitchDto: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::indicators::NamedParamDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_name = <String>::sse_decode(deserializer);
+        let mut var_value = <crate::api::indicators::ParamValueDto>::sse_decode(deserializer);
+        return crate::api::indicators::NamedParamDto {
+            name: var_name,
+            value: var_value,
         };
     }
 }
@@ -3087,6 +3814,17 @@ impl SseDecode for Option<crate::api::alerts::AlertDto> {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         if (<bool>::sse_decode(deserializer)) {
             return Some(<crate::api::alerts::AlertDto>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<bool> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<bool>::sse_decode(deserializer));
         } else {
             return None;
         }
@@ -3136,6 +3874,77 @@ impl SseDecode for Option<crate::api::replay::ReplayPositionDto> {
         } else {
             return None;
         }
+    }
+}
+
+impl SseDecode for crate::api::indicators::PaneDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::indicators::PaneDto::Price,
+            1 => crate::api::indicators::PaneDto::Own,
+            _ => unreachable!("Invalid variant for PaneDto: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::indicators::ParamKindDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::indicators::ParamKindDto::Int,
+            1 => crate::api::indicators::ParamKindDto::Float,
+            2 => crate::api::indicators::ParamKindDto::Boolean,
+            3 => crate::api::indicators::ParamKindDto::Choice,
+            _ => unreachable!("Invalid variant for ParamKindDto: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::indicators::ParamSpecDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_id = <String>::sse_decode(deserializer);
+        let mut var_label = <String>::sse_decode(deserializer);
+        let mut var_kind = <crate::api::indicators::ParamKindDto>::sse_decode(deserializer);
+        let mut var_minInt = <Option<i64>>::sse_decode(deserializer);
+        let mut var_maxInt = <Option<i64>>::sse_decode(deserializer);
+        let mut var_minFloat = <Option<f64>>::sse_decode(deserializer);
+        let mut var_maxFloat = <Option<f64>>::sse_decode(deserializer);
+        let mut var_choices = <Vec<String>>::sse_decode(deserializer);
+        let mut var_defaultValue =
+            <crate::api::indicators::ParamValueDto>::sse_decode(deserializer);
+        return crate::api::indicators::ParamSpecDto {
+            id: var_id,
+            label: var_label,
+            kind: var_kind,
+            min_int: var_minInt,
+            max_int: var_maxInt,
+            min_float: var_minFloat,
+            max_float: var_maxFloat,
+            choices: var_choices,
+            default_value: var_defaultValue,
+        };
+    }
+}
+
+impl SseDecode for crate::api::indicators::ParamValueDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_kind = <crate::api::indicators::ParamKindDto>::sse_decode(deserializer);
+        let mut var_intValue = <Option<i64>>::sse_decode(deserializer);
+        let mut var_floatValue = <Option<f64>>::sse_decode(deserializer);
+        let mut var_boolValue = <Option<bool>>::sse_decode(deserializer);
+        let mut var_choiceValue = <Option<String>>::sse_decode(deserializer);
+        return crate::api::indicators::ParamValueDto {
+            kind: var_kind,
+            int_value: var_intValue,
+            float_value: var_floatValue,
+            bool_value: var_boolValue,
+            choice_value: var_choiceValue,
+        };
     }
 }
 
@@ -3436,6 +4245,68 @@ impl SseDecode for crate::api::replay::ReplayStopped {
     }
 }
 
+impl SseDecode for crate::api::indicators::SeriesColorDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_series = <String>::sse_decode(deserializer);
+        let mut var_color = <u8>::sse_decode(deserializer);
+        return crate::api::indicators::SeriesColorDto {
+            series: var_series,
+            color: var_color,
+        };
+    }
+}
+
+impl SseDecode for crate::api::indicators::SeriesKindDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::indicators::SeriesKindDto::Line,
+            1 => crate::api::indicators::SeriesKindDto::Histogram,
+            2 => crate::api::indicators::SeriesKindDto::Markers,
+            3 => crate::api::indicators::SeriesKindDto::Band,
+            _ => unreachable!("Invalid variant for SeriesKindDto: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::indicators::SeriesOutDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_id = <String>::sse_decode(deserializer);
+        let mut var_values = <Vec<f64>>::sse_decode(deserializer);
+        let mut var_markers = <Vec<crate::api::indicators::MarkerDto>>::sse_decode(deserializer);
+        return crate::api::indicators::SeriesOutDto {
+            id: var_id,
+            values: var_values,
+            markers: var_markers,
+        };
+    }
+}
+
+impl SseDecode for crate::api::indicators::SeriesSpecDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_id = <String>::sse_decode(deserializer);
+        let mut var_label = <String>::sse_decode(deserializer);
+        let mut var_kind = <crate::api::indicators::SeriesKindDto>::sse_decode(deserializer);
+        let mut var_bandFrom = <Option<String>>::sse_decode(deserializer);
+        let mut var_bandTo = <Option<String>>::sse_decode(deserializer);
+        let mut var_pane = <crate::api::indicators::PaneDto>::sse_decode(deserializer);
+        let mut var_color = <u8>::sse_decode(deserializer);
+        return crate::api::indicators::SeriesSpecDto {
+            id: var_id,
+            label: var_label,
+            kind: var_kind,
+            band_from: var_bandFrom,
+            band_to: var_bandTo,
+            pane: var_pane,
+            color: var_color,
+        };
+    }
+}
+
 impl SseDecode for crate::api::settings::SettingDto {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -3582,247 +4453,289 @@ fn pde_ffi_dispatcher_primary_impl(
             rust_vec_len,
             data_len,
         ),
-        2 => wire__crate__api__engine__SandchartEngine_clear_module_data_impl(
+        2 => wire__crate__api__engine__SandchartEngine_chart_indicators_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        3 => wire__crate__api__engine__SandchartEngine_delete_alert_impl(
+        3 => wire__crate__api__engine__SandchartEngine_clear_module_data_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        4 => wire__crate__api__engine__SandchartEngine_delete_drawings_impl(
+        4 => wire__crate__api__engine__SandchartEngine_compute_indicators_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        5 => wire__crate__api__engine__SandchartEngine_last_chart_impl(
+        5 => wire__crate__api__engine__SandchartEngine_delete_alert_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        6 => wire__crate__api__engine__SandchartEngine_list_alerts_impl(
+        6 => wire__crate__api__engine__SandchartEngine_delete_drawings_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        7 => wire__crate__api__engine__SandchartEngine_list_drawings_impl(
+        7 => wire__crate__api__engine__SandchartEngine_indicators_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        8 => wire__crate__api__engine__SandchartEngine_load_chart_impl(
+        8 => wire__crate__api__engine__SandchartEngine_inspect_indicator_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        9 => wire__crate__api__engine__SandchartEngine_modules_impl(
+        9 => wire__crate__api__engine__SandchartEngine_install_indicator_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        10 => {
+        10 => wire__crate__api__engine__SandchartEngine_last_chart_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        11 => wire__crate__api__engine__SandchartEngine_list_alerts_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        12 => wire__crate__api__engine__SandchartEngine_list_drawings_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        13 => wire__crate__api__engine__SandchartEngine_load_chart_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        15 => wire__crate__api__engine__SandchartEngine_modules_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        16 => {
             wire__crate__api__engine__SandchartEngine_open_impl(port, ptr, rust_vec_len, data_len)
         }
-        11 => wire__crate__api__engine__SandchartEngine_position_outcomes_impl(
+        17 => wire__crate__api__engine__SandchartEngine_position_outcomes_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        12 => wire__crate__api__engine__SandchartEngine_rearm_alert_impl(
+        18 => wire__crate__api__engine__SandchartEngine_rearm_alert_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        13 => wire__crate__api__engine__SandchartEngine_replay_cancel_impl(
+        19 => wire__crate__api__engine__SandchartEngine_remove_indicator_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        14 => wire__crate__api__engine__SandchartEngine_replay_close_impl(
+        20 => wire__crate__api__engine__SandchartEngine_replay_cancel_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        15 => wire__crate__api__engine__SandchartEngine_replay_exit_impl(
+        21 => wire__crate__api__engine__SandchartEngine_replay_close_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        16 => wire__crate__api__engine__SandchartEngine_replay_export_impl(
+        22 => wire__crate__api__engine__SandchartEngine_replay_exit_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        17 => wire__crate__api__engine__SandchartEngine_replay_file_name_impl(
+        23 => wire__crate__api__engine__SandchartEngine_replay_export_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        18 => wire__crate__api__engine__SandchartEngine_replay_modify_impl(
+        24 => wire__crate__api__engine__SandchartEngine_replay_file_name_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        19 => wire__crate__api__engine__SandchartEngine_replay_open_impl(
+        25 => wire__crate__api__engine__SandchartEngine_replay_modify_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        20 => wire__crate__api__engine__SandchartEngine_replay_order_impl(
+        26 => wire__crate__api__engine__SandchartEngine_replay_open_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        21 => wire__crate__api__engine__SandchartEngine_replay_protect_impl(
+        27 => wire__crate__api__engine__SandchartEngine_replay_order_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        22 => wire__crate__api__engine__SandchartEngine_replay_set_account_impl(
+        28 => wire__crate__api__engine__SandchartEngine_replay_protect_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        23 => wire__crate__api__engine__SandchartEngine_replay_start_impl(
+        29 => wire__crate__api__engine__SandchartEngine_replay_set_account_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        24 => wire__crate__api__engine__SandchartEngine_replay_start_near_impl(
+        30 => wire__crate__api__engine__SandchartEngine_replay_start_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        25 => wire__crate__api__engine__SandchartEngine_replay_state_impl(
+        31 => wire__crate__api__engine__SandchartEngine_replay_start_near_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        26 => wire__crate__api__engine__SandchartEngine_replay_step_impl(
+        32 => wire__crate__api__engine__SandchartEngine_replay_state_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        27 => wire__crate__api__engine__SandchartEngine_replay_step_until_exit_impl(
+        33 => wire__crate__api__engine__SandchartEngine_replay_step_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        28 => wire__crate__api__engine__SandchartEngine_save_drawings_impl(
+        34 => wire__crate__api__engine__SandchartEngine_replay_step_until_exit_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        29 => {
+        35 => wire__crate__api__engine__SandchartEngine_save_drawings_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        36 => {
             wire__crate__api__engine__SandchartEngine_search_impl(port, ptr, rust_vec_len, data_len)
         }
-        30 => wire__crate__api__engine__SandchartEngine_set_alert_impl(
+        37 => wire__crate__api__engine__SandchartEngine_set_alert_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        31 => wire__crate__api__engine__SandchartEngine_set_last_chart_impl(
+        38 => wire__crate__api__engine__SandchartEngine_set_chart_indicators_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        32 => wire__crate__api__engine__SandchartEngine_set_module_enabled_impl(
+        39 => wire__crate__api__engine__SandchartEngine_set_last_chart_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        33 => wire__crate__api__engine__SandchartEngine_set_setting_impl(
+        40 => wire__crate__api__engine__SandchartEngine_set_module_enabled_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        34 => wire__crate__api__engine__SandchartEngine_set_watchlist_impl(
+        41 => wire__crate__api__engine__SandchartEngine_set_setting_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        35 => wire__crate__api__engine__SandchartEngine_settings_impl(
+        42 => wire__crate__api__engine__SandchartEngine_set_watchlist_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        36 => wire__crate__api__engine__SandchartEngine_sync_instruments_impl(
+        43 => wire__crate__api__engine__SandchartEngine_settings_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        37 => wire__crate__api__engine__SandchartEngine_watch_alerts_impl(
+        44 => wire__crate__api__engine__SandchartEngine_sync_instruments_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        38 => wire__crate__api__engine__SandchartEngine_watch_connection_impl(
+        45 => wire__crate__api__engine__SandchartEngine_watch_alerts_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        39 => wire__crate__api__engine__SandchartEngine_watch_live_impl(
+        46 => wire__crate__api__engine__SandchartEngine_watch_connection_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        40 => wire__crate__api__engine__SandchartEngine_watch_settings_impl(
+        47 => wire__crate__api__engine__SandchartEngine_watch_live_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        41 => wire__crate__api__engine__SandchartEngine_watchlist_impl(
+        48 => wire__crate__api__engine__SandchartEngine_watch_settings_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        42 => wire__crate__api__engine__SandchartEngine_watchlist_quotes_impl(
+        49 => wire__crate__api__engine__SandchartEngine_watchlist_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        45 => wire__crate__api__meta__init_app_impl(port, ptr, rust_vec_len, data_len),
+        50 => wire__crate__api__engine__SandchartEngine_watchlist_quotes_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        53 => wire__crate__api__meta__init_app_impl(port, ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -3835,8 +4748,13 @@ fn pde_ffi_dispatcher_sync_impl(
 ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
     // Codec=Pde (Serialization + dispatch), see doc to use other codecs
     match func_id {
-        43 => wire__crate__api__meta__bridge_version_impl(ptr, rust_vec_len, data_len),
-        44 => wire__crate__api__meta__core_revision_impl(ptr, rust_vec_len, data_len),
+        14 => wire__crate__api__engine__SandchartEngine_max_indicator_bars_impl(
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        51 => wire__crate__api__meta__bridge_version_impl(ptr, rust_vec_len, data_len),
+        52 => wire__crate__api__meta__core_revision_impl(ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -4082,6 +5000,28 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::drawings::DrawingDto>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::indicators::FailedIndicatorDto {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.id.into_into_dart().into_dart(),
+            self.builtin.into_into_dart().into_dart(),
+            self.error.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::indicators::FailedIndicatorDto
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::indicators::FailedIndicatorDto>
+    for crate::api::indicators::FailedIndicatorDto
+{
+    fn into_into_dart(self) -> crate::api::indicators::FailedIndicatorDto {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::settings::HostDto {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -4121,6 +5061,145 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::settings::HostRoleDto>
     for crate::api::settings::HostRoleDto
 {
     fn into_into_dart(self) -> crate::api::settings::HostRoleDto {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::indicators::IndicatorInfoDto {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.meta.into_into_dart().into_dart(),
+            self.builtin.into_into_dart().into_dart(),
+            self.repaints.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::indicators::IndicatorInfoDto
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::indicators::IndicatorInfoDto>
+    for crate::api::indicators::IndicatorInfoDto
+{
+    fn into_into_dart(self) -> crate::api::indicators::IndicatorInfoDto {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::indicators::IndicatorInstanceDto {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.instance.into_into_dart().into_dart(),
+            self.module_id.into_into_dart().into_dart(),
+            self.params.into_into_dart().into_dart(),
+            self.colors.into_into_dart().into_dart(),
+            self.hidden.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::indicators::IndicatorInstanceDto
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::indicators::IndicatorInstanceDto>
+    for crate::api::indicators::IndicatorInstanceDto
+{
+    fn into_into_dart(self) -> crate::api::indicators::IndicatorInstanceDto {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::indicators::IndicatorListDto {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.indicators.into_into_dart().into_dart(),
+            self.failed.into_into_dart().into_dart(),
+            self.error.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::indicators::IndicatorListDto
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::indicators::IndicatorListDto>
+    for crate::api::indicators::IndicatorListDto
+{
+    fn into_into_dart(self) -> crate::api::indicators::IndicatorListDto {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::indicators::IndicatorMetaDto {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.id.into_into_dart().into_dart(),
+            self.name.into_into_dart().into_dart(),
+            self.version.into_into_dart().into_dart(),
+            self.description.into_into_dart().into_dart(),
+            self.params.into_into_dart().into_dart(),
+            self.series.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::indicators::IndicatorMetaDto
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::indicators::IndicatorMetaDto>
+    for crate::api::indicators::IndicatorMetaDto
+{
+    fn into_into_dart(self) -> crate::api::indicators::IndicatorMetaDto {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::indicators::IndicatorResultDto {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.instance.into_into_dart().into_dart(),
+            self.error.into_into_dart().into_dart(),
+            self.first_time.into_into_dart().into_dart(),
+            self.last_time.into_into_dart().into_dart(),
+            self.series.into_into_dart().into_dart(),
+            self.log.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::indicators::IndicatorResultDto
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::indicators::IndicatorResultDto>
+    for crate::api::indicators::IndicatorResultDto
+{
+    fn into_into_dart(self) -> crate::api::indicators::IndicatorResultDto {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::indicators::InspectionDto {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.meta.into_into_dart().into_dart(),
+            self.replaces.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::indicators::InspectionDto
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::indicators::InspectionDto>
+    for crate::api::indicators::InspectionDto
+{
+    fn into_into_dart(self) -> crate::api::indicators::InspectionDto {
         self
     }
 }
@@ -4238,6 +5317,50 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::chart::LiveEventKind>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::indicators::MarkerDto {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.index.into_into_dart().into_dart(),
+            self.shape.into_into_dart().into_dart(),
+            self.text.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::indicators::MarkerDto
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::indicators::MarkerDto>
+    for crate::api::indicators::MarkerDto
+{
+    fn into_into_dart(self) -> crate::api::indicators::MarkerDto {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::indicators::MarkerShapeDto {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Up => 0.into_dart(),
+            Self::Down => 1.into_dart(),
+            Self::Dot => 2.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::indicators::MarkerShapeDto
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::indicators::MarkerShapeDto>
+    for crate::api::indicators::MarkerShapeDto
+{
+    fn into_into_dart(self) -> crate::api::indicators::MarkerShapeDto {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::settings::ModuleDto {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -4285,6 +5408,27 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::settings::ModuleSwitchDto>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::indicators::NamedParamDto {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.name.into_into_dart().into_dart(),
+            self.value.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::indicators::NamedParamDto
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::indicators::NamedParamDto>
+    for crate::api::indicators::NamedParamDto
+{
+    fn into_into_dart(self) -> crate::api::indicators::NamedParamDto {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::alerts::NewAlertDto {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -4306,6 +5450,102 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::alerts::NewAlertDto>
     for crate::api::alerts::NewAlertDto
 {
     fn into_into_dart(self) -> crate::api::alerts::NewAlertDto {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::indicators::PaneDto {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Price => 0.into_dart(),
+            Self::Own => 1.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::indicators::PaneDto
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::indicators::PaneDto>
+    for crate::api::indicators::PaneDto
+{
+    fn into_into_dart(self) -> crate::api::indicators::PaneDto {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::indicators::ParamKindDto {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Int => 0.into_dart(),
+            Self::Float => 1.into_dart(),
+            Self::Boolean => 2.into_dart(),
+            Self::Choice => 3.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::indicators::ParamKindDto
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::indicators::ParamKindDto>
+    for crate::api::indicators::ParamKindDto
+{
+    fn into_into_dart(self) -> crate::api::indicators::ParamKindDto {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::indicators::ParamSpecDto {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.id.into_into_dart().into_dart(),
+            self.label.into_into_dart().into_dart(),
+            self.kind.into_into_dart().into_dart(),
+            self.min_int.into_into_dart().into_dart(),
+            self.max_int.into_into_dart().into_dart(),
+            self.min_float.into_into_dart().into_dart(),
+            self.max_float.into_into_dart().into_dart(),
+            self.choices.into_into_dart().into_dart(),
+            self.default_value.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::indicators::ParamSpecDto
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::indicators::ParamSpecDto>
+    for crate::api::indicators::ParamSpecDto
+{
+    fn into_into_dart(self) -> crate::api::indicators::ParamSpecDto {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::indicators::ParamValueDto {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.kind.into_into_dart().into_dart(),
+            self.int_value.into_into_dart().into_dart(),
+            self.float_value.into_into_dart().into_dart(),
+            self.bool_value.into_into_dart().into_dart(),
+            self.choice_value.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::indicators::ParamValueDto
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::indicators::ParamValueDto>
+    for crate::api::indicators::ParamValueDto
+{
+    fn into_into_dart(self) -> crate::api::indicators::ParamValueDto {
         self
     }
 }
@@ -4681,6 +5921,98 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::replay::ReplayStopped>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::indicators::SeriesColorDto {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.series.into_into_dart().into_dart(),
+            self.color.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::indicators::SeriesColorDto
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::indicators::SeriesColorDto>
+    for crate::api::indicators::SeriesColorDto
+{
+    fn into_into_dart(self) -> crate::api::indicators::SeriesColorDto {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::indicators::SeriesKindDto {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Line => 0.into_dart(),
+            Self::Histogram => 1.into_dart(),
+            Self::Markers => 2.into_dart(),
+            Self::Band => 3.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::indicators::SeriesKindDto
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::indicators::SeriesKindDto>
+    for crate::api::indicators::SeriesKindDto
+{
+    fn into_into_dart(self) -> crate::api::indicators::SeriesKindDto {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::indicators::SeriesOutDto {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.id.into_into_dart().into_dart(),
+            self.values.into_into_dart().into_dart(),
+            self.markers.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::indicators::SeriesOutDto
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::indicators::SeriesOutDto>
+    for crate::api::indicators::SeriesOutDto
+{
+    fn into_into_dart(self) -> crate::api::indicators::SeriesOutDto {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::indicators::SeriesSpecDto {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.id.into_into_dart().into_dart(),
+            self.label.into_into_dart().into_dart(),
+            self.kind.into_into_dart().into_dart(),
+            self.band_from.into_into_dart().into_dart(),
+            self.band_to.into_into_dart().into_dart(),
+            self.pane.into_into_dart().into_dart(),
+            self.color.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::indicators::SeriesSpecDto
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::indicators::SeriesSpecDto>
+    for crate::api::indicators::SeriesSpecDto
+{
+    fn into_into_dart(self) -> crate::api::indicators::SeriesSpecDto {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::settings::SettingDto {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -5013,6 +6345,15 @@ impl SseEncode for f64 {
     }
 }
 
+impl SseEncode for crate::api::indicators::FailedIndicatorDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.id, serializer);
+        <bool>::sse_encode(self.builtin, serializer);
+        <String>::sse_encode(self.error, serializer);
+    }
+}
+
 impl SseEncode for crate::api::settings::HostDto {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -5052,6 +6393,67 @@ impl SseEncode for i64 {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         serializer.cursor.write_i64::<NativeEndian>(self).unwrap();
+    }
+}
+
+impl SseEncode for crate::api::indicators::IndicatorInfoDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::api::indicators::IndicatorMetaDto>::sse_encode(self.meta, serializer);
+        <bool>::sse_encode(self.builtin, serializer);
+        <bool>::sse_encode(self.repaints, serializer);
+    }
+}
+
+impl SseEncode for crate::api::indicators::IndicatorInstanceDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.instance, serializer);
+        <String>::sse_encode(self.module_id, serializer);
+        <Vec<crate::api::indicators::NamedParamDto>>::sse_encode(self.params, serializer);
+        <Vec<crate::api::indicators::SeriesColorDto>>::sse_encode(self.colors, serializer);
+        <bool>::sse_encode(self.hidden, serializer);
+    }
+}
+
+impl SseEncode for crate::api::indicators::IndicatorListDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<crate::api::indicators::IndicatorInfoDto>>::sse_encode(self.indicators, serializer);
+        <Vec<crate::api::indicators::FailedIndicatorDto>>::sse_encode(self.failed, serializer);
+        <Option<String>>::sse_encode(self.error, serializer);
+    }
+}
+
+impl SseEncode for crate::api::indicators::IndicatorMetaDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.id, serializer);
+        <String>::sse_encode(self.name, serializer);
+        <String>::sse_encode(self.version, serializer);
+        <String>::sse_encode(self.description, serializer);
+        <Vec<crate::api::indicators::ParamSpecDto>>::sse_encode(self.params, serializer);
+        <Vec<crate::api::indicators::SeriesSpecDto>>::sse_encode(self.series, serializer);
+    }
+}
+
+impl SseEncode for crate::api::indicators::IndicatorResultDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.instance, serializer);
+        <Option<String>>::sse_encode(self.error, serializer);
+        <i64>::sse_encode(self.first_time, serializer);
+        <i64>::sse_encode(self.last_time, serializer);
+        <Vec<crate::api::indicators::SeriesOutDto>>::sse_encode(self.series, serializer);
+        <String>::sse_encode(self.log, serializer);
+    }
+}
+
+impl SseEncode for crate::api::indicators::InspectionDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::api::indicators::IndicatorMetaDto>::sse_encode(self.meta, serializer);
+        <Option<String>>::sse_encode(self.replaces, serializer);
     }
 }
 
@@ -5124,12 +6526,52 @@ impl SseEncode for Vec<crate::api::drawings::DrawingDto> {
     }
 }
 
+impl SseEncode for Vec<crate::api::indicators::FailedIndicatorDto> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::indicators::FailedIndicatorDto>::sse_encode(item, serializer);
+        }
+    }
+}
+
 impl SseEncode for Vec<crate::api::settings::HostDto> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <i32>::sse_encode(self.len() as _, serializer);
         for item in self {
             <crate::api::settings::HostDto>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::indicators::IndicatorInfoDto> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::indicators::IndicatorInfoDto>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::indicators::IndicatorInstanceDto> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::indicators::IndicatorInstanceDto>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::indicators::IndicatorResultDto> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::indicators::IndicatorResultDto>::sse_encode(item, serializer);
         }
     }
 }
@@ -5154,12 +6596,42 @@ impl SseEncode for Vec<crate::api::market::InstrumentKeyDto> {
     }
 }
 
+impl SseEncode for Vec<crate::api::indicators::MarkerDto> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::indicators::MarkerDto>::sse_encode(item, serializer);
+        }
+    }
+}
+
 impl SseEncode for Vec<crate::api::settings::ModuleDto> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <i32>::sse_encode(self.len() as _, serializer);
         for item in self {
             <crate::api::settings::ModuleDto>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::indicators::NamedParamDto> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::indicators::NamedParamDto>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::indicators::ParamSpecDto> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::indicators::ParamSpecDto>::sse_encode(item, serializer);
         }
     }
 }
@@ -5180,6 +6652,16 @@ impl SseEncode for Vec<crate::api::drawings::PositionOutcomeDto> {
         <i32>::sse_encode(self.len() as _, serializer);
         for item in self {
             <crate::api::drawings::PositionOutcomeDto>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<f64> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <f64>::sse_encode(item, serializer);
         }
     }
 }
@@ -5220,6 +6702,36 @@ impl SseEncode for Vec<crate::api::replay::ReplayOrderDto> {
         <i32>::sse_encode(self.len() as _, serializer);
         for item in self {
             <crate::api::replay::ReplayOrderDto>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::indicators::SeriesColorDto> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::indicators::SeriesColorDto>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::indicators::SeriesOutDto> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::indicators::SeriesOutDto>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::indicators::SeriesSpecDto> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::indicators::SeriesSpecDto>::sse_encode(item, serializer);
         }
     }
 }
@@ -5281,6 +6793,32 @@ impl SseEncode for crate::api::chart::LiveEventKind {
     }
 }
 
+impl SseEncode for crate::api::indicators::MarkerDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <u32>::sse_encode(self.index, serializer);
+        <crate::api::indicators::MarkerShapeDto>::sse_encode(self.shape, serializer);
+        <Option<String>>::sse_encode(self.text, serializer);
+    }
+}
+
+impl SseEncode for crate::api::indicators::MarkerShapeDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::indicators::MarkerShapeDto::Up => 0,
+                crate::api::indicators::MarkerShapeDto::Down => 1,
+                crate::api::indicators::MarkerShapeDto::Dot => 2,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
 impl SseEncode for crate::api::settings::ModuleDto {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -5307,6 +6845,14 @@ impl SseEncode for crate::api::settings::ModuleSwitchDto {
             },
             serializer,
         );
+    }
+}
+
+impl SseEncode for crate::api::indicators::NamedParamDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.name, serializer);
+        <crate::api::indicators::ParamValueDto>::sse_encode(self.value, serializer);
     }
 }
 
@@ -5338,6 +6884,16 @@ impl SseEncode for Option<crate::api::alerts::AlertDto> {
         <bool>::sse_encode(self.is_some(), serializer);
         if let Some(value) = self {
             <crate::api::alerts::AlertDto>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<bool> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <bool>::sse_encode(value, serializer);
         }
     }
 }
@@ -5379,6 +6935,66 @@ impl SseEncode for Option<crate::api::replay::ReplayPositionDto> {
         if let Some(value) = self {
             <crate::api::replay::ReplayPositionDto>::sse_encode(value, serializer);
         }
+    }
+}
+
+impl SseEncode for crate::api::indicators::PaneDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::indicators::PaneDto::Price => 0,
+                crate::api::indicators::PaneDto::Own => 1,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::indicators::ParamKindDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::indicators::ParamKindDto::Int => 0,
+                crate::api::indicators::ParamKindDto::Float => 1,
+                crate::api::indicators::ParamKindDto::Boolean => 2,
+                crate::api::indicators::ParamKindDto::Choice => 3,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::indicators::ParamSpecDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.id, serializer);
+        <String>::sse_encode(self.label, serializer);
+        <crate::api::indicators::ParamKindDto>::sse_encode(self.kind, serializer);
+        <Option<i64>>::sse_encode(self.min_int, serializer);
+        <Option<i64>>::sse_encode(self.max_int, serializer);
+        <Option<f64>>::sse_encode(self.min_float, serializer);
+        <Option<f64>>::sse_encode(self.max_float, serializer);
+        <Vec<String>>::sse_encode(self.choices, serializer);
+        <crate::api::indicators::ParamValueDto>::sse_encode(self.default_value, serializer);
+    }
+}
+
+impl SseEncode for crate::api::indicators::ParamValueDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::api::indicators::ParamKindDto>::sse_encode(self.kind, serializer);
+        <Option<i64>>::sse_encode(self.int_value, serializer);
+        <Option<f64>>::sse_encode(self.float_value, serializer);
+        <Option<bool>>::sse_encode(self.bool_value, serializer);
+        <Option<String>>::sse_encode(self.choice_value, serializer);
     }
 }
 
@@ -5606,6 +7222,54 @@ impl SseEncode for crate::api::replay::ReplayStopped {
             },
             serializer,
         );
+    }
+}
+
+impl SseEncode for crate::api::indicators::SeriesColorDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.series, serializer);
+        <u8>::sse_encode(self.color, serializer);
+    }
+}
+
+impl SseEncode for crate::api::indicators::SeriesKindDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::indicators::SeriesKindDto::Line => 0,
+                crate::api::indicators::SeriesKindDto::Histogram => 1,
+                crate::api::indicators::SeriesKindDto::Markers => 2,
+                crate::api::indicators::SeriesKindDto::Band => 3,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::indicators::SeriesOutDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.id, serializer);
+        <Vec<f64>>::sse_encode(self.values, serializer);
+        <Vec<crate::api::indicators::MarkerDto>>::sse_encode(self.markers, serializer);
+    }
+}
+
+impl SseEncode for crate::api::indicators::SeriesSpecDto {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.id, serializer);
+        <String>::sse_encode(self.label, serializer);
+        <crate::api::indicators::SeriesKindDto>::sse_encode(self.kind, serializer);
+        <Option<String>>::sse_encode(self.band_from, serializer);
+        <Option<String>>::sse_encode(self.band_to, serializer);
+        <crate::api::indicators::PaneDto>::sse_encode(self.pane, serializer);
+        <u8>::sse_encode(self.color, serializer);
     }
 }
 
