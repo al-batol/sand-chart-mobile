@@ -8,6 +8,7 @@ import 'api/chart.dart';
 import 'api/drawings.dart';
 import 'api/dto.dart';
 import 'api/engine.dart';
+import 'api/indicators.dart';
 import 'api/market.dart';
 import 'api/meta.dart';
 import 'api/replay.dart';
@@ -96,6 +97,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   AlertDto dco_decode_box_autoadd_alert_dto(dynamic raw);
 
   @protected
+  bool dco_decode_box_autoadd_bool(dynamic raw);
+
+  @protected
   double dco_decode_box_autoadd_f_64(dynamic raw);
 
   @protected
@@ -132,6 +136,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   double dco_decode_f_64(dynamic raw);
 
   @protected
+  FailedIndicatorDto dco_decode_failed_indicator_dto(dynamic raw);
+
+  @protected
   HostDto dco_decode_host_dto(dynamic raw);
 
   @protected
@@ -142,6 +149,24 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   PlatformInt64 dco_decode_i_64(dynamic raw);
+
+  @protected
+  IndicatorInfoDto dco_decode_indicator_info_dto(dynamic raw);
+
+  @protected
+  IndicatorInstanceDto dco_decode_indicator_instance_dto(dynamic raw);
+
+  @protected
+  IndicatorListDto dco_decode_indicator_list_dto(dynamic raw);
+
+  @protected
+  IndicatorMetaDto dco_decode_indicator_meta_dto(dynamic raw);
+
+  @protected
+  IndicatorResultDto dco_decode_indicator_result_dto(dynamic raw);
+
+  @protected
+  InspectionDto dco_decode_inspection_dto(dynamic raw);
 
   @protected
   InstrumentDto dco_decode_instrument_dto(dynamic raw);
@@ -165,7 +190,21 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<DrawingDto> dco_decode_list_drawing_dto(dynamic raw);
 
   @protected
+  List<FailedIndicatorDto> dco_decode_list_failed_indicator_dto(dynamic raw);
+
+  @protected
   List<HostDto> dco_decode_list_host_dto(dynamic raw);
+
+  @protected
+  List<IndicatorInfoDto> dco_decode_list_indicator_info_dto(dynamic raw);
+
+  @protected
+  List<IndicatorInstanceDto> dco_decode_list_indicator_instance_dto(
+    dynamic raw,
+  );
+
+  @protected
+  List<IndicatorResultDto> dco_decode_list_indicator_result_dto(dynamic raw);
 
   @protected
   List<InstrumentDto> dco_decode_list_instrument_dto(dynamic raw);
@@ -174,13 +213,25 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<InstrumentKeyDto> dco_decode_list_instrument_key_dto(dynamic raw);
 
   @protected
+  List<MarkerDto> dco_decode_list_marker_dto(dynamic raw);
+
+  @protected
   List<ModuleDto> dco_decode_list_module_dto(dynamic raw);
+
+  @protected
+  List<NamedParamDto> dco_decode_list_named_param_dto(dynamic raw);
+
+  @protected
+  List<ParamSpecDto> dco_decode_list_param_spec_dto(dynamic raw);
 
   @protected
   List<PositionDto> dco_decode_list_position_dto(dynamic raw);
 
   @protected
   List<PositionOutcomeDto> dco_decode_list_position_outcome_dto(dynamic raw);
+
+  @protected
+  Float64List dco_decode_list_prim_f_64_strict(dynamic raw);
 
   @protected
   List<int> dco_decode_list_prim_u_8_loose(dynamic raw);
@@ -198,6 +249,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<ReplayOrderDto> dco_decode_list_replay_order_dto(dynamic raw);
 
   @protected
+  List<SeriesColorDto> dco_decode_list_series_color_dto(dynamic raw);
+
+  @protected
+  List<SeriesOutDto> dco_decode_list_series_out_dto(dynamic raw);
+
+  @protected
+  List<SeriesSpecDto> dco_decode_list_series_spec_dto(dynamic raw);
+
+  @protected
   List<SettingDto> dco_decode_list_setting_dto(dynamic raw);
 
   @protected
@@ -213,10 +273,19 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   LiveEventKind dco_decode_live_event_kind(dynamic raw);
 
   @protected
+  MarkerDto dco_decode_marker_dto(dynamic raw);
+
+  @protected
+  MarkerShapeDto dco_decode_marker_shape_dto(dynamic raw);
+
+  @protected
   ModuleDto dco_decode_module_dto(dynamic raw);
 
   @protected
   ModuleSwitchDto dco_decode_module_switch_dto(dynamic raw);
+
+  @protected
+  NamedParamDto dco_decode_named_param_dto(dynamic raw);
 
   @protected
   NewAlertDto dco_decode_new_alert_dto(dynamic raw);
@@ -226,6 +295,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   AlertDto? dco_decode_opt_box_autoadd_alert_dto(dynamic raw);
+
+  @protected
+  bool? dco_decode_opt_box_autoadd_bool(dynamic raw);
 
   @protected
   double? dco_decode_opt_box_autoadd_f_64(dynamic raw);
@@ -240,6 +312,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ReplayPositionDto? dco_decode_opt_box_autoadd_replay_position_dto(
     dynamic raw,
   );
+
+  @protected
+  PaneDto dco_decode_pane_dto(dynamic raw);
+
+  @protected
+  ParamKindDto dco_decode_param_kind_dto(dynamic raw);
+
+  @protected
+  ParamSpecDto dco_decode_param_spec_dto(dynamic raw);
+
+  @protected
+  ParamValueDto dco_decode_param_value_dto(dynamic raw);
 
   @protected
   PositionDto dco_decode_position_dto(dynamic raw);
@@ -285,6 +369,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   ReplayStopped dco_decode_replay_stopped(dynamic raw);
+
+  @protected
+  SeriesColorDto dco_decode_series_color_dto(dynamic raw);
+
+  @protected
+  SeriesKindDto dco_decode_series_kind_dto(dynamic raw);
+
+  @protected
+  SeriesOutDto dco_decode_series_out_dto(dynamic raw);
+
+  @protected
+  SeriesSpecDto dco_decode_series_spec_dto(dynamic raw);
 
   @protected
   SettingDto dco_decode_setting_dto(dynamic raw);
@@ -384,6 +480,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   AlertDto sse_decode_box_autoadd_alert_dto(SseDeserializer deserializer);
 
   @protected
+  bool sse_decode_box_autoadd_bool(SseDeserializer deserializer);
+
+  @protected
   double sse_decode_box_autoadd_f_64(SseDeserializer deserializer);
 
   @protected
@@ -426,6 +525,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   double sse_decode_f_64(SseDeserializer deserializer);
 
   @protected
+  FailedIndicatorDto sse_decode_failed_indicator_dto(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   HostDto sse_decode_host_dto(SseDeserializer deserializer);
 
   @protected
@@ -436,6 +540,28 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   PlatformInt64 sse_decode_i_64(SseDeserializer deserializer);
+
+  @protected
+  IndicatorInfoDto sse_decode_indicator_info_dto(SseDeserializer deserializer);
+
+  @protected
+  IndicatorInstanceDto sse_decode_indicator_instance_dto(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  IndicatorListDto sse_decode_indicator_list_dto(SseDeserializer deserializer);
+
+  @protected
+  IndicatorMetaDto sse_decode_indicator_meta_dto(SseDeserializer deserializer);
+
+  @protected
+  IndicatorResultDto sse_decode_indicator_result_dto(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  InspectionDto sse_decode_inspection_dto(SseDeserializer deserializer);
 
   @protected
   InstrumentDto sse_decode_instrument_dto(SseDeserializer deserializer);
@@ -459,7 +585,27 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<DrawingDto> sse_decode_list_drawing_dto(SseDeserializer deserializer);
 
   @protected
+  List<FailedIndicatorDto> sse_decode_list_failed_indicator_dto(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   List<HostDto> sse_decode_list_host_dto(SseDeserializer deserializer);
+
+  @protected
+  List<IndicatorInfoDto> sse_decode_list_indicator_info_dto(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<IndicatorInstanceDto> sse_decode_list_indicator_instance_dto(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<IndicatorResultDto> sse_decode_list_indicator_result_dto(
+    SseDeserializer deserializer,
+  );
 
   @protected
   List<InstrumentDto> sse_decode_list_instrument_dto(
@@ -472,7 +618,20 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  List<MarkerDto> sse_decode_list_marker_dto(SseDeserializer deserializer);
+
+  @protected
   List<ModuleDto> sse_decode_list_module_dto(SseDeserializer deserializer);
+
+  @protected
+  List<NamedParamDto> sse_decode_list_named_param_dto(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<ParamSpecDto> sse_decode_list_param_spec_dto(
+    SseDeserializer deserializer,
+  );
 
   @protected
   List<PositionDto> sse_decode_list_position_dto(SseDeserializer deserializer);
@@ -481,6 +640,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<PositionOutcomeDto> sse_decode_list_position_outcome_dto(
     SseDeserializer deserializer,
   );
+
+  @protected
+  Float64List sse_decode_list_prim_f_64_strict(SseDeserializer deserializer);
 
   @protected
   List<int> sse_decode_list_prim_u_8_loose(SseDeserializer deserializer);
@@ -502,6 +664,21 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  List<SeriesColorDto> sse_decode_list_series_color_dto(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<SeriesOutDto> sse_decode_list_series_out_dto(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<SeriesSpecDto> sse_decode_list_series_spec_dto(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   List<SettingDto> sse_decode_list_setting_dto(SseDeserializer deserializer);
 
   @protected
@@ -519,10 +696,19 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   LiveEventKind sse_decode_live_event_kind(SseDeserializer deserializer);
 
   @protected
+  MarkerDto sse_decode_marker_dto(SseDeserializer deserializer);
+
+  @protected
+  MarkerShapeDto sse_decode_marker_shape_dto(SseDeserializer deserializer);
+
+  @protected
   ModuleDto sse_decode_module_dto(SseDeserializer deserializer);
 
   @protected
   ModuleSwitchDto sse_decode_module_switch_dto(SseDeserializer deserializer);
+
+  @protected
+  NamedParamDto sse_decode_named_param_dto(SseDeserializer deserializer);
 
   @protected
   NewAlertDto sse_decode_new_alert_dto(SseDeserializer deserializer);
@@ -532,6 +718,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   AlertDto? sse_decode_opt_box_autoadd_alert_dto(SseDeserializer deserializer);
+
+  @protected
+  bool? sse_decode_opt_box_autoadd_bool(SseDeserializer deserializer);
 
   @protected
   double? sse_decode_opt_box_autoadd_f_64(SseDeserializer deserializer);
@@ -548,6 +737,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ReplayPositionDto? sse_decode_opt_box_autoadd_replay_position_dto(
     SseDeserializer deserializer,
   );
+
+  @protected
+  PaneDto sse_decode_pane_dto(SseDeserializer deserializer);
+
+  @protected
+  ParamKindDto sse_decode_param_kind_dto(SseDeserializer deserializer);
+
+  @protected
+  ParamSpecDto sse_decode_param_spec_dto(SseDeserializer deserializer);
+
+  @protected
+  ParamValueDto sse_decode_param_value_dto(SseDeserializer deserializer);
 
   @protected
   PositionDto sse_decode_position_dto(SseDeserializer deserializer);
@@ -603,6 +804,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   ReplayStopped sse_decode_replay_stopped(SseDeserializer deserializer);
+
+  @protected
+  SeriesColorDto sse_decode_series_color_dto(SseDeserializer deserializer);
+
+  @protected
+  SeriesKindDto sse_decode_series_kind_dto(SseDeserializer deserializer);
+
+  @protected
+  SeriesOutDto sse_decode_series_out_dto(SseDeserializer deserializer);
+
+  @protected
+  SeriesSpecDto sse_decode_series_spec_dto(SseDeserializer deserializer);
 
   @protected
   SettingDto sse_decode_setting_dto(SseDeserializer deserializer);
@@ -716,6 +929,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_box_autoadd_bool(bool self, SseSerializer serializer);
+
+  @protected
   void sse_encode_box_autoadd_f_64(double self, SseSerializer serializer);
 
   @protected
@@ -767,6 +983,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_f_64(double self, SseSerializer serializer);
 
   @protected
+  void sse_encode_failed_indicator_dto(
+    FailedIndicatorDto self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_host_dto(HostDto self, SseSerializer serializer);
 
   @protected
@@ -777,6 +999,39 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_i_64(PlatformInt64 self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_indicator_info_dto(
+    IndicatorInfoDto self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_indicator_instance_dto(
+    IndicatorInstanceDto self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_indicator_list_dto(
+    IndicatorListDto self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_indicator_meta_dto(
+    IndicatorMetaDto self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_indicator_result_dto(
+    IndicatorResultDto self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_inspection_dto(InspectionDto self, SseSerializer serializer);
 
   @protected
   void sse_encode_instrument_dto(InstrumentDto self, SseSerializer serializer);
@@ -809,7 +1064,31 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_list_failed_indicator_dto(
+    List<FailedIndicatorDto> self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_list_host_dto(List<HostDto> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_indicator_info_dto(
+    List<IndicatorInfoDto> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_indicator_instance_dto(
+    List<IndicatorInstanceDto> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_indicator_result_dto(
+    List<IndicatorResultDto> self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_list_instrument_dto(
@@ -824,8 +1103,26 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_list_marker_dto(
+    List<MarkerDto> self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_list_module_dto(
     List<ModuleDto> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_named_param_dto(
+    List<NamedParamDto> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_param_spec_dto(
+    List<ParamSpecDto> self,
     SseSerializer serializer,
   );
 
@@ -838,6 +1135,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_list_position_outcome_dto(
     List<PositionOutcomeDto> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_prim_f_64_strict(
+    Float64List self,
     SseSerializer serializer,
   );
 
@@ -866,6 +1169,24 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_list_series_color_dto(
+    List<SeriesColorDto> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_series_out_dto(
+    List<SeriesOutDto> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_series_spec_dto(
+    List<SeriesSpecDto> self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_list_setting_dto(
     List<SettingDto> self,
     SseSerializer serializer,
@@ -887,6 +1208,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_live_event_kind(LiveEventKind self, SseSerializer serializer);
 
   @protected
+  void sse_encode_marker_dto(MarkerDto self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_marker_shape_dto(
+    MarkerShapeDto self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_module_dto(ModuleDto self, SseSerializer serializer);
 
   @protected
@@ -894,6 +1224,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
     ModuleSwitchDto self,
     SseSerializer serializer,
   );
+
+  @protected
+  void sse_encode_named_param_dto(NamedParamDto self, SseSerializer serializer);
 
   @protected
   void sse_encode_new_alert_dto(NewAlertDto self, SseSerializer serializer);
@@ -906,6 +1239,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
     AlertDto? self,
     SseSerializer serializer,
   );
+
+  @protected
+  void sse_encode_opt_box_autoadd_bool(bool? self, SseSerializer serializer);
 
   @protected
   void sse_encode_opt_box_autoadd_f_64(double? self, SseSerializer serializer);
@@ -927,6 +1263,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
     ReplayPositionDto? self,
     SseSerializer serializer,
   );
+
+  @protected
+  void sse_encode_pane_dto(PaneDto self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_param_kind_dto(ParamKindDto self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_param_spec_dto(ParamSpecDto self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_param_value_dto(ParamValueDto self, SseSerializer serializer);
 
   @protected
   void sse_encode_position_dto(PositionDto self, SseSerializer serializer);
@@ -1005,6 +1353,21 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_replay_stopped(ReplayStopped self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_series_color_dto(
+    SeriesColorDto self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_series_kind_dto(SeriesKindDto self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_series_out_dto(SeriesOutDto self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_series_spec_dto(SeriesSpecDto self, SseSerializer serializer);
 
   @protected
   void sse_encode_setting_dto(SettingDto self, SseSerializer serializer);

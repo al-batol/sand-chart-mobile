@@ -8,6 +8,7 @@ import 'alerts.dart';
 import 'chart.dart';
 import 'drawings.dart';
 import 'dto.dart';
+import 'indicators.dart';
 import 'market.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
@@ -23,14 +24,36 @@ abstract class SandchartEngine implements RustOpaqueInterface {
   /// host (Sandchart's "no request to an undeclared host" promise).
   Future<List<String>> allowedHosts();
 
+  /// The chart's indicators in order, parameters resolved against their module.
+  Future<List<IndicatorInstanceDto>> chartIndicators();
+
   /// Deletes the cached candles of module `id`, which must be off; returns how many went.
   Future<BigInt> clearModuleData({required String id});
+
+  /// Computes every visible chart indicator over the cached bars of the pair (the
+  /// newest `MAX_INDICATOR_BARS`) and returns the bars with `open_time >= from_time`.
+  Future<List<IndicatorResultDto>> computeIndicators({
+    required String source,
+    required String symbol,
+    required String timeframe,
+    required PlatformInt64 fromTime,
+  });
 
   Future<void> deleteAlert({required String id});
 
   /// Removes drawings, and the alerts that follow them, in one write. Unknown ids are
   /// not an error; a malformed one is `InvalidInput`.
   Future<void> deleteDrawings({required List<String> ids});
+
+  /// Every indicator that can be added, the ones that failed to load, and the service error.
+  Future<IndicatorListDto> indicators();
+
+  /// Checks a `.wasm` indicator file without installing it.
+  Future<InspectionDto> inspectIndicator({required List<int> bytes});
+
+  /// Installs a `.wasm` indicator file (replacing an installed one with the same id)
+  /// after the repaint check on sample bars.
+  Future<IndicatorInfoDto> installIndicator({required List<int> bytes});
 
   /// The last opened chart and whether to restore it.
   Future<LastChartDto> lastChart();
@@ -54,6 +77,9 @@ abstract class SandchartEngine implements RustOpaqueInterface {
     required String timeframe,
     PlatformInt64? before,
   });
+
+  /// How many of the newest cached bars an indicator sees at most.
+  int maxIndicatorBars();
 
   /// Every module in the registry's order, with its hosts and cached candle count.
   Future<List<ModuleDto>> modules();
@@ -80,6 +106,9 @@ abstract class SandchartEngine implements RustOpaqueInterface {
 
   /// Arms a fired alert again; it fires on the next crossing from now on.
   Future<AlertDto> rearmAlert({required String id});
+
+  /// Uninstalls an installed indicator and removes its chart instances.
+  Future<void> removeIndicator({required String id});
 
   /// Cancels pending order `id`.
   Future<void> replayCancel({required PlatformInt64 cut, required int id});
@@ -186,6 +215,9 @@ abstract class SandchartEngine implements RustOpaqueInterface {
   /// Validates, stores and arms an alert. Refused (`InvalidInput`) for an unknown pair,
   /// a bad id, a line alert on a missing drawing, or past the engine's caps.
   Future<AlertDto> setAlert({required NewAlertDto alert});
+
+  /// Replaces the chart's indicators, keeping their order.
+  Future<void> setChartIndicators({required List<IndicatorInstanceDto> items});
 
   /// Remembers the open chart: `instrument` as `source/symbol`, `timeframe` as a code.
   Future<void> setLastChart({

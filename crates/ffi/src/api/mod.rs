@@ -3,6 +3,7 @@ pub mod chart;
 pub mod drawings;
 pub mod dto;
 pub mod engine;
+pub mod indicators;
 pub mod market;
 pub mod meta;
 pub mod replay;
