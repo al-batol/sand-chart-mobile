@@ -14,7 +14,7 @@ class EngineHandle {
   /// Loads the native library and opens the database in the app support
   /// folder, with compiled indicators cached in the OS cache folder.
   static Future<EngineHandle> open() async {
-    await RustLib.init();
+    await initSandchartBridge();
     final support = await getApplicationSupportDirectory();
     final cache = await getApplicationCacheDirectory();
     final engine = await SandchartEngine.open(
