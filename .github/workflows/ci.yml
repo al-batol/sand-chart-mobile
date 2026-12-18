@@ -156,6 +156,20 @@ jobs:
             app/android/*.gradle*
             app/android/gradle/wrapper/gradle-wrapper.properties
             app/packages/sandchart_bridge/android/*.gradle*
+      # plugins.gradle.org intermittently fails for Kotlin BOMs that Maven Central
+      # also serves; the Flutter tool's own Gradle build only asks the plugin
+      # portal. Put Maven Central first in every build's plugin repositories.
+      - name: Resolve Gradle plugins from Maven Central first
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cat > ~/.gradle/init.d/maven-central-first.gradle <<'GRADLE'
+          beforeSettings { settings ->
+            settings.pluginManagement.repositories {
+              mavenCentral()
+              gradlePluginPortal()
+            }
+          }
+          GRADLE
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: wasm32-wasip2, aarch64-linux-android
@@ -234,6 +248,20 @@ jobs:
             app/android/*.gradle*
             app/android/gradle/wrapper/gradle-wrapper.properties
             app/packages/sandchart_bridge/android/*.gradle*
+      # plugins.gradle.org intermittently fails for Kotlin BOMs that Maven Central
+      # also serves; the Flutter tool's own Gradle build only asks the plugin
+      # portal. Put Maven Central first in every build's plugin repositories.
+      - name: Resolve Gradle plugins from Maven Central first
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cat > ~/.gradle/init.d/maven-central-first.gradle <<'GRADLE'
+          beforeSettings { settings ->
+            settings.pluginManagement.repositories {
+              mavenCentral()
+              gradlePluginPortal()
+            }
+          }
+          GRADLE
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: wasm32-wasip2, x86_64-linux-android
