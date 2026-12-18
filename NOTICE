@@ -12,3 +12,7 @@ app/packages/sandchart_bridge/cargokit is Cargokit (https://github.com/irondash/
 licensed under MIT OR Apache-2.0; see its LICENSE file.
 
 wasmtime, used by the Sandchart core, is licensed under Apache-2.0 WITH LLVM-exception.
+
+On iOS the app embeds Mozilla's root certificate list through the webpki-root-certs
+crate (https://github.com/rustls/webpki-roots), licensed under CDLA-Permissive-2.0,
+unmodified, to verify HTTPS connections (iOS does not expose its trust store as files).

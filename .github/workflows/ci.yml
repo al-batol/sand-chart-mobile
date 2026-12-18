@@ -150,6 +150,26 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
+          # Cache Gradle dependencies: plugins.gradle.org downloads fail now and then.
+          cache: gradle
+          cache-dependency-path: |
+            app/android/*.gradle*
+            app/android/gradle/wrapper/gradle-wrapper.properties
+            app/packages/sandchart_bridge/android/*.gradle*
+      # plugins.gradle.org intermittently fails for Kotlin BOMs that Maven Central
+      # also serves; the Flutter tool's own Gradle build only asks the plugin
+      # portal. Put Maven Central first in every build's plugin repositories.
+      - name: Resolve Gradle plugins from Maven Central first
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cat > ~/.gradle/init.d/maven-central-first.gradle <<'GRADLE'
+          beforeSettings { settings ->
+            settings.pluginManagement.repositories {
+              mavenCentral()
+              gradlePluginPortal()
+            }
+          }
+          GRADLE
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: wasm32-wasip2, aarch64-linux-android
@@ -175,7 +195,9 @@ jobs:
           CARGO_PROFILE_RELEASE_LTO: "false"
         run: |
           flutter pub get
-          flutter build apk --release --target-platform android-arm64
+          # One retry for a Gradle network error (cached afterwards); compile errors fail twice.
+          flutter build apk --release --target-platform android-arm64 \
+            || flutter build apk --release --target-platform android-arm64
       - uses: actions/upload-artifact@v4
         with:
           name: sandchart-arm64-apk
@@ -220,6 +242,26 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
+          # Cache Gradle dependencies: plugins.gradle.org downloads fail now and then.
+          cache: gradle
+          cache-dependency-path: |
+            app/android/*.gradle*
+            app/android/gradle/wrapper/gradle-wrapper.properties
+            app/packages/sandchart_bridge/android/*.gradle*
+      # plugins.gradle.org intermittently fails for Kotlin BOMs that Maven Central
+      # also serves; the Flutter tool's own Gradle build only asks the plugin
+      # portal. Put Maven Central first in every build's plugin repositories.
+      - name: Resolve Gradle plugins from Maven Central first
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cat > ~/.gradle/init.d/maven-central-first.gradle <<'GRADLE'
+          beforeSettings { settings ->
+            settings.pluginManagement.repositories {
+              mavenCentral()
+              gradlePluginPortal()
+            }
+          }
+          GRADLE
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: wasm32-wasip2, x86_64-linux-android
@@ -244,7 +286,8 @@ jobs:
       - name: Pre-build the debug APK (x86_64)
         working-directory: app
         run: |
-          flutter build apk --debug --target-platform android-x64
+          flutter build apk --debug --target-platform android-x64 \
+            || flutter build apk --debug --target-platform android-x64
           df -h /
       - name: Run integration tests on an emulator
         uses: reactivecircus/android-emulator-runner@v2

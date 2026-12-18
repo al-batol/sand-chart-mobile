@@ -14,4 +14,5 @@ export 'src/rust/api/market.dart';
 export 'src/rust/api/meta.dart';
 export 'src/rust/api/replay.dart';
 export 'src/rust/api/settings.dart';
+export 'src/loader.dart' show initSandchartBridge;
 export 'src/rust/frb_generated.dart' show RustLib;
