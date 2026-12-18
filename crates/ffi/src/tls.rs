@@ -46,7 +46,7 @@ fn set_platform_roots(data_dir: &Path) {
     let pem = pem_bundle(
         webpki_root_certs::TLS_SERVER_ROOT_CERTS
             .iter()
-            .map(|c| c.as_ref()),
+            .map(|c| -> &[u8] { c }),
     );
     if std::fs::write(&path, pem).is_ok() {
         // SAFETY: as above.
