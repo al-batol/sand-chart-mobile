@@ -20,6 +20,11 @@ sandchart-indicators.workspace = true
 serde_json = "1"
 tokio = { version = "1", features = ["rt-multi-thread", "sync", "time"] }
 
+# Mozilla's root certificates for iOS, where apps cannot read the system trust store as
+# files (see src/tls.rs). Data licence CDLA-Permissive-2.0, unmodified.
+[target.'cfg(target_os = "ios")'.dependencies]
+webpki-root-certs = "1"
+
 [dev-dependencies]
 # Seeds a database with candles before the engine opens it (indicator tests).
 sandchart-store.workspace = true
