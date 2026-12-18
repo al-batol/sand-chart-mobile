@@ -78,6 +78,16 @@ import 'package:sandchart_mobile/features/drawings/domain/usecases/drawing_useca
     as _i337;
 import 'package:sandchart_mobile/features/drawings/presentation/bloc/drawings_bloc.dart'
     as _i1023;
+import 'package:sandchart_mobile/features/indicators/data/datasources/indicators_engine_data_source.dart'
+    as _i563;
+import 'package:sandchart_mobile/features/indicators/data/repositories/indicators_repository_impl.dart'
+    as _i777;
+import 'package:sandchart_mobile/features/indicators/domain/repositories/indicators_repository.dart'
+    as _i448;
+import 'package:sandchart_mobile/features/indicators/domain/usecases/catalog_usecases.dart'
+    as _i1046;
+import 'package:sandchart_mobile/features/indicators/domain/usecases/chart_indicator_usecases.dart'
+    as _i639;
 import 'package:sandchart_mobile/features/market/data/datasources/market_engine_data_source.dart'
     as _i224;
 import 'package:sandchart_mobile/features/market/data/repositories/market_repository_impl.dart'
@@ -179,6 +189,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i11.SettingsDataSource>(
       () => _i11.SettingsEngineDataSource(gh<_i527.EngineHandle>()),
+    );
+    gh.lazySingleton<_i563.IndicatorsDataSource>(
+      () => _i563.IndicatorsEngineDataSource(gh<_i527.EngineHandle>()),
     );
     gh.lazySingleton<_i224.MarketDataSource>(
       () => _i224.MarketEngineDataSource(gh<_i527.EngineHandle>()),
@@ -283,6 +296,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i732.UpdateSetting>(),
       ),
     );
+    gh.lazySingleton<_i448.IndicatorsRepository>(
+      () => _i777.IndicatorsRepositoryImpl(gh<_i563.IndicatorsDataSource>()),
+    );
     gh.lazySingleton<_i318.ChartRepository>(
       () => _i779.ChartRepositoryImpl(gh<_i776.ChartDataSource>()),
     );
@@ -334,6 +350,27 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i84.ClearModuleData>(),
       ),
     );
+    gh.factory<_i1046.LoadIndicatorCatalog>(
+      () => _i1046.LoadIndicatorCatalog(gh<_i448.IndicatorsRepository>()),
+    );
+    gh.factory<_i1046.InstallIndicator>(
+      () => _i1046.InstallIndicator(gh<_i448.IndicatorsRepository>()),
+    );
+    gh.factory<_i1046.UninstallIndicator>(
+      () => _i1046.UninstallIndicator(gh<_i448.IndicatorsRepository>()),
+    );
+    gh.factory<_i639.LoadChartIndicators>(
+      () => _i639.LoadChartIndicators(gh<_i448.IndicatorsRepository>()),
+    );
+    gh.factory<_i639.SaveChartIndicators>(
+      () => _i639.SaveChartIndicators(gh<_i448.IndicatorsRepository>()),
+    );
+    gh.factory<_i639.NewChartIndicator>(
+      () => _i639.NewChartIndicator(gh<_i448.IndicatorsRepository>()),
+    );
+    gh.factory<_i639.ComputeIndicators>(
+      () => _i639.ComputeIndicators(gh<_i448.IndicatorsRepository>()),
+    );
     gh.factory<_i272.AddToWatchlist>(
       () => _i272.AddToWatchlist(gh<_i621.MarketRepository>()),
     );
@@ -354,6 +391,12 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i903.SyncInstruments>(
       () => _i903.SyncInstruments(gh<_i621.MarketRepository>()),
+    );
+    gh.factory<_i1046.PickIndicatorFile>(
+      () => _i1046.PickIndicatorFile(
+        gh<_i448.IndicatorFilePicker>(),
+        gh<_i448.IndicatorsRepository>(),
+      ),
     );
     gh.factory<_i926.ReplayBloc>(
       () => _i926.ReplayBloc(
