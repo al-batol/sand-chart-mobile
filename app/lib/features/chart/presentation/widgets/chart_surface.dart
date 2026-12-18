@@ -7,6 +7,7 @@ import 'package:sandchart_mobile/core/theme/tokens.dart';
 import 'package:sandchart_mobile/features/chart/presentation/bloc/chart_bloc.dart';
 import 'package:sandchart_mobile/features/chart/presentation/widgets/chart_feed.dart';
 import 'package:sandchart_mobile/features/drawings/presentation/widgets/drawings_overlay.dart';
+import 'package:sandchart_mobile/features/indicators/presentation/widgets/indicators_layer.dart';
 
 /// The renderer, fed from [ChartBloc]. Owns the [ChartController] so the
 /// viewport and crosshair survive every live tick.
@@ -84,26 +85,43 @@ class _ChartSurfaceState extends State<ChartSurface> {
       ChartFeed.apply(prev, cur, _controller);
       return false;
     },
-    child: Stack(
-      children: [
-        Positioned.fill(child: _chart(context)),
-        if (widget.onSetAlert case final onSetAlert?)
-          Positioned(
-            left: Spacing.sm,
-            bottom: Sizes.timeAxisHeight + Spacing.sm,
-            child: ValueListenableBuilder<ChartCrosshair?>(
-              valueListenable: _controller.crosshair,
-              builder: (context, crosshair, _) => crosshair == null
-                  ? const SizedBox.shrink()
-                  : FilledButton.tonalIcon(
-                      key: const ValueKey('chart-set-alert'),
-                      icon: const Icon(Icons.add_alert_outlined),
-                      label: Text(widget.setAlertLabel ?? ''),
-                      onPressed: () => onSetAlert(crosshair.price.round()),
-                    ),
+    child: _withIndicators(
+      Stack(
+        children: [
+          Positioned.fill(child: _chart(context)),
+          if (widget.onSetAlert case final onSetAlert?)
+            Positioned(
+              left: Spacing.sm,
+              bottom: Sizes.timeAxisHeight + Spacing.sm,
+              child: ValueListenableBuilder<ChartCrosshair?>(
+                valueListenable: _controller.crosshair,
+                builder: (context, crosshair, _) => crosshair == null
+                    ? const SizedBox.shrink()
+                    : FilledButton.tonalIcon(
+                        key: const ValueKey('chart-set-alert'),
+                        icon: const Icon(Icons.add_alert_outlined),
+                        label: Text(widget.setAlertLabel ?? ''),
+                        onPressed: () => onSetAlert(crosshair.price.round()),
+                      ),
+              ),
             ),
-          ),
-      ],
+        ],
+      ),
     ),
+  );
+
+  /// Indicators draw over the price area and add their own panes under it,
+  /// so they wrap the chart, its drawings and its price-area buttons.
+  Widget _withIndicators(Widget chart) => BlocBuilder<ChartBloc, ChartState>(
+    buildWhen: (a, b) => a.id != b.id || a.timeframe != b.timeframe,
+    builder: (context, s) => switch (s.id) {
+      null => chart,
+      final id => IndicatorsLayer(
+        controller: _controller,
+        instrument: id,
+        timeframe: s.timeframe,
+        chart: chart,
+      ),
+    },
   );
 }

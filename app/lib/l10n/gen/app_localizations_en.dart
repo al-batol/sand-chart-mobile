@@ -855,4 +855,119 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get replayShareFirst => 'Share first';
+
+  @override
+  String get indicatorsTitle => 'Indicators';
+
+  @override
+  String get indicatorsOnChart => 'On the chart';
+
+  @override
+  String get indicatorsAvailable => 'Add to the chart';
+
+  @override
+  String get indicatorsNone => 'No indicators on the chart yet';
+
+  @override
+  String get indicatorsBuiltIn => 'Built-in';
+
+  @override
+  String get indicatorsCustom => 'Installed';
+
+  @override
+  String get indicatorsInstallFromFile => 'Install from file';
+
+  @override
+  String get indicatorsUninstall => 'Uninstall';
+
+  @override
+  String indicatorsUninstallConfirm(String name) {
+    return 'Uninstall $name? It is removed from the chart too.';
+  }
+
+  @override
+  String get indicatorsRemove => 'Remove from chart';
+
+  @override
+  String get indicatorsShow => 'Show';
+
+  @override
+  String get indicatorsHide => 'Hide';
+
+  @override
+  String get indicatorsSettings => 'Settings';
+
+  @override
+  String get indicatorsRepaints =>
+      'Repaints: its past values may differ from what it showed live.';
+
+  @override
+  String get indicatorsFailedToLoad => 'Could not be loaded';
+
+  @override
+  String indicatorsComputeFailed(String error) {
+    return 'This indicator failed on this chart: $error';
+  }
+
+  @override
+  String get indicatorsLoadFailed => 'Indicators could not be loaded';
+
+  @override
+  String indicatorsInstallTitle(String name) {
+    return 'Install $name?';
+  }
+
+  @override
+  String indicatorsInstallBody(String version) {
+    return 'Version $version. It runs in a sandbox: it only sees the chart\'s candles and cannot use the network or your files.';
+  }
+
+  @override
+  String indicatorsReplaces(String version) {
+    return 'Replaces the installed version $version.';
+  }
+
+  @override
+  String get indicatorsInstall => 'Install';
+
+  @override
+  String indicatorsInstalled(String name) {
+    return '$name installed';
+  }
+
+  @override
+  String indicatorsNotValid(String reason) {
+    return 'This file is not a valid indicator: $reason';
+  }
+
+  @override
+  String get indicatorsFileError => 'The file could not be read.';
+
+  @override
+  String get indicatorsSaveFailed => 'The change could not be saved.';
+
+  @override
+  String get indicatorsParameters => 'Parameters';
+
+  @override
+  String get indicatorsColors => 'Colours';
+
+  @override
+  String indicatorsColorSlot(int slot) {
+    return 'Colour $slot';
+  }
+
+  @override
+  String indicatorsOutOfRange(String min, String max) {
+    return 'Enter a value from $min to $max';
+  }
+
+  @override
+  String get indicatorsInvalidValue => 'Enter a valid value';
+
+  @override
+  String get indicatorsReset => 'Reset to defaults';
+
+  @override
+  String get indicatorsApply => 'Apply';
 }

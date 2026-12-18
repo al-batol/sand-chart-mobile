@@ -17,6 +17,7 @@ import 'package:sandchart_mobile/features/market/presentation/widgets/watchlist_
 
 import '../../../helpers/pump_app.dart';
 import '../../drawings/fake_drawings_repository.dart';
+import '../../indicators/fake_indicators_repository.dart';
 import '../helpers.dart';
 
 class _MockChartBloc extends MockBloc<ChartEvent, ChartState>
@@ -54,6 +55,7 @@ void main() {
 
   setUp(() {
     registerFakeDrawingsBloc();
+    registerFakeIndicatorsCubit();
     bloc = _MockChartBloc();
     connection = _MockConnectionCubit();
     when(() => connection.state).thenReturn(ConnectionStatus.live);

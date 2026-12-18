@@ -1588,6 +1588,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Share first'**
   String get replayShareFirst;
+
+  /// Title of the indicators sheet and the chart button that opens it.
+  ///
+  /// In en, this message translates to:
+  /// **'Indicators'**
+  String get indicatorsTitle;
+
+  /// Section of the indicators sheet listing the chart's indicators.
+  ///
+  /// In en, this message translates to:
+  /// **'On the chart'**
+  String get indicatorsOnChart;
+
+  /// Section of the indicators sheet listing indicators that can be added.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to the chart'**
+  String get indicatorsAvailable;
+
+  /// Shown when the chart has no indicators.
+  ///
+  /// In en, this message translates to:
+  /// **'No indicators on the chart yet'**
+  String get indicatorsNone;
+
+  /// Label of an indicator that ships with the app.
+  ///
+  /// In en, this message translates to:
+  /// **'Built-in'**
+  String get indicatorsBuiltIn;
+
+  /// Label of an indicator the user installed from a file.
+  ///
+  /// In en, this message translates to:
+  /// **'Installed'**
+  String get indicatorsCustom;
+
+  /// Button that picks a .wasm indicator file from the device.
+  ///
+  /// In en, this message translates to:
+  /// **'Install from file'**
+  String get indicatorsInstallFromFile;
+
+  /// Menu item that uninstalls an installed indicator.
+  ///
+  /// In en, this message translates to:
+  /// **'Uninstall'**
+  String get indicatorsUninstall;
+
+  /// Confirmation before uninstalling an indicator.
+  ///
+  /// In en, this message translates to:
+  /// **'Uninstall {name}? It is removed from the chart too.'**
+  String indicatorsUninstallConfirm(String name);
+
+  /// Button that removes an indicator from the chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from chart'**
+  String get indicatorsRemove;
+
+  /// Button that shows a hidden indicator.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get indicatorsShow;
+
+  /// Button that hides an indicator without removing it.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get indicatorsHide;
+
+  /// Button that opens an indicator's parameters and colours.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get indicatorsSettings;
+
+  /// Warning on an indicator whose earlier values change when new bars arrive.
+  ///
+  /// In en, this message translates to:
+  /// **'Repaints: its past values may differ from what it showed live.'**
+  String get indicatorsRepaints;
+
+  /// Section listing indicators the app failed to load.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not be loaded'**
+  String get indicatorsFailedToLoad;
+
+  /// Shown when an indicator's computation failed.
+  ///
+  /// In en, this message translates to:
+  /// **'This indicator failed on this chart: {error}'**
+  String indicatorsComputeFailed(String error);
+
+  /// Shown when the indicator list failed to load.
+  ///
+  /// In en, this message translates to:
+  /// **'Indicators could not be loaded'**
+  String get indicatorsLoadFailed;
+
+  /// Title of the dialog that confirms installing an indicator file.
+  ///
+  /// In en, this message translates to:
+  /// **'Install {name}?'**
+  String indicatorsInstallTitle(String name);
+
+  /// Body of the install dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}. It runs in a sandbox: it only sees the chart\'s candles and cannot use the network or your files.'**
+  String indicatorsInstallBody(String version);
+
+  /// Install dialog note when an older version is installed.
+  ///
+  /// In en, this message translates to:
+  /// **'Replaces the installed version {version}.'**
+  String indicatorsReplaces(String version);
+
+  /// Button that installs the picked indicator file.
+  ///
+  /// In en, this message translates to:
+  /// **'Install'**
+  String get indicatorsInstall;
+
+  /// Message after an indicator was installed.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} installed'**
+  String indicatorsInstalled(String name);
+
+  /// Shown when the picked file was refused.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is not a valid indicator: {reason}'**
+  String indicatorsNotValid(String reason);
+
+  /// Shown when reading the picked file failed.
+  ///
+  /// In en, this message translates to:
+  /// **'The file could not be read.'**
+  String get indicatorsFileError;
+
+  /// Shown when storing the chart's indicators failed.
+  ///
+  /// In en, this message translates to:
+  /// **'The change could not be saved.'**
+  String get indicatorsSaveFailed;
+
+  /// Section title in an indicator's settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Parameters'**
+  String get indicatorsParameters;
+
+  /// Section title for the series colours in an indicator's settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Colours'**
+  String get indicatorsColors;
+
+  /// Accessibility label of a colour swatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour {slot}'**
+  String indicatorsColorSlot(int slot);
+
+  /// Validation error for a parameter outside its range.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a value from {min} to {max}'**
+  String indicatorsOutOfRange(String min, String max);
+
+  /// Validation error for a parameter that does not parse.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid value'**
+  String get indicatorsInvalidValue;
+
+  /// Button that restores an indicator's default parameters and colours.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset to defaults'**
+  String get indicatorsReset;
+
+  /// Button that saves an indicator's settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get indicatorsApply;
 }
 
 class _AppLocalizationsDelegate
