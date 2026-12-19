@@ -198,6 +198,13 @@ jobs:
           # One retry for a Gradle network error (cached afterwards); compile errors fail twice.
           flutter build apk --release --target-platform android-arm64 \
             || flutter build apk --release --target-platform android-arm64
+      # The emulator test runs a debug build, whose manifest grants INTERNET on its own;
+      # a release APK without it has no network at all (real phones, Dec 19).
+      - name: Check the release APK may use the network
+        run: |
+          AAPT2=$(ls -d "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)
+          "$AAPT2" dump permissions app/build/app/outputs/flutter-apk/app-release.apk | tee perms.txt
+          grep -q "android.permission.INTERNET" perms.txt
       - uses: actions/upload-artifact@v4
         with:
           name: sandchart-arm64-apk
