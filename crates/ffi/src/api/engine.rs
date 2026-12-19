@@ -7,7 +7,7 @@ use std::sync::Arc;
 use flutter_rust_bridge::frb;
 use sandchart_core::{InstrumentId, Timeframe};
 use sandchart_data::modules;
-use sandchart_engine::Engine;
+use sandchart_engine::{Engine, EngineError};
 
 use crate::api::dto::{BridgeError, ChartPageDto, ConnectionDto, InstrumentDto};
 use crate::frb_generated::StreamSink;
@@ -78,7 +78,18 @@ impl SandchartEngine {
         let tf = Timeframe::from_code(&timeframe)
             .ok_or_else(|| BridgeError::invalid(format!("unknown timeframe {timeframe:?}")))?;
         let id = InstrumentId { source, symbol };
-        let page = runtime().block_on(self.inner.load_chart(&id, tf, before))?;
+        let page = runtime().block_on(async {
+            match self.inner.load_chart(&id, tf, before).await {
+                // The pair list was never synced (first start, or the last sync failed):
+                // sync it now. If that fails, report why (usually no connection) rather
+                // than "unknown pair", which would send the user hunting for another one.
+                Err(EngineError::UnknownInstrument(_)) => {
+                    self.inner.sync_instruments(&id.source).await?;
+                    self.inner.load_chart(&id, tf, before).await
+                }
+                other => other,
+            }
+        })?;
         Ok(ChartPageDto {
             instrument: page.instrument.into(),
             candles: page.candles.into_iter().map(Into::into).collect(),

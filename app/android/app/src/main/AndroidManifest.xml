@@ -1,4 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Market data comes from the exchange over HTTPS and WSS. Flutter's template only
+         grants this in the debug and profile manifests, so without it here the release
+         APK has no network at all. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="sandchart_mobile"
         android:name="${applicationName}"
